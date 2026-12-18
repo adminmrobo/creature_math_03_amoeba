@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지막 장 · 실전 연습장 · 아메바 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="배양 접시 관리실, 그래픽 스튜디오, 탐색 로봇 실험실 — 아메바 수학을 가상 사업장에서 직접 운영해 보는 연습장">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="실전 연습장 · 아메바 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록">
+  <a href="../index.html">처음</a><a href="../ch01.html">1 거리장</a><a href="../ch02.html">2 이분법</a><a href="../ch03.html">3 노이즈</a><a href="../ch04.html">4 기울기</a><a href="../ch05.html">5 분열 문턱</a><a href="../ch06.html">6 세제곱근</a><a href="../ch07.html">7 두 배씩</a><a class="on" href="./">마지막 장 연습장</a><a href="../playground.html">놀이터</a>
+</nav>
+<div class="kicker">아메바 수학 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 아메바 수학으로 사업장 운영해 보기</h1>
+<p class="lead">배운 계산을 가상 사업장 세 곳에서 직접 써 봅니다. 초록 상자는 바꿀 수 없는 <b>환경 조건</b>, 파랑 상자는 내가 정하는 <b>결정</b>입니다. 미션은 직접 값을 움직인 뒤에만 판정합니다.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#culture" data-tab="culture">① 배양 접시 관리실</a>
+  <a href="#studio" data-tab="studio">② 그래픽 스튜디오</a>
+  <a href="#robot" data-tab="robot">③ 탐색 로봇 실험실</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>세 장면이 함께 묻는 것</h2>
+  <p>세 곳 모두 "좋아 보이는 쪽으로 끝까지 밀면 다른 쪽에서 문제가 생긴다"는 것을 확인했습니다. 배양실에서는 두 배씩 늘어나는 수가 한도를 순식간에 넘었고, 스튜디오에서는 정확도를 더 올려도 눈에 안 보이는데 계산만 늘었으며, 탐색 로봇은 너무 가까이 재면 미끼에 갇히고 너무 멀리 재면 목표를 지나쳤습니다. 환경이 바뀌어도 결론이 유지되는지 확인하는 습관이 AI가 낸 숫자를 판단할 때도 그대로 쓰입니다.</p>
+  <p class="relax">이 연습장의 숫자는 교육용 예시입니다. 실제 세포 배양, 게임 개발, 로봇 설계나 경영·투자 판단의 권고가 아닙니다. 모형은 각 장에서 밝힌 대로 단순하게 만들었습니다(한도에서 멈추는 지수 성장, 공 모양 덩어리의 이분법, 몸 중심 한 점에서 잰 냄새). 실제 아메바가 두 배가 되는 데는 하루 이틀이 걸리며, 배양실 장면의 시간 단위는 놀이용 값입니다.</p>
+</div>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 기록은 이 탭에만 남고 저장하지 않습니다.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.webp', 'doctor'], bot: ['주판봇', '../img/cast/jupanbot.webp', 'bot'], fly: ['초파리', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['하루', '../img/cast/haru.webp', ''], sia: ['시아', '../img/cast/sia.webp', ''], moa: ['모아', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '백만' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 그래프"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 배양 접시 관리실 (7장·6장) ──────────────────────
+const TARGET = 4000, DEADLINE = 120;
+const CULTURE = {
+  id: 'culture', title: '① 배양 접시 관리실', learn: [['../ch07.html', '7장 두 배씩'], ['../ch06.html', '6장 세제곱근']],
+  situation: `실험 팀이 아메바 ${TARGET.toLocaleString()}마리 이상을 ${DEADLINE}시간 뒤에 쓰겠다고 합니다. 접시에는 한도가 있어서, 한도의 80%를 넘으면 먹이가 모자라 실험을 망칩니다. 지금 설정(10마리로 시작해 72시간)으로는 턱없이 모자랍니다. 시작 수와 배양 시간을 정해 주세요.`,
+  env: [{ k: 'T', label: '두 배가 되는 시간 (시간)', min: 8, max: 30, step: 0.5, v: 20, d: 1 },
+        { k: 'cap', label: '접시 한도 (마리)', min: 5000, max: 20000, step: 500, v: 10000, d: 0 }],
+  dec: [{ k: 'n0', label: '시작 수 (마리)', min: 1, max: 500, step: 1, v: 10, d: 0 },
+        { k: 't', label: '배양 시간 (시간)', min: 0, max: 200, step: 1, v: 72, d: 0 }],
+  compute(v) {
+    const N = v.n0 * 2 ** (v.t / v.T), lim = 0.8 * v.cap, need = v.T * Math.log2(TARGET / v.n0), gens = v.t / v.T;
+    const ok = N >= TARGET && N <= lim && v.t <= DEADLINE;
+    const xs = [], ys = [], cap = []; for (let h = 0; h <= 200; h += 2) { xs.push(h); ys.push(Math.log2(Math.max(1, v.n0 * 2 ** (h / v.T)))); cap.push(Math.log2(v.cap)); }
+    const nx = [], ny = []; for (let n = 5; n <= 500; n += 5) { nx.push(n); ny.push(Math.max(0, v.T * Math.log2(TARGET / n))); }
+    return {
+      res: { N, ok, need },
+      cards: [
+        { l: `${v.t}시간 뒤 수 (목표 ${TARGET.toLocaleString()} 이상)`, v: big(N), good: N >= TARGET },
+        { l: '한도 대비 (80% 이하)', v: f(100 * N / v.cap, 0) + '%', good: N <= lim },
+        { l: `배양 시간 (${DEADLINE}시간 이하)`, v: v.t + '시간', good: v.t <= DEADLINE },
+        { l: '나뉜 횟수 = 시간 ÷ T', v: f(gens, 2) + '번', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }, { c: '#e2577f', y: cap }], xmin: 0, xmax: 200, ymin: 0, ymax: 15.5, bands: [[0, DEADLINE, '#2e9d6a']],
+        marks: [{ x: v.t, y: Math.log2(Math.max(1, N)), c: '#1b2430', t: '내 선택' }], vlines: [{ x: DEADLINE, c: '#2e9d6a', t: '마감' }], xlabel: '배양 시간 (시간)', ylabel: 'log₂(수): 1칸 = 두 배 · 분홍 = 한도' }),
+      g1c: `구조: 로그 눈금으로 본 성장. 목표 ${TARGET.toLocaleString()}마리는 log₂ = ${f(Math.log2(TARGET), 2)}칸, 곧은 선의 기울기는 1 ÷ T입니다.`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }], xmin: 5, xmax: 500, ymin: 0, ymax: 250, vlines: [{ x: Math.max(5, TARGET / 2 ** (DEADLINE / v.T)), c: '#2e9d6a', t: '마감에 맞는 최소 시작 수' }],
+        marks: [{ x: v.n0, y: Math.max(0, need), c: '#e2577f', t: '필요 ' + f(Math.max(0, need), 0) + '시간' }], xlabel: '시작 수', ylabel: '목표까지 필요한 시간' }),
+      g2c: `성과: 필요한 시간 = T × log₂(${TARGET} ÷ 시작 수). 시작 수를 두 배로 하면 T(${f(v.T, 1)}시간)만큼 줄어듭니다.`,
+      talk: [
+        ['doctor', ok ? `목표를 넘기고 한도 80% 안이에요. ${f(gens, 2)}번 나뉘어 ${big(N)}마리가 됩니다.` : N > lim ? `${big(N)}마리면 한도 ${big(v.cap)}의 ${f(100 * N / v.cap, 0)}%예요. 한 번만 덜 나뉘어도 반으로 줄어요.` : v.t > DEADLINE ? `수는 맞지만 ${DEADLINE}시간 마감을 넘겼어요. 시작 수를 늘려 보세요.` : `목표까지 ${f(need, 0)}시간이 필요해요. 시작 수를 두 배로 하면 ${f(v.T, 1)}시간씩 줄어듭니다.`],
+        ['sia', `보고합니다. ${v.n0} × 2^(${v.t} ÷ ${f(v.T, 1)}) = ${v.n0} × ${f(2 ** gens, 1)} = ${big(N)}마리입니다.`],
+        ['fly', ok ? '아슬아슬하게 맞췄네. 실험이 하루(T 하나만큼) 늦어지면 어떻게 돼? 시간만 늘려 봐.' : '그냥 오래 기르면 되는 거 아냐? 시간을 끝까지 늘려 봐.'],
+        ['bot', N > lim ? '많을수록 좋은 실험입니다! 한도는 참고 사항입니다!' : '목표의 두 배쯤 넉넉히 만들면 안전합니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '마감 안에 목표 맞추기', s: `${TARGET.toLocaleString()}마리 이상, 한도 80% 이하, ${DEADLINE}시간 이하`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, N: r.N }; return r.ok; } },
+    { t: '함정 관찰: T만큼 더 기르면 두 배', s: '맞춘 뒤 시작 수는 그대로 두고, 배양 시간을 두 배 시간(T) 이상 늘려 수가 두 배 이상이 되는 것 보기',
+      check: (v, r, st) => !!st.m1 && v.n0 === st.m1.n0 && v.T === st.m1.T && v.t - st.m1.t >= v.T - 1e-9 && r.N >= 1.99 * st.m1.N },
+    { t: '조건이 바뀌어도: 느린(빠른) 품종으로 다시', s: '두 배 시간을 처음 맞출 때의 1.5배 이상(또는 1/1.5 이하)으로 바꾸고 다시 목표 맞추기',
+      check: (v, r, st) => !!st.m1 && (v.T >= st.m1.T * 1.5 - 1e-9 || v.T <= st.m1.T / 1.5 + 1e-9) && r.ok },
+  ],
+};
+
+// ── 장면 ② 그래픽 스튜디오 (1장·2장) ────────────────────────
+const BLOBS = 13, PIX = 0.01, GAPMAX = 0.1, RIM = 1.6;
+const STUDIO = {
+  id: 'studio', title: '② 그래픽 스튜디오', learn: [['../ch02.html', '2장 이분법'], ['../ch01.html', '1장 거리장']],
+  situation: `게임 회사가 말랑한 아메바 캐릭터를 화면에 여럿 띄웁니다. 캐릭터 하나는 덩어리 ${BLOBS}개, 테두리는 중심에서 쏜 선마다 이분법으로 찾습니다. 지금은 테두리가 울퉁불퉁하다는 불만이 들어왔습니다. 화면 한 장에 허락된 계산 예산 안에서, 테두리 오차는 화면 점 하나(${PIX}) 이하, 선 사이 간격은 ${GAPMAX} 이하로 맞춰 주세요.`,
+  env: [{ k: 'chars', label: '화면 속 캐릭터 수', min: 10, max: 200, step: 5, v: 40, d: 0 },
+        { k: 'budget', label: '한 장면 계산 예산 (값 계산 횟수, 백만)', min: 0.5, max: 5, step: 0.1, v: 1.5, d: 1 }],
+  dec: [{ k: 'rays', label: '캐릭터마다 쏘는 선의 수', min: 8, max: 400, step: 1, v: 48, d: 0 },
+        { k: 'it', label: '선마다 반으로 나누는 횟수', min: 1, max: 16, step: 1, v: 4, d: 0 }],
+  compute(v) {
+    const err = 3 / 2 ** (v.it + 1), gap = 2 * Math.PI * RIM / v.rays, cost = v.chars * v.rays * v.it * BLOBS, bud = v.budget * 1e6;
+    const ok = err <= PIX && gap <= GAPMAX && cost <= bud;
+    // 구조 그림: 선과 찾은 테두리 (가운데 = 실제 값을 잘라 보여 줌)
+    const W = 420, H = 240, cx = 130, cy = 120, S = 62;
+    const truth = a => 1 + 0.45 * Math.max(0, Math.cos(2 * a)) ** 3 + 0.25 * Math.cos(3 * a + 1);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="중심에서 쏜 선과 찾은 테두리"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    let pts = '', tru = '';
+    for (let i = 0; i <= 160; i++) { const a = 2 * Math.PI * i / 160, r = truth(a); tru += `${(cx + r * S * Math.cos(a)).toFixed(1)},${(cy - r * S * Math.sin(a)).toFixed(1)} `; }
+    const show = Math.min(v.rays, 120);
+    for (let i = 0; i < show; i++) {
+      const a = 2 * Math.PI * i / show, r = truth(a); let lo = 0, hi = 3; for (let k = 0; k < v.it; k++) { const m = (lo + hi) / 2; if (m < r) lo = m; else hi = m; }
+      const m = (lo + hi) / 2; svg += `<line x1="${cx}" y1="${cy}" x2="${(cx + 3 * S * Math.cos(a) * 0.62).toFixed(1)}" y2="${(cy - 3 * S * Math.sin(a) * 0.62).toFixed(1)}" stroke="#e3e8ee"/>`;
+      pts += `${(cx + m * S * Math.cos(a)).toFixed(1)},${(cy - m * S * Math.sin(a)).toFixed(1)} `;
+    }
+    svg += `<polygon points="${tru}" fill="#e6f7ef" stroke="#2e9d6a" stroke-width="1" stroke-dasharray="3 3"/><polygon points="${pts}" fill="none" stroke="#2f7fb8" stroke-width="2"/>`;
+    svg += `<text x="262" y="60" font-size="12" fill="#2e9d6a">초록 점선 = 진짜 테두리</text><text x="262" y="80" font-size="12" fill="#2f7fb8">파랑 = 찾은 테두리</text><text x="262" y="110" font-size="12" fill="#5b6878">오차 ±${f(err, 4)}</text><text x="262" y="130" font-size="12" fill="#5b6878">선 간격 ${f(gap, 3)}</text>${v.rays > 120 ? '<text x="262" y="150" font-size="11" fill="#8a96a3">(선은 120개까지만 그림)</text>' : ''}</svg>`;
+    const xs = [], c1 = [], e1 = []; for (let k = 1; k <= 16; k++) { xs.push(k); c1.push(v.chars * v.rays * k * BLOBS / 1e6); e1.push(Math.log2(3 / 2 ** (k + 1) / PIX) + 0); }
+    return {
+      res: { err, gap, cost, ok },
+      cards: [
+        { l: `테두리 오차 (화면 점 ${PIX} 이하)`, v: '±' + f(err, 4), good: err <= PIX },
+        { l: `선 사이 간격 (${GAPMAX} 이하)`, v: f(gap, 3), good: gap <= GAPMAX },
+        { l: '한 장면 값 계산 횟수', v: big(cost), good: cost <= bud },
+        { l: '예산 대비', v: f(100 * cost / bud, 0) + '%', good: cost <= bud },
+      ],
+      g1: svg, g1c: '구조: 캐릭터 하나. 반으로 나누는 횟수가 적으면 파랑 선이 계단처럼 어긋납니다.',
+      g2: chart({ xs, series: [{ c: '#e0952f', y: c1 }], xmin: 1, xmax: 16, ymin: 0, ymax: Math.max(v.budget * 1.4, ...c1.slice(0, 10)), bands: [[Math.ceil(Math.log2(3 / PIX) - 1), 16, '#2e9d6a']],
+        vlines: [], marks: [{ x: v.it, y: cost / 1e6, c: '#e2577f', t: '내 선택' }, { x: 1, y: v.budget, c: '#8a6fd1', r: 4, t: '예산 ' + f(v.budget, 1) + '백만' }], xlabel: '반으로 나누는 횟수', ylabel: '계산 횟수 (백만)' }),
+      g2c: `성과: 횟수에 따른 계산량(주황). 초록 구간부터 오차가 화면 점보다 작아집니다. 계산량 = 캐릭터 ${v.chars} × 선 ${v.rays} × 횟수 × 덩어리 ${BLOBS}.`,
+      talk: [
+        ['doctor', ok ? `오차 ±${f(err, 4)}, 간격 ${f(gap, 3)}, 예산의 ${f(100 * cost / bud, 0)}%예요. 눈에 띄는 울퉁불퉁함이 없어졌습니다.` : err > PIX ? `오차가 ±${f(err, 4)}로 화면 점보다 커요. 3 ÷ 2^(횟수+1)이 ${PIX} 아래가 되려면 몇 번이 필요할까요?` : gap > GAPMAX ? `선 사이 간격 ${f(gap, 3)}이 넓어서 모서리가 각져 보여요.` : `예산의 ${f(100 * cost / bud, 0)}%라 화면이 버벅여요. 무엇이 꼭 필요한 만큼인지 보세요.`],
+        ['haru', `보고합니다. ${v.chars} × ${v.rays} × ${v.it} × ${BLOBS} = ${big(cost)}번 계산합니다.`],
+        ['fly', v.it >= 12 ? '오차가 0.0004라고? 화면 점이 0.01인데 그게 보여? 계산만 늘었는지 그래프를 봐.' : '횟수를 끝까지 올리면 제일 정확하잖아. 16으로 해 봐.'],
+        ['bot', cost > bud ? '정확도가 최우선입니다! 예산은 늘리면 됩니다!' : '선의 수를 400개로 하면 완벽합니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '예산 안에서 매끈한 테두리', s: `오차 ${PIX} 이하, 선 간격 ${GAPMAX} 이하, 예산 이하`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, cost: r.cost }; return r.ok; } },
+    { t: '함정 관찰: 더 정확해도 보이지 않는다', s: '맞춘 뒤 반으로 나누는 횟수만 4번 이상 더 올려, 화면 점보다 훨씬 작은 오차를 위해 계산이 1.5배 이상 느는 것 보기',
+      check: (v, r, st) => !!st.m1 && v.rays === st.m1.rays && v.chars === st.m1.chars && v.it >= st.m1.it + 4 && r.cost >= 1.5 * st.m1.cost },
+    { t: '조건이 바뀌어도: 캐릭터를 두 배로', s: '캐릭터 수를 처음 맞출 때의 두 배 이상으로 늘리고 다시 세 조건 지키기',
+      check: (v, r, st) => !!st.m1 && v.chars >= 2 * st.m1.chars && r.ok },
+  ],
+};
+
+// ── 장면 ③ 탐색 로봇 실험실 (4장·3장) ────────────────────────
+function rngf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const GOAL = { x: 6, y: -1 }, DECOY = { x: -2, y: 2 };
+function simRobot(sense, hp, s, decoy, seed, secs = 40) {
+  const R = rngf(seed), B = [{ ...GOAL, a: 1 }, { ...DECOY, a: decoy }], dt = 1 / 15, sp = 0.8;
+  const C = (x, y) => B.reduce((c, b) => c + b.a / (1 + ((x - b.x) ** 2 + (y - b.y) ** 2) / (s * s)), 0);
+  let x = -6, y = -0.5, h = R() * 6.283; const path = [];
+  for (let i = 0; i < secs / dt; i++) {
+    const gx = (C(x + hp, y) - C(x - hp, y)) / (2 * hp), gy = (C(x, y + hp) - C(x, y - hp)) / (2 * hp);
+    if (Math.hypot(gx, gy) > 1e-7) { let d = Math.atan2(gy, gx) - h; d = Math.atan2(Math.sin(d), Math.cos(d)); h += d * Math.min(1, sense * 2 * dt); }
+    const g = Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(6.283 * R()); h += g * 0.4 * Math.sqrt(dt) * 1.5;
+    x += Math.cos(h) * sp * dt; y += Math.sin(h) * sp * dt; x = Math.max(-9, Math.min(9, x)); y = Math.max(-5, Math.min(5, y));
+    if (i % 3 === 0) path.push([x, y]);
+    if (Math.hypot(x - GOAL.x, y - GOAL.y) < 0.6) return { ok: true, t: i * dt, path, stuck: false };
+  }
+  return { ok: false, t: secs, path, stuck: Math.hypot(x - DECOY.x, y - DECOY.y) < 2 };
+}
+function robotStats(sense, hp, s, decoy, n = 12) { let ok = 0, ts = 0, st = 0; const paths = []; for (let k = 0; k < n; k++) { const r = simRobot(sense, hp, s, decoy, 100 + k); if (k < 6) paths.push(r); if (r.ok) { ok++; ts += r.t; } else if (r.stuck) st++; } return { rate: ok / n, mean: ok ? ts / ok : 40, stuck: st / n, paths }; }
+const robotOK = r => r.rate >= 0.8 && r.mean <= 25;
+const ROBOT = {
+  id: 'robot', title: '③ 탐색 로봇 실험실', learn: [['../ch04.html', '4장 기울기'], ['../ch03.html', '3장 노이즈']],
+  situation: '아메바처럼 신호가 진한 쪽으로 기어가는 탐색 로봇을 만듭니다. 목표 신호기(오른쪽) 말고도 출발점 가까이에 약한 미끼 신호기가 있어서, 지금 로봇들은 모두 미끼 주변을 맴돕니다. 로봇 12대를 40초씩 돌려, 80% 이상이 25초 안에 목표에 닿게 해 주세요. 로봇은 양옆으로 "재는 간격"만큼 떨어진 곳의 신호를 비교합니다.',
+  env: [{ k: 's', label: '신호가 퍼지는 넓이', min: 1.8, max: 5, step: 0.1, v: 3, d: 1 },
+        { k: 'decoy', label: '미끼 신호 세기 (목표 = 1)', min: 0.3, max: 0.8, step: 0.05, v: 0.6 }],
+  dec: [{ k: 'sense', label: '신호 따르기', min: 0, max: 1, step: 0.05, v: 0.6 },
+        { k: 'hp', label: '양옆을 재는 간격', min: 0.1, max: 6, step: 0.1, v: 0.1, d: 1 }],
+  compute(v) {
+    const r = robotStats(v.sense, v.hp, v.s, v.decoy), ok = robotOK(r);
+    const W = 420, H = 240, X = x => 210 + x * 21, Y = y => 120 - y * 21;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="로봇 여섯 대의 경로와 두 신호기"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    for (const [b, a, c] of [[GOAL, 1, '#2e9d6a'], [DECOY, v.decoy, '#e2577f']]) for (const k of [3, 2, 1]) svg += `<circle cx="${X(b.x)}" cy="${Y(b.y)}" r="${(v.s * 21 * k * 0.55 * Math.sqrt(a)).toFixed(1)}" fill="${c}" opacity="${0.05 + 0.04 * (3 - k)}"/>`;
+    const cols = ['#2f7fb8', '#e0952f', '#8a6fd1', '#1b2430', '#0f9aa8', '#c2416b'];
+    r.paths.forEach((p, i) => { svg += `<polyline fill="none" stroke="${cols[i]}" stroke-width="1.4" opacity=".8" points="${p.path.map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}"/>`; });
+    svg += `<circle cx="${X(GOAL.x)}" cy="${Y(GOAL.y)}" r="7" fill="#2e9d6a"/><text x="${X(GOAL.x) - 14}" y="${Y(GOAL.y) + 22}" font-size="11" fill="#2e9d6a">목표</text>`;
+    svg += `<circle cx="${X(DECOY.x)}" cy="${Y(DECOY.y)}" r="6" fill="#e2577f"/><text x="${X(DECOY.x) - 12}" y="${Y(DECOY.y) - 12}" font-size="11" fill="#e2577f">미끼</text>`;
+    svg += `<rect x="${X(-6) - 5}" y="${Y(-0.5) - 5}" width="10" height="10" fill="#1b2430"/><text x="${X(-6) - 20}" y="${Y(-0.5) + 22}" font-size="11" fill="#5b6878">출발</text></svg>`;
+    const hx = [], hr = [], hs = []; for (let h = 0.1; h <= 6.01; h += 0.5) { const q = robotStats(v.sense, h, v.s, v.decoy, 8); hx.push(h); hr.push(q.rate); hs.push(q.stuck); }
+    return {
+      res: { ...r, ok },
+      cards: [
+        { l: '목표 도착 (80% 이상)', v: f(100 * r.rate, 0) + '%', good: r.rate >= 0.8 },
+        { l: '도착까지 평균 (25초 이하)', v: r.rate ? f(r.mean, 1) + '초' : '-', good: r.rate > 0 && r.mean <= 25 },
+        { l: '미끼에 갇힌 로봇', v: f(100 * r.stuck, 0) + '%', good: r.stuck < 0.2 },
+        { l: '도착도 갇힘도 아님 (헤맴)', v: f(100 * (1 - r.rate - r.stuck), 0) + '%', good: 1 - r.rate - r.stuck < 0.2 },
+      ],
+      g1: svg, g1c: '구조: 로봇 여섯 대의 40초 경로. 고리는 신호가 퍼진 넓이입니다.',
+      g2: chart({ xs: hx, series: [{ c: '#2e9d6a', y: hr }, { c: '#e2577f', y: hs }], xmin: 0.1, xmax: 6.1, ymin: 0, ymax: 1,
+        marks: [{ x: v.hp, y: r.rate, c: '#1b2430', t: '내 선택' }], xlabel: '양옆을 재는 간격', ylabel: '초록 도착 비율 · 분홍 갇힘 비율 (로봇 8대)' }),
+      g2c: '성과: 재는 간격에 따른 결과. 너무 가까이 재면 미끼의 작은 언덕에 갇히고, 너무 멀리 재면 목표를 건너뜁니다.',
+      talk: [
+        ['doctor', ok ? `${f(100 * r.rate, 0)}%가 평균 ${f(r.mean, 1)}초에 닿았어요. 넓게 재니까 미끼의 작은 언덕을 넘어 큰 언덕이 보인 거예요.` : r.stuck >= 0.5 ? `${f(100 * r.stuck, 0)}%가 미끼에 갇혔어요. 미끼 꼭대기에서는 양옆이 똑같아 보여서 기울기가 0이 됩니다.` : `도착이 ${f(100 * r.rate, 0)}%예요. 경로 그림에서 로봇들이 어디서 헤매는지 보세요.`],
+        ['moa', `보고합니다. 따르기 ${f(v.sense, 2)}, 재는 간격 ${f(v.hp, 1)}에서 도착 ${f(100 * r.rate, 0)}%, 갇힘 ${f(100 * r.stuck, 0)}%입니다.`],
+        ['fly', v.hp >= 5 ? '간격을 그렇게 넓히면 목표 양옆을 동시에 재잖아. 목표 위에서 오히려 길을 잃는 거 아냐?' : '간격은 짧을수록 정확한 거 아니었어? 4장에선 0.1이었는데.'],
+        ['bot', v.sense >= 0.9 ? '신호만 충실히 따르면 반드시 도착합니다!' : '따르기를 1로 하면 해결됩니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '목표에 빠르게 닿기', s: '도착 80% 이상, 평균 25초 이하', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 너무 멀리 재면 지나친다', s: '재는 간격을 5.5 이상으로 넓혀, 미끼에는 거의 안 갇히는데(20% 미만) 도착이 50% 아래로 떨어지는 것 보기',
+      check: (v, r) => v.hp >= 5.5 && r.stuck < 0.2 && r.rate < 0.5 },
+    { t: '조건이 바뀌어도: 신호가 퍼지는 넓이가 달라도', s: '퍼지는 넓이를 처음 성공 때의 1.5배 이상(또는 1/1.5 이하)으로 바꾸고 다시 첫 미션 조건 지키기',
+      check: (v, r, st) => !!st.m1 && (v.s >= st.m1.s * 1.5 - 1e-9 || v.s <= st.m1.s / 1.5 + 1e-9) && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { culture: CULTURE, studio: STUDIO, robot: ROBOT };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || CULTURE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>환경 조건 (초록)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>내 결정 (파랑)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">미션</h2><ul class="missions" id="ms"></ul>
+  <p class="back">배운 곳 다시 보기: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>값을 직접 움직이면 판정이 시작됩니다.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'culture'); const S = SCENES[id] || CULTURE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>
