@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 몸의 안과 밖을 정하는 값 — 거리장 · 아메바 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="아메바 몸이 어디까지인지를, 공간의 모든 곳에 값 하나를 매겨서 정합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 몸의 안과 밖을 정하는 값 — 거리장">
+<meta property="og:description" content="아메바 몸이 어디까지인지를, 공간의 모든 곳에 값 하나를 매겨서 정합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "몸의 안과 밖을 정하는 값 — 거리장", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["거리장", "등위선", "메타볼"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 거리장</a><a href="ch02.html">2 이분법</a><a href="ch03.html">3 노이즈</a><a href="ch04.html">4 기울기</a><a href="ch05.html">5 분열 문턱</a><a href="ch06.html">6 세제곱근</a><a href="ch07.html">7 두 배씩</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">아메바 수학 연구실 · 1장</div>
+<h1>몸의 안과 밖을 정하는 값 — 거리장</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 아메바 한 마리. 세포막은 숫자, 안쪽은 자음, 가운데 핵은 모음 글자로 되어 있다." width="1200" height="675"><figcaption>3D 놀이터 속 아메바 한 마리. 세포막은 숫자, 안쪽은 자음, 가운데 핵은 모음 글자로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 아메바 몸이 어디까지인지를, 공간의 모든 곳에 값 하나를 매겨서 정합니다.</li><li><b>왜 중요한가:</b> 모양이 끝없이 바뀌는 몸은 테두리를 미리 그려 둘 수 없습니다. 값으로 정해 두면 덩어리가 움직일 때 테두리가 저절로 따라옵니다.</li><li><b>현장에서는:</b> 지도의 등고선, 날씨 지도의 기압선, 3D 게임 속 물방울과 용암 표현이 같은 생각을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 거리장</span><i>→</i><span class="">2 이분법</span><i>→</i><span class="">3 노이즈</span><i>→</i><span class="">4 기울기</span><i>→</i><span class="">5 분열 문턱</span><i>→</i><span class="">6 세제곱근</span><i>→</i><span class="">7 두 배씩</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 아메바는 1초마다 모양이 바뀝니다. 테두리를 어떻게 그리면 좋을까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>점을 테두리에 하나씩 찍어 두고 움직이면… 아니, 혹이 새로 생기면 점이 모자라겠네요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 그래서 오늘은 테두리를 그리지 않고, 모든 자리에 &#x27;얼마나 몸 안쪽인가&#x27;라는 값을 매겨 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 아메바 몸은 둥글다가, 혹이 튀어나왔다가, 둘로 갈라집니다. 테두리 모양이 계속 바뀝니다.</p>
+      <p><b>앞 방법의 한계</b> — 테두리 점을 직접 움직이면 혹이 붙고 떨어질 때마다 점을 새로 이어야 하고, 선이 꼬이기 쉽습니다.</p>
+      <p><b>해법</b> — 몸을 덩어리 몇 개로 보고, 자리마다 &#x27;덩어리에 얼마나 가까운가&#x27;를 더합니다. 이 값이 1인 곳이 테두리입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 난로 여러 개가 있는 방에서 &#x27;따뜻함이 딱 20도인 곳&#x27;을 이으면, 난로를 옮길 때 그 선도 저절로 따라 움직입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> Σ랑 작은 4가 나와요. 뭐라고 읽고, 왜 하필 4예요?</div></div>
+      <p class="school">학교 수학으로 보면: 두 점 사이 거리, 거듭제곱, 여러 개 더하기(Σ)</p>
+      <div class="formula">값 f(자리) = Σ (r ÷ d)⁴<br>f &gt; 1 이면 몸 안,  f = 1 이면 테두리,  f &lt; 1 이면 몸 밖</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>d</b></td><td>그 자리에서 덩어리 중심까지의 거리</td></tr><tr><td><b>r</b></td><td>덩어리의 크기(반지름). 덩어리 하나면 테두리가 정확히 r 거리에 생김</td></tr><tr><td><b>⁴ (네제곱)</b></td><td>멀어지면 영향이 빨리 줄어듦. 거리가 2배면 영향은 1/16</td></tr><tr><td><b>Σ (시그마)</b></td><td>덩어리 모두의 값을 더하기</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>덩어리 하나(r = 1), 거리 2인 자리 → (1 ÷ 2)⁴ = <b>0.0625</b> → 1보다 작아 몸 밖</li><li>거리 0.8인 자리 → (1 ÷ 0.8)⁴ = 1.25⁴ = <b>2.441</b> → 몸 안</li><li>덩어리 둘(r = 1)이 2.2 떨어져 있을 때 한가운데 → 2 × (1 ÷ 1.1)⁴ = 2 × 0.683 = <b>1.366</b> → 1보다 커서 둘이 붙어 있음</li><li>같은 몸에 위족 4개: 제곱(²)으로 하면 위족 끝 ÷ 골짜기 = 1.22, 네제곱이면 <b>1.77</b> → 네제곱이라야 혹이 또렷함</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 값 하나만 정해 두면 덩어리가 어디로 가든 테두리는 &#x27;값이 1인 곳&#x27;으로 저절로 정해지는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 덩어리 하나 둘레의 값 0.0625, 1, 2.441을 표시한 동심원, 오른쪽은 덩어리 둘의 값이 더해져 땅콩 모양 테두리가 생기는 그림">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="200" cy="150" r="120" fill="#eef5fb" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<circle cx="200" cy="150" r="60" fill="#d8ecf8" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="200" cy="150" r="5" fill="#e0952f"/>
+<line x1="200" y1="150" x2="320" y2="150" stroke="#5b6878"/>
+<circle cx="248" cy="150" r="5" fill="#e2577f"/><text x="232" y="140" font-size="13" fill="#e2577f">2.441</text>
+<circle cx="260" cy="150" r="5" fill="#2f7fb8"/><text x="262" y="172" font-size="13" fill="#2f7fb8">1 (테두리)</text>
+<circle cx="320" cy="150" r="5" fill="#5b6878"/><text x="300" y="140" font-size="13" fill="#5b6878">0.0625</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">덩어리 하나: 거리 r에서 값이 정확히 1</text>
+<path d="M520 150 C520 85 600 85 625 120 C640 138 660 138 675 120 C700 85 780 85 780 150 C780 215 700 215 675 180 C660 162 640 162 625 180 C600 215 520 215 520 150 Z" fill="#d8ecf8" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="590" cy="150" r="5" fill="#e0952f"/><circle cx="710" cy="150" r="5" fill="#e0952f"/>
+<circle cx="650" cy="150" r="5" fill="#e2577f"/><text x="620" y="135" font-size="13" fill="#e2577f">1.366</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">덩어리 둘: 값을 더하면 가운데도 1을 넘어 하나로 붙음</text>
+</svg><figcaption>테두리는 그리는 것이 아니라 &#x27;값이 1인 곳&#x27;으로 저절로 생깁니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>덩어리 두 개를 끌어서 멀리 떼어 보세요. 언제 둘로 갈라질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>제곱이든 네제곱이든 결과는 같습니다! 숫자 하나 차이니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;제곱으로 바꾸기&#x27;를 켜고 위족 네 개를 봐.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>제곱이면 혹이 몸에 묻혀서 동그란 방석처럼 돼요. 네제곱이라야 손가락처럼 튀어나와요.</div></div></div>
+  <div id="anim" data-hint="밝은 점(덩어리 중심)을 끌어 보세요. 흰 선이 값 1인 테두리입니다." data-alt="몸의 안과 밖을 정하는 값 — 거리장 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?lobeR=0.48">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>등산 지도의 등고선은 &#x27;높이가 500 m인 곳&#x27;을 이은 선입니다. 산을 깎으면 그 선도 저절로 바뀝니다.</p></div><div><h3>현장에서는</h3><p>3D 게임의 물방울·용암·스파이크 같은 말랑한 물체, 의료 영상(CT)에서 장기 겉면을 뽑는 일, 날씨 지도의 기압선이 모두 &#x27;값이 같은 곳&#x27;을 잇는 방법을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 아메바의 세포막은 값으로 정해지지 않고, 안쪽 뼈대(세포골격)와 막의 장력이 함께 모양을 만듭니다. 여기서는 모양만 닮게 하는 그리기 규칙으로 단순하게 봤습니다. 또 네제곱도 영향이 끝없이 이어지므로, 아주 멀리 있는 덩어리도 조금은 테두리를 당깁니다.</p><p class="kicker" style="margin:6px 0 0">이 방법의 원조: Blinn, J. F. (1982) A Generalization of Algebraic Surface Drawing, ACM Transactions on Graphics 1(3) — "덩어리(blobby) 물체"</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_field.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>(r * r / d2) ** (n / 2)</code></td><td>(r ÷ d)ⁿ — 제곱근을 구하지 않으려고 거리의 제곱 d2를 바로 씀</td></tr><tr><td><code>f = f + ...</code></td><td>덩어리마다 값을 더함 (Σ)</td></tr><tr><td><code>ax.contour(..., levels=[1])</code></td><td>값이 1인 곳만 선으로 그리기</td></tr></table>
+    <pre class="code"><code># 1장 거리장 — 덩어리마다 (r ÷ 거리)⁴ 을 더해서, 값이 1인 곳을 몸의 경계로 삼는다
+# 실행: python ch01_field.py  →  ch01_field.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False   # 그래프 글자는 영어 (한글 글꼴이 없어도 깨지지 않게)
+
+def field(x, y, blobs, n=4):
+    &quot;&quot;&quot;blobs: [(가로, 세로, 반지름)]  n: 거리의 몇 제곱으로 줄어드나&quot;&quot;&quot;
+    f = 0.0
+    for bx, by, r in blobs:
+        d2 = (x - bx) ** 2 + (y - by) ** 2 + 1e-12
+        f = f + (r * r / d2) ** (n / 2)
+    return f
+
+one = [(0, 0, 1.0)]
+for d in (0.8, 1.0, 2.0):
+    print(f&quot;덩어리 하나(r=1), 거리 {d} → 값 {field(d, 0, one):.4f}&quot;, &quot;(안)&quot; if field(d, 0, one) &gt; 1 else &quot;(경계)&quot; if abs(field(d, 0, one) - 1) &lt; 1e-9 else &quot;(밖)&quot;)
+two = [(-1.1, 0, 1.0), (1.1, 0, 1.0)]
+print(f&quot;덩어리 둘(r=1, 2.2만큼 떨어짐) 한가운데 값 = 2 × (1/1.1)^4 = {field(0, 0, two):.3f} → 1보다 커서 붙어 있음&quot;)
+
+# 몸(r=1) + 위족 4개(덩어리 3개씩, 엔진과 같은 배치): 위족 끝과 위족 사이(골짜기)의 경계 반지름
+body_lobes = [(0, 0, 1.0)]
+for a in (0, 90, 180, 270):
+    for j in range(3):
+        e = 0.5 + 1.0 * (0.4 + 0.36 * j)
+        body_lobes.append((e * np.cos(np.radians(a)), e * np.sin(np.radians(a)), 0.48 * (1 - 0.14 * j)))
+def edge(angle, n):
+    lo, hi = 0.0, 5.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if field(m * np.cos(angle), m * np.sin(angle), body_lobes, n) &gt; 1: lo = m
+        else: hi = m
+    return lo
+for n in (2, 4):
+    tip, valley = edge(0, n), edge(np.pi / 4, n)
+    print(f&quot;{n}제곱: 위족 끝 {tip:.3f}, 골짜기 {valley:.3f} → 끝 ÷ 골짜기 = {tip / valley:.2f}&quot;)
+
+xs = np.linspace(-2.8, 2.8, 360); ys = np.linspace(-2.8, 2.8, 360)
+X, Y = np.meshgrid(xs, ys)
+fig, axs = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for ax, n in zip(axs, (2, 4)):
+    F = field(X, Y, body_lobes, n)
+    ax.imshow(np.log10(F), extent=(xs[0], xs[-1], ys[0], ys[-1]), origin=&quot;lower&quot;, cmap=&quot;viridis&quot;, vmin=-1.5, vmax=1)
+    ax.contour(X, Y, F, levels=[1], colors=&quot;white&quot;, linewidths=2)
+    ax.set_title(f&quot;Body + 4 lobes, power n = {n}  (white = value 1)&quot;); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_field.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">덩어리 하나(r=1), 거리 0.8 → 값 2.4414 (안)
+덩어리 하나(r=1), 거리 1.0 → 값 1.0000 (경계)
+덩어리 하나(r=1), 거리 2.0 → 값 0.0625 (밖)
+덩어리 둘(r=1, 2.2만큼 떨어짐) 한가운데 값 = 2 × (1/1.1)^4 = 1.366 → 1보다 커서 붙어 있음
+2제곱: 위족 끝 2.253, 골짜기 1.853 → 끝 ÷ 골짜기 = 1.22
+4제곱: 위족 끝 1.987, 골짜기 1.122 → 끝 ÷ 골짜기 = 1.77</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch01_field.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_field.webp" alt="몸의 안과 밖을 정하는 값 — 거리장 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_field.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;덩어리 거리장&#x27;을 그리는 코드를 써 줘.
+- 덩어리는 (가로, 세로, 반지름 r) 목록이다. 자리마다 값 f = Σ (r ÷ 거리)^n 을 더한다. 기본 n = 4.
+- 0으로 나누지 않도록 거리 제곱에 아주 작은 수를 더한다.
+- 덩어리 하나(r=1)에서 거리 0.8, 1.0, 2.0의 값을 소수 넷째 자리까지 출력한다.
+- 반지름 1 덩어리 둘이 2.2 떨어져 있을 때 한가운데 값을 출력한다.
+- 몸(r=1) 하나와, 0·90·180·270도 방향마다 덩어리 3개(거리 0.9, 1.26, 1.62, 반지름 0.48, 0.413, 0.346)를 둔다.
+  위족 끝(0도)과 골짜기(45도)의 경계 반지름을 이분법으로 찾아, n = 2와 n = 4일 때 &#x27;끝 ÷ 골짜기&#x27;를 출력한다.
+- 그림: n = 2와 n = 4 두 칸에 값의 지도(로그 눈금)와 값 1인 선을 흰색으로 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>n = 4 대신 제곱(n = 2)만 쓰는지 — 출력의 &#x27;끝 ÷ 골짜기&#x27;가 1.77이 아니라 1.22만 나오면 혹이 뭉개진 것입니다.</li><li>값을 더하지 않고 가장 가까운 덩어리 하나만 쓰는지(최댓값) — 그러면 두 덩어리 사이가 붙지 않고 1.366 대신 0.683이 나옵니다.</li><li>거리 제곱에 작은 수를 더하지 않아 덩어리 중심에서 0으로 나누기 경고가 나는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. (1 ÷ 2)⁴ = 1/16 = 0.0625입니다. 1보다 작으니 몸 밖이에요." data-wrong="1 ÷ 2 = 0.5를 네 번 곱해야 해요. 0.5 × 0.5 × 0.5 × 0.5를 계산해 보세요."><b>질문 1. 반지름 1인 덩어리 하나에서 거리 2인 자리의 값은?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="1">0.0625</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 ÷ 1)⁴ = 1이라 반지름 r 거리가 바로 테두리입니다." data-wrong="(r ÷ d)⁴ = 1이 되려면 d가 r과 같아야 해요."><b>질문 2. 덩어리 하나(r = 1)에서 값이 정확히 1인 곳은 중심에서 얼마나 떨어져 있나요?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제곱은 영향이 멀리 퍼져서, 위족 끝 ÷ 골짜기가 1.77에서 1.22로 줄어듭니다." data-wrong="멀어질 때 영향이 천천히 줄면 여러 덩어리 값이 넓게 겹쳐요. 1.77과 1.22를 비교해 보세요."><b>질문 3. 네제곱 대신 제곱(²)을 쓰면 아메바 모양은 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">혹이 더 또렷해진다</button><button class="opt" data-ok="1">혹이 몸에 묻혀 둥근 방석처럼 된다</button><button class="opt" data-ok="0">아메바가 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>테두리를 값으로 정해 두었습니다. 그런데 화면에 글자를 찍으려면 &#x27;값이 정확히 1인 자리&#x27;를 실제로 찾아야 합니다. 다음 장에서 그 방법을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>아메바 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 이분법</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>거리장</dt><dd>공간의 모든 자리에 &#x27;덩어리에 얼마나 가까운가&#x27;를 값으로 매긴 것</dd><dt>등위선</dt><dd>값이 같은 자리를 이은 선. 여기서는 값 1인 선이 세포막</dd><dt>메타볼</dt><dd>덩어리 값을 더해 서로 녹아 붙는 모양을 만드는 방법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

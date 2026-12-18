@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="둘로 갈라지는 아메바의 허리가 끊어지는 순간을 계산합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 허리는 언제 끊어질까 — 분열 문턱">
+<meta property="og:description" content="둘로 갈라지는 아메바의 허리가 끊어지는 순간을 계산합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "허리는 언제 끊어질까 — 분열 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["문턱", "네제곱근", "세포 분열"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 거리장</a><a href="ch02.html">2 이분법</a><a href="ch03.html">3 노이즈</a><a href="ch04.html">4 기울기</a><a href="ch05.html" class=on>5 분열 문턱</a><a href="ch06.html">6 세제곱근</a><a href="ch07.html">7 두 배씩</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">아메바 수학 연구실 · 5장</div>
+<h1>허리는 언제 끊어질까 — 분열 문턱</h1>
+<figure class="hero"><img src="img/preview_split.webp" alt="두 덩이로 갈라지는 아메바. 핵도 둘로 나뉘었고 가운데 허리가 가늘다." width="1200" height="675"><figcaption>두 덩이로 갈라지는 아메바. 핵도 둘로 나뉘었고 가운데 허리가 가늘다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 둘로 갈라지는 아메바의 허리가 끊어지는 순간을 계산합니다.</li><li><b>왜 중요한가:</b> 두 덩어리가 조금만 떨어져도 끊어지면 뚝 쪼개진 것처럼, 너무 늦게 끊어지면 고무줄처럼 보입니다.</li><li><b>현장에서는:</b> 물방울이 수도꼭지에서 떨어지는 순간, 반도체 회로에서 두 선이 붙었는지 판단하는 일에 같은 &#x27;문턱&#x27; 생각이 쓰입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 거리장</span><i>→</i><span class="">2 이분법</span><i>→</i><span class="">3 노이즈</span><i>→</i><span class="">4 기울기</span><i>→</i><span class="on">5 분열 문턱</span><i>→</i><span class="">6 세제곱근</span><i>→</i><span class="">7 두 배씩</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 아메바 두 덩이가 서로 멀어지고 있어요. 어느 순간 &#x27;둘&#x27;이 될까요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>허리가 가늘어지다가… 실처럼 되면? 그런데 &#x27;실처럼&#x27;이 몇이에요?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>좋은 질문입니다. 1장의 값으로 정확한 거리를 구할 수 있어요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 갈라질 때 두 덩어리의 거리는 조금씩 늘어나는데, 화면에는 &#x27;붙어 있음&#x27;과 &#x27;떨어짐&#x27; 둘 중 하나만 보입니다. 그 경계가 어디일까요?</p>
+      <p><b>앞 방법의 한계</b> — &#x27;거리가 2보다 크면 따로 그린다&#x27;처럼 아무 숫자를 정하면, 허리가 아직 두꺼운데 갑자기 둘로 나뉘거나 떨어졌는데 선이 남습니다.</p>
+      <p><b>해법</b> — 두 덩어리 한가운데가 가장 약한 곳입니다. 그곳의 값이 1 아래로 내려가는 순간 허리가 끊어집니다. 그 거리를 식으로 풉니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 줄다리기 줄의 가장 가는 곳이 끊어지는 곳입니다. 그곳만 보면 됩니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> ⁴√32 는 처음 봐요. 32를 어떻게 한다는 거예요?</div></div>
+      <p class="school">학교 수학으로 보면: 거듭제곱근(네제곱근), 방정식 풀기</p>
+      <div class="formula">한가운데 값 = 2 × (r ÷ (d/2))⁴ = 32r⁴ ÷ d⁴<br>끊어지는 순간: 32r⁴ ÷ d⁴ = 1  →  d = ⁴√32 × r ≈ 2.378 × r</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>d</b></td><td>두 덩어리 중심 사이 거리</td></tr><tr><td><b>d/2</b></td><td>한가운데에서 각 덩어리까지 거리</td></tr><tr><td><b>2 ×</b></td><td>덩어리 둘의 값을 더함</td></tr><tr><td><b>⁴√32</b></td><td>네 번 곱해서 32가 되는 수 = 2.378 (2.378⁴ ≈ 32)</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>r = 1, d = 2.2 → 2 × (2 ÷ 2.2)⁴ = 2 × 0.683 = <b>1.366</b> → 아직 붙어 있음</li><li>r = 1, d = 2.6 → 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = <b>0.700</b> → 끊어짐</li><li>끊어지는 거리 = ⁴√32 × r = <b>2.378 × r</b> (딸 반지름 0.794면 1.888)</li><li>놀이터에서는 갈라지기 시작 후 3초 중 <b>1.96초</b>에 허리가 끊어짐</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 한가운데 한 점만 보면 되니까, 식 하나로 끊어지는 거리가 딱 나오는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 880 260" role="img" aria-label="두 덩어리 사이 거리가 2.0, 2.3, 2.45, 2.8로 커지면서 허리가 가늘어지다 끊어지는 네 단계 그림">
+<rect width="860" height="260" fill="#fff"/>
+<g stroke="#2f7fb8" stroke-width="3" fill="#d8ecf8">
+<path d="M40 110 C40 60 100 60 125 85 C140 98 150 98 165 85 C190 60 230 60 230 110 C230 160 190 160 165 135 C150 122 140 122 125 135 C100 160 40 160 40 110Z"/>
+<path d="M255 110 C255 60 315 60 345 90 C355 100 365 100 375 90 C405 60 455 60 455 110 C455 160 405 160 375 130 C365 120 355 120 345 130 C315 160 255 160 255 110Z"/>
+<path d="M480 110 C480 60 540 60 572 98 C578 106 588 106 594 98 C626 60 686 60 686 110 C686 160 626 160 594 122 C588 114 578 114 572 122 C540 160 480 160 480 110Z" stroke="#e0952f"/>
+</g>
+<g stroke="#e2577f" stroke-width="3" fill="#fbe1e8"><circle cx="738" cy="110" r="42"/><circle cx="832" cy="110" r="42"/></g>
+<text x="90" y="200" font-size="13" fill="#5b6878">d = 2.0  값 2.0</text>
+<text x="305" y="200" font-size="13" fill="#5b6878">d = 2.3  값 1.14</text>
+<text x="520" y="200" font-size="13" fill="#e0952f">d ≈ 2.378  값 1</text>
+<text x="715" y="200" font-size="13" fill="#e2577f">d = 2.8  끊어짐</text>
+<text x="40" y="240" font-size="14" fill="#5b6878">한가운데 값이 1 아래로 내려가는 순간 둘이 됩니다 (r = 1)</text>
+</svg><figcaption>허리가 가장 가는 곳은 늘 한가운데입니다. 그 한 점의 값만 보면 끊어지는 순간을 알 수 있습니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>슬라이더로 두 덩어리를 떼어 보세요. 한가운데 값이 1이 되는 거리를 찾을 수 있나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>반지름이 1이니까 거리 2에서 끊어집니다! 1 + 1 = 2.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>원 두 개가 닿는 거리는 2 맞지. 그런데 값을 &#x27;더하는&#x27; 걸 잊었잖아. 2에서 한가운데 값을 봐.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>거리 2에서 값이 2.0이에요. 아직 두툼하게 붙어 있어요. 2.378쯤 가야 끊어져요.</div></div></div>
+  <div id="anim" data-hint="거리 슬라이더를 움직이거나 ▶로 자동으로 갈라 보세요. 주황 숫자가 한가운데 값입니다." data-alt="허리는 언제 끊어질까 — 분열 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?splitTime=6">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>수도꼭지에서 물방울이 길게 늘어나다 똑 떨어지는 순간, 치즈 피자를 들어 올릴 때 치즈가 끊어지는 순간도 &#x27;가장 가는 곳&#x27;에서 정해집니다.</p></div><div><h3>현장에서는</h3><p>반도체 회로 설계 프로그램은 두 금속 선의 모양을 값으로 보고, 너무 가까워 붙어 버리는지(합선) 문턱으로 판단합니다. 물방울·잉크 방울 모의실험도 같은 방식으로 &#x27;언제 떨어지나&#x27;를 정합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 아메바는 가운데에 수축 고리(액틴과 마이오신)가 생겨 허리를 조여서 나뉩니다. 여기서는 두 덩어리를 떼어 놓기만 했고, 모양은 1장의 값이 저절로 만들었습니다. 또 3D에서는 납작한 정도 때문에 위아래 방향 허리가 먼저 얇아져, 화면에서는 문턱보다 조금 일찍 끊어져 보일 수 있습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_split.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>2 * (2 * r / d) ** 4</code></td><td>한가운데 값 = 덩어리 둘 × (r ÷ (d/2))⁴</td></tr><tr><td><code>32 ** 0.25</code></td><td>네제곱근 ⁴√32 = 2.378</td></tr><tr><td><code>s * 3.3 &lt; 32 ** 0.25</code></td><td>엔진의 떼어 놓기 거리가 문턱을 넘는 때 찾기</td></tr></table>
+    <pre class="code"><code># 5장 분열 문턱 — 두 덩어리 사이 한가운데 값 = 2 × (2r/d)⁴. 1 아래로 내려가면 허리가 끊긴다.
+# 실행: python ch05_split.py  →  ch05_split.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def mid(r, d): return 2 * (2 * r / d) ** 4
+r = 1.0
+for d in (2.2, 2.6):
+    v = mid(r, d)
+    print(f&quot;r = 1, 거리 d = {d}: 한가운데 값 = 2 × (2/{d})^4 = {v:.3f} → {&#x27;붙어 있음&#x27; if v &gt; 1 else &#x27;끊어짐&#x27;}&quot;)
+gap = 32 ** 0.25 * r
+print(f&quot;끊어지는 거리 d = (32)^(1/4) × r = {gap:.3f} × r&quot;)
+rd = 1 / 2 ** (1 / 3)
+print(f&quot;딸 반지름 0.794이면 문턱 = {32 ** 0.25 * rd:.3f}&quot;)
+# 엔진: 거리 = smooth(u) × 3.3 × 딸 반지름. 문턱을 넘는 u와 시각(갈라지는 시간 3초)
+from math import isclose
+lo, hi = 0.0, 1.0
+for _ in range(40):
+    u = (lo + hi) / 2; s = u * u * (3 - 2 * u)
+    if s * 3.3 &lt; 32 ** 0.25: lo = u
+    else: hi = u
+print(f&quot;엔진에서 허리가 끊기는 때: 갈라지기 시작 후 {u*3:.2f}초 (3초 중)&quot;)
+
+ds = np.linspace(1.4, 3.4, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(ds, mid(r, ds), color=&quot;#2f7fb8&quot;); a1.axhline(1, color=&quot;#e0952f&quot;, ls=&quot;--&quot;); a1.axvline(gap, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_ylim(0, 6); a1.set_xlabel(&quot;distance between the two halves d (r = 1)&quot;); a1.set_title(f&quot;Value at the midpoint; breaks at d = {gap:.3f}&quot;)
+xs = np.linspace(-3, 3, 400); ys = np.linspace(-1.6, 1.6, 220); X, Y = np.meshgrid(xs, ys)
+for d, col in ((2.0, &quot;#2e9d6a&quot;), (2.3, &quot;#2f7fb8&quot;), (2.45, &quot;#e0952f&quot;), (2.8, &quot;#e2577f&quot;)):
+    F = (r * r / ((X - d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2 + (r * r / ((X + d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2
+    cs = a2.contour(X, Y, F, levels=[1], colors=col)
+    a2.plot([], [], color=col, label=f&quot;d = {d}&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8, loc=&quot;upper right&quot;); a2.set_title(&quot;Outline as the halves move apart&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_split.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">r = 1, 거리 d = 2.2: 한가운데 값 = 2 × (2/2.2)^4 = 1.366 → 붙어 있음
+r = 1, 거리 d = 2.6: 한가운데 값 = 2 × (2/2.6)^4 = 0.700 → 끊어짐
+끊어지는 거리 d = (32)^(1/4) × r = 2.378 × r
+딸 반지름 0.794이면 문턱 = 1.888
+엔진에서 허리가 끊기는 때: 갈라지기 시작 후 1.96초 (3초 중)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch05_split.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_split.webp" alt="허리는 언제 끊어질까 — 분열 문턱 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_split.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;두 덩어리가 떨어질 때 허리가 끊어지는 거리&#x27;를 구하는 코드를 써 줘.
+- 덩어리 값은 (r ÷ 거리)^4 이고 두 덩어리 값을 더한다. 값 1인 곳이 테두리다.
+- 반지름 r = 1인 두 덩어리의 한가운데 값 = 2 × (2r ÷ d)^4 을 d = 2.2와 2.6에서 소수 셋째 자리까지 출력하고, 붙어 있는지 끊어졌는지 적는다.
+- 끊어지는 거리 d = 32^(1/4) × r 을 출력하고, 딸 반지름 0.794일 때도 출력한다.
+- 떼어 놓는 거리가 smooth(u) × 3.3 × 딸 반지름 (smooth = 3u² − 2u³)일 때, 문턱을 넘는 u를 이분법으로 찾아
+  &#x27;3초 중 몇 초&#x27;인지 출력한다.
+- 왼쪽: d에 따른 한가운데 값 곡선과 1 선. 오른쪽: d = 2.0, 2.3, 2.45, 2.8의 테두리(값 1인 선)를 겹쳐 그린다.
+- 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>(r/d)⁴ 대신 (r/d)²로 계산해서 끊어지는 거리가 2.828이 나오는지 — 1장에서 정한 네제곱과 맞춰야 합니다.</li><li>두 덩어리 값을 더하지 않고 한쪽만 써서 문턱이 2.0(원이 닿는 거리)으로 나오는지 확인하세요.</li><li>한가운데 거리를 d/2가 아니라 d로 넣어서 값이 16배 작게 나오는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = 0.700으로 1보다 작아 끊어졌습니다." data-wrong="한가운데에서 각 덩어리까지는 1.3이에요. (1 ÷ 1.3)⁴을 구해서 2배 해 보세요."><b>질문 1. 반지름 1인 두 덩어리가 거리 2.6만큼 떨어졌을 때 한가운데 값과 상태는?</b><div class="opts"><button class="opt" data-ok="0">1.366, 붙어 있음</button><button class="opt" data-ok="1">0.700, 끊어짐</button><button class="opt" data-ok="0">2.0, 붙어 있음</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 32 ÷ d⁴ = 1에서 d = ⁴√32 ≈ 2.378입니다." data-wrong="2.0은 원 두 개가 닿는 거리, 2.828은 제곱으로 계산한 거리예요. 네제곱으로 풀어 보세요."><b>질문 2. 반지름 1인 두 덩어리의 허리가 끊어지는 거리는?</b><div class="opts"><button class="opt" data-ok="0">2.0</button><button class="opt" data-ok="1">2.378</button><button class="opt" data-ok="0">2.828</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2.378 × 0.794 = 1.888입니다. 문턱은 반지름에 비례합니다." data-wrong="끊어지는 거리 = 2.378 × r이에요."><b>질문 3. 딸 반지름이 0.794라면 끊어지는 거리는?</b><div class="opts"><button class="opt" data-ok="1">1.888</button><button class="opt" data-ok="0">2.378</button><button class="opt" data-ok="0">1.588</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>허리가 끊어지는 순간을 알았습니다. 그런데 나뉜 두 아메바는 얼마나 커야 할까요? 다음 장에서 &#x27;반&#x27;의 진짜 뜻을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 기울기</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 세제곱근</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>문턱</dt><dd>상태가 바뀌는 경계값. 여기서는 한가운데 값 1</dd><dt>네제곱근</dt><dd>네 번 곱해서 그 수가 되는 수. ⁴√32 ≈ 2.378</dd><dt>세포 분열</dt><dd>세포 하나가 둘로 나뉘는 일. 아메바는 이것으로 번식함</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

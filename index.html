@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아메바 수학 연구실 · creature_math_03_amoeba</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="아메바 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<meta property="og:description" content="숫자와 한글 자모로 만든 아메바 — 위족·먹이 찾기·분열 속 수학 일곱 가지">
+<link rel="icon" href="img/favicon.svg">
+<meta name="description" content="숫자와 한글 자모로 만든 아메바 — 위족 뻗기, 먹이 찾기, 분열에 들어 있는 수학을 직접 바꿔 보며 확인하는 연구실 콘텐츠">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
+  .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">creature_math_03 · 아메바 · 생물 수학 시리즈 3편</div>
+  <h1>아메바 수학 연구실</h1>
+  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
+
+  <a class="hero" href="playground.html"><img src="img/preview_split.webp" alt="두 덩이로 갈라지는 아메바. 핵도 둘로 나뉘었고 가운데 허리가 가늘다."></a>
+
+  <div class="cta">
+    <a class="main" href="playground.html">3D 놀이터 열기</a>
+    <a class="sub" href="playground.html?n=40">40마리 접시로 열기</a>
+    <a class="sub" href="https://github.com/adminmrobo/creature_math_03_amoeba">저장소 보기</a>
+  </div>
+
+  <p>이 아메바는 세포막이 숫자 0~9, 안쪽 세포질이 한글 자음, 가운데 핵이 모음으로 되어 있습니다. 위족(혹)을 제멋대로 뻗었다 들이고, 먹이 냄새가 진한 쪽으로 기어가고, 다 자라면 허리가 잘록해지며 둘로 갈라집니다. 이 모두가 몇 줄의 수학으로 계산됩니다. 놀이터에서 값을 바꾸면 그 수학이 움직임을 어떻게 바꾸는지 바로 볼 수 있습니다.</p>
+
+  <div class="three" style="border:1px solid var(--line);background:#f6f8fb;border-radius:14px;padding:18px 20px;margin:20px 0">
+    <h3 style="margin:0 0 8px;font-size:15px">처음 오신 분께 — 이 연구실을 3줄로</h3>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>무엇을:</b> 숫자와 한글 자모로 만든 아메바가 기어가고 둘로 나뉘는 원리를 일곱 장으로 나눠 봅니다.</li>
+      <li><b>왜 중요한가:</b> 모양이 바뀌는 물체 그리기, 답을 반씩 좁혀 찾기, 부드러운 무작위, 기울기, 문턱, 세제곱근, 지수 — 계산 과학의 기본 도구가 모두 들어 있습니다.</li>
+      <li><b>현장에서는:</b> 게임 그래픽, 의료 영상, 인공지능 학습(경사 하강법), 세균 배양, 금융 복리 계산에서 같은 계산을 씁니다.</li>
+    </ol>
+    <p style="font-size:13px;color:var(--sub);margin:8px 0 0">코드와 수식을 몰라도 됩니다. 장마다 그림 → 움직이는 실험 → 숫자 한 번 → 파이썬 코드(접기) → 그 코드를 만드는 프롬프트 순서로 갑니다.</p>
+  </div>
+
+  <h2 id="toc">목차 — 아메바 속 수학 일곱 가지</h2>
+  <table>
+    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr><tr><td>1</td><td><a href="ch01.html">몸의 안과 밖을 정하는 값 — 거리장</a></td><td>거리장</td></tr><tr><td>2</td><td><a href="ch02.html">테두리는 정확히 어디일까 — 이분법</a></td><td>이분법</td></tr><tr><td>3</td><td><a href="ch03.html">제멋대로지만 부드럽게 — 매끄러운 노이즈</a></td><td>값 노이즈</td></tr><tr><td>4</td><td><a href="ch04.html">냄새가 진한 쪽으로 — 기울기</a></td><td>기울기</td></tr><tr><td>5</td><td><a href="ch05.html">허리는 언제 끊어질까 — 분열 문턱</a></td><td>문턱</td></tr><tr><td>6</td><td><a href="ch06.html">반으로 나누면 반지름은 반일까 — 세제곱근</a></td><td>세제곱근</td></tr><tr><td>7</td><td><a href="ch07.html">한 마리가 접시를 채우기까지 — 지수 성장과 로그</a></td><td>지수 성장</td></tr>
+    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 <a href="worksheet/ch01.html">1장</a> · <a href="worksheet/ch02.html">2장</a> · <a href="worksheet/ch03.html">3장</a> · <a href="worksheet/ch04.html">4장</a> · <a href="worksheet/ch05.html">5장</a> · <a href="worksheet/ch06.html">6장</a> · <a href="worksheet/ch07.html">7장</a> / <a href="https://github.com/adminmrobo/creature_math_03_amoeba/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></td><td>강의·과제</td></tr>
+    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 배양 접시 관리실 · 그래픽 스튜디오 · 미로 탐색 로봇</a></td><td>종합 미션</td></tr>
+    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
+  </table>
+  
+
+  
+
+  <h2>등장인물</h2>
+  <table>
+    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
+    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
+    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
+    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
+  </table>
+
+  <h2>실제 놀이터 화면</h2>
+  <div class="cast">
+    <figure><a href="playground.html"><img src="img/preview_zoom.webp" alt="아메바 세포막을 가까이 본 모습. 경계를 따라 숫자 글자가 줄지어 있다." loading="lazy"></a><figcaption><b>가까이 보기</b> — 세포막은 숫자, 안쪽은 자음, 핵은 모음입니다.</figcaption></figure>
+    <figure><a href="playground.html?n=40"><img src="img/preview_dish.webp" alt="접시 가득 늘어난 아메바 수십 마리." loading="lazy"></a><figcaption><b>40마리 접시</b> — 나뉘고 또 나뉘어 접시가 찹니다.</figcaption></figure>
+  </div>
+
+  <section id="kg" style="margin-top:36px">
+    <h2>지식 색인</h2>
+    <dl style="display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px"><dt>거리장</dt><dd>공간의 모든 자리에 &#x27;덩어리에 얼마나 가까운가&#x27;를 값으로 매긴 것 <a href="ch01.html">(1장)</a></dd>
+<dt>등위선</dt><dd>값이 같은 자리를 이은 선. 여기서는 값 1인 선이 세포막 <a href="ch01.html">(1장)</a></dd>
+<dt>메타볼</dt><dd>덩어리 값을 더해 서로 녹아 붙는 모양을 만드는 방법 <a href="ch01.html">(1장)</a></dd>
+<dt>이분법</dt><dd>범위의 가운데를 재서 반을 버리는 일을 되풀이해 답을 찾는 방법 <a href="ch02.html">(2장)</a></dd>
+<dt>중간값 정리</dt><dd>이어진 값이 1보다 큰 곳과 작은 곳 사이에는 반드시 1인 곳이 있다는 성질 <a href="ch02.html">(2장)</a></dd>
+<dt>2의 거듭제곱</dt><dd>반씩 나눈 횟수만큼 정확도가 2배씩 좋아짐 <a href="ch02.html">(2장)</a></dd>
+<dt>값 노이즈</dt><dd>정수 자리마다 난수를 두고 그 사이를 부드럽게 이은 함수 <a href="ch03.html">(3장)</a></dd>
+<dt>스무스스텝</dt><dd>3t² − 2t³. 0에서 1로 가되 양 끝 기울기가 0인 곡선 <a href="ch03.html">(3장)</a></dd>
+<dt>위족</dt><dd>아메바가 몸을 내밀어 만드는 혹. 이것으로 기어가고 먹이를 감쌈 <a href="ch03.html">(3장)</a></dd>
+<dt>기울기</dt><dd>값이 가장 빨리 커지는 방향과 그 세기를 가리키는 화살표 (∇) <a href="ch04.html">(4장)</a></dd>
+<dt>중앙 차분</dt><dd>양옆으로 조금씩 떨어진 두 값의 차이를 거리로 나눠 기울기를 어림하는 방법 <a href="ch04.html">(4장)</a></dd>
+<dt>화학주성</dt><dd>생물이 화학 물질이 진한 쪽(또는 옅은 쪽)으로 움직이는 성질 <a href="ch04.html">(4장)</a></dd>
+<dt>문턱</dt><dd>상태가 바뀌는 경계값. 여기서는 한가운데 값 1 <a href="ch05.html">(5장)</a></dd>
+<dt>네제곱근</dt><dd>네 번 곱해서 그 수가 되는 수. ⁴√32 ≈ 2.378 <a href="ch05.html">(5장)</a></dd>
+<dt>세포 분열</dt><dd>세포 하나가 둘로 나뉘는 일. 아메바는 이것으로 번식함 <a href="ch05.html">(5장)</a></dd>
+<dt>세제곱근</dt><dd>세 번 곱해서 그 수가 되는 수. ∛2 ≈ 1.26 <a href="ch06.html">(6장)</a></dd>
+<dt>부피 보존</dt><dd>나뉘어도 몸의 양 합계는 그대로 <a href="ch06.html">(6장)</a></dd>
+<dt>겉넓이와 부피의 비</dt><dd>작게 나눌수록 몸의 양에 비해 막의 넓이가 커짐 <a href="ch06.html">(6장)</a></dd>
+<dt>지수 성장</dt><dd>일정한 시간마다 같은 배수로 늘어나는 것. N = N₀ × 2^(t/T) <a href="ch07.html">(7장)</a></dd>
+<dt>로그</dt><dd>지수를 거꾸로 푼 것. log₂N = 2를 몇 번 곱해야 N이 되나 <a href="ch07.html">(7장)</a></dd>
+<dt>두 배 시간</dt><dd>수가 두 배가 되는 데 걸리는 시간 T <a href="ch07.html">(7장)</a></dd></dl>
+  </section>
+  <section id="export" style="margin-top:28px">
+    <h2>꾸러미 (온톨로지·서지)</h2>
+    <p style="font-size:14px">장·개념·관계(거리장 → 이분법, 노이즈·기울기 → 위족, 세제곱근 → 지수 성장 등)와 참고 문헌을 JSON 하나로 묶었습니다. <a href="data/ontology.json" download>ontology.json 받기</a></p>
+  </section>
+
+  <p style="font-size:14px;margin-top:28px">생물 수학 시리즈: <a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">1편 해파리</a> · <a href="https://github.com/adminmrobo/creature_math_02_slime">2편 슬라임</a> · 3편 아메바 · <a href="https://github.com/adminmrobo/creature_math_04_virus">4편 바이러스</a></p>
+
+  <footer>
+    글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br>
+    creature_math_03_amoeba · 엔진 <a href="js/amoeba-core.js">amoeba-core.js</a> · 그리기 Three.js (MIT)
+  </footer>
+</main>
+</body>
+</html>
