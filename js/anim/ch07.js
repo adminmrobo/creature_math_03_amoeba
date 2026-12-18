@@ -13,8 +13,9 @@ export function mount(root) {
   loop(p, dt => {
     const T = p.val.T, out = [];
     for (const c of cells) {
-      if (c.s >= 0) { c.s += dt / 2; if (c.s >= 1) { const a = rnd() * 6.283; out.push({ x: c.x + Math.cos(a) * 0.5, y: c.y + Math.sin(a) * 0.5, age: 0, s: -1 }, { x: c.x - Math.cos(a) * 0.5, y: c.y - Math.sin(a) * 0.5, age: 0, s: -1 }); continue; } }
-      else { c.age += dt * (1 + 0.15 * rnd()); if (c.age >= T && cells.length < p.val.cap) c.s = 0; }
+      if (c.s >= 0) { c.s += dt;   // 갈라지는 1초도 T 안에 포함
+        if (c.s >= 1) { const a = rnd() * 6.283; out.push({ x: c.x + Math.cos(a) * 0.5, y: c.y + Math.sin(a) * 0.5, age: 0, s: -1 }, { x: c.x - Math.cos(a) * 0.5, y: c.y - Math.sin(a) * 0.5, age: 0, s: -1 }); continue; } }
+      else { c.age += dt * (0.925 + 0.15 * rnd()); if (c.age >= T - 1 && cells.length < p.val.cap) c.s = 0; }
       out.push(c);
     }
     cells = out;

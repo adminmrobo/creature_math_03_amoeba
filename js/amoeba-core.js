@@ -23,6 +23,7 @@ export const DEFAULTS = {
   cycle: 12,         // 태어나서 다시 나뉠 때까지 걸리는 시간(초) = 두 배가 되는 시간
   splitTime: 3,      // 갈라지는 데 걸리는 시간(초)
   autoSplit: 1,      // 1이면 때가 되면 저절로 나뉨
+  iters: 13,         // 2장: 선마다 반으로 나누는 횟수
   cap: 64,           // 접시에 들어갈 수 있는 최대 수
   fresnel: 2.2, film: 0.6, glow: 0.5,
 };
@@ -192,7 +193,7 @@ export class Cell {
       vx += Math.cos(ang) * ext; vz += Math.sin(ang) * ext;                 // 몸은 뻗은 위족 쪽으로 흘러감
     }
     const still = this.split ? 0 : 1;
-    const k = p.speed * R * still / (K * p.reach * 0.6);
+    const k = p.speed * R * still / (K * Math.max(p.reach, 0.05) * 0.6);   // reach가 0이어도 0으로 나누지 않게
     this.pos[0] += vx * k * dt; this.pos[2] += vz * k * dt;
     // 접시 가장자리에서 되돌아오기
     const rr = Math.hypot(this.pos[0], this.pos[2]), lim = this.d.radius - R * 1.2;
@@ -300,7 +301,7 @@ export class Dish {
           const at = t => field(b.c[0] + dx * t, b.c[1] + dy * t, b.c[2] + dz * t, B, fl);
           const hi = 4 * R;
           if (at(hi) > 1) continue;
-          const t = findEdge(at, 0, hi, 13);
+          const t = findEdge(at, 0, hi, p.iters);
           const x = b.c[0] + dx * t, y = b.c[1] + dy * t, z = b.c[2] + dz * t;
           if (y < 0.01) continue;
           // 이 자리를 가장 세게 만드는 덩어리가 나일 때만 찍음 (겹쳐 찍지 않게)

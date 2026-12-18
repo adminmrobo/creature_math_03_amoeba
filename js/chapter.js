@@ -86,26 +86,28 @@ export function label(g, txt, x, y, col = C.text, size = 14, align = 'left') {
 
 // ── 영어판(영상용): window.__LANG = 'en' 이면 화면 글자를 영어로 ─────────────
 const EN = {
-  '위에서 아래 줄 수': 'Rings (top to bottom)', '둘레 개수': 'Dots around', '짚어 볼 줄 (위에서 몇 번째)': 'Pick a ring (from the top)', '짚어 볼 자리 (둘레 몇 번째)': 'Pick a spot (around)',
-  '주황 = 짚은 줄,  하늘 = 짚은 세로선,  분홍 = 두 선이 만나는 점': 'orange = picked ring,  sky = picked line,  pink = where they meet',
-  '옆에서 본 모습: 꼭대기에서 기울기 θ': 'Side view: tilt from the top, θ', '위에서 본 모습: 둘레 각도 φ': 'Top view: angle around, φ',
-  '가장자리 빛 지수': 'Rim-light power', '짚어 볼 점의 각도 (멈춘 뒤 움직여 보세요)': 'Angle of the picked dot', '눈': 'eye',
-  '주황 = 바깥 방향,  초록 = 눈 쪽 방향': 'orange = surface normal,  green = toward the eye', '각도 0° (정면)': '0° (facing)', '90° (테두리)': '90° (rim)', '밝기': 'brightness',
-  '박동 주기 (초)': 'Pulse period (s)', '오므리는 시간 (초)': 'Squeeze time (s)', '펴지는 느림': 'Relax slowness', '끝 맞춤 빼기 (AI가 자주 하는 실수)': 'Drop the end fix (a common AI slip)',
-  '오므린 정도 (주황 구간 = 오므리는 시간)': 'Contraction (orange = squeeze time)', '시간 →': 'time →', '나머지 시계: 한 바퀴 = 주기': 'Remainder clock: one turn = one period', '종 단면': 'bell cross-section',
-  '미는 힘': 'Thrust', '1/30초마다 남는 속도': 'Speed kept every 1/30 s', '속도 (최근 8초): 오므릴 때 위로 뛰고, 매 장면 조금씩 깎임': 'Speed (last 8 s): jumps on each squeeze, shrinks every frame',
-  '움직임이 남는 비율': 'Motion kept (drag)', '아래로 당기는 힘': 'Pull downward', '보정 켜기 (끌려간 거리의 90%를 지난 자리에도 반영)': 'Correction on (90% of each pull also moves the previous position)',
-  '몸통 높이 — 촉수 끝이 이 선 위로 가면 "튀어 오름"': 'bell height — tip above this line = "flipped over"', '흰 점 = 몸통에 붙은 점 (끌어서 움직여 보세요),  흐린 점 = 지난 자리,  분홍 = 끝점': 'white = attached to the bell,  faint = previous positions,  pink = tip',
-  '해파리까지 거리 (멈춘 뒤 움직여 보세요)': 'Distance to the jellyfish', '연무(멀수록 흐리게) 켜기': 'Haze on (fainter when far)', '위에서 내려다본 모습': 'Seen from above', '화면': 'screen', '화면에 보이는 모습': 'What the screen shows',
-  '퍼지는 넓이 σ (시그마)': 'Spread σ (sigma)', '번짐 세기': 'Glow strength', '나눠 주는 몫의 합을 1로 맞추기': 'Make the shares add up to 1', '밝은 것만 골라서 흐리기': 'Blur only the bright dots',
-  '밝은 점만 골라 흐린 뒤 원래 그림에 더함': 'bright dots only, blurred, then added back', '모든 점을 흐려서 더함 → 배경까지 뿌옇게': 'everything blurred and added → the background goes hazy',
+  '덩어리 크기 r': 'Blob size r', '위족 덩어리 크기 (오른쪽 그림)': 'Pseudopod blob size (right)', '제곱으로 바꾸기 (AI가 자주 하는 실수)': 'Switch to squared (a common AI slip)',
+  '덩어리 둘 — 주황 점을 끌어 보세요': 'Two blobs: drag the orange dots', '몸 + 위족 4개(덩어리 3개씩)': 'Body + 4 pseudopods (3 blobs each)',
+  '선마다 반으로 나누는 횟수': 'Halvings per ray', '선의 수': 'Number of rays', '짚어 볼 선 (각도)': 'Pick a ray (angle)', '진짜 테두리(값 1인 선) 겹쳐 보기': 'Overlay the true edge (value = 1)',
+  '짚은 선 위의 남은 범위 (0 ~ 3)': 'Range left on the picked ray (0 to 3)', '초록 점 = 안쪽(값 > 1), 분홍 점 = 바깥': 'green = inside (value > 1),  pink = outside',
+  '꿈틀대는 빠르기': 'Wiggle speed', '뻗는 길이': 'Reach', '직선으로 잇기 (꺾임 있음)': 'Join with straight lines (kinks)',
+  '분홍 점 = 정수 자리의 난수, 선 = 그 사이 잇기 (오른쪽 끝이 지금)': 'pink = random value at each integer,  line = the join (right end = now)',
+  '냄새 따르기': 'Follow the smell', '기어가는 빠르기': 'Crawl speed', '기울기 화살표 보기': 'Show gradient arrows',
+  '캔버스를 누르면 가까운 먹이가 그 자리로 옮겨집니다': 'Tap the canvas to move the nearest food there',
+  '두 덩어리 사이 거리 d (▶이면 저절로)': 'Distance d between two blobs', '덩어리 반지름 r': 'Blob radius r', '제곱으로 바꾸기 (문턱이 달라짐)': 'Switch to squared (the threshold moves)',
+  '한가운데 값 (세로) ↔ 거리 d (가로)': 'midpoint value (up) vs distance d (across)',
+  '나눈 횟수 (자라지 않고)': 'Splits (without growing)', '반지름을 반으로 나누기 (틀린 방법)': 'Halve the radius (the wrong way)',
+  '점선 = 처음 아메바 (반지름 1)': 'dashed = the first amoeba (radius 1)', '전체 몸의 양': 'total volume', '전체 막 넓이': 'total membrane',
+  '두 배가 되는 시간 T (초)': 'Doubling time T (s)', '접시 한도': 'Dish limit', '로그 눈금 (1, 2, 4, 8… 같은 간격)': 'Log scale (1, 2, 4, 8… evenly spaced)',
+  '시간 →': 'time →', '▶ 움직이기': '▶ Play',
   '← 화면을 옆으로 밀면 나머지가 보입니다 →': '← swipe to see the rest →',
 };
 const RULES = [
-  [/^점 (\d+) × (\d+) = ([\d,]+)개$/, 'dots $1 × $2 = $3'],
-  [/^높이 (.+)$/, 'height $1'],
-  [/^거리 (.+)$/, 'distance $1'],
-  [/^흰 막대 = 원래 밝은 점 하나,  주황 = 흐린 뒤 \(합계 ([\d.]+)( ← 1보다 커서 화면이 밝아짐)?\)$/, (m, a, b) => `white = one bright dot,  orange = after the blur (sum ${a}${b ? ' ← above 1, the screen gets brighter' : ''})`],
+  [/^끝 ([\d.]+) ÷ 골짜기 ([\d.]+) = ([\d.]+)$/, 'tip $1 ÷ valley $2 = $3'],
+  [/^위족 (\d)$/, 'pseudopod $1'],
+  [/^한가운데 값 ([\d.]+)$/, 'midpoint $1'],
+  [/^끊어지는 거리 ([\d.]+)$/, 'breaks at $1'],
+  [/^파랑 = 접시 속 실제 수, 주황 점선 = 2\^\(t\/(\d+)\) \(한도 (\d+)\)$/, 'blue = real count in the dish,  orange dashed = 2^(t/$1) (limit $2)'],
 ];
 export function T(s) {
   if (window.__LANG !== 'en' || typeof s !== 'string') return s;
