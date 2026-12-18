@@ -32,7 +32,7 @@
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 위족 길이를 장면마다 난수로 정하면 어떻게 보일까요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>1초에 30번 새 숫자가 나오니까… 아메바가 덜덜 떨 것 같아요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그렇죠. 그래서 난수는 1초에 몇 번만 뽑고, 그 사이는 부드럽게 이어 줍니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 위족 길이를 장면마다 난수로 정하면 어떻게 보일까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>1초에 30번 새 숫자가 나오니까… 아메바가 덜덜 떨 것 같아요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그렇죠. 그래서 난수는 1초에 몇 번만 뽑고, 그 사이는 부드럽게 이어 줍니다.</div></div></div>
 </section>
 
 <section class="step" id="why">
@@ -47,13 +47,13 @@
     </div>
     <div class="box math">
       <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
-      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> t를 세제곱까지 하네요. 그냥 직선으로 이으면 안 돼요?</div></div>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> t를 세제곱까지 하네요. 그냥 직선으로 이으면 안 돼요?</div></div>
       <p class="school">학교 수학으로 보면: 일차함수와 삼차함수, 그리고 기울기(미분)</p>
       <div class="formula">t = x − (x의 정수 부분),   s(t) = 3t² − 2t³<br>노이즈(x) = a + (b − a) × s(t)     (a, b = 양옆 정수 자리의 난수)</div>
       <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>t</b></td><td>두 정수 자리 사이에서 얼마나 왔나 (0 ~ 1)</td></tr><tr><td><b>s(t)</b></td><td>부드러운 잇기. s(0) = 0, s(1) = 1, 양 끝 기울기 0</td></tr><tr><td><b>a, b</b></td><td>왼쪽·오른쪽 정수 자리에 미리 뽑아 둔 난수</td></tr><tr><td><b>직선 잇기</b></td><td>s(t) = t. 이어지긴 하지만 정수 자리에서 꺾임</td></tr></table>
       <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
       <ul class="calc"><li>3에서 0.2, 4에서 0.8일 때 x = 3.25 → t = 0.25</li><li>s(0.25) = 3 × 0.0625 − 2 × 0.015625 = 0.15625 → 0.2 + 0.6 × 0.15625 = <b>0.294</b></li><li>직선으로 이으면 0.2 + 0.6 × 0.25 = <b>0.35</b> (가운데 x = 3.5에서는 둘 다 0.5)</li><li>기울기 6t − 6t²: t = 0이면 <b>0</b>, t = 1이면 <b>0</b> → 정수 자리에서 꺾이지 않음</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 천천히 출발해서 천천히 도착하는 곡선이라, 돌을 밟는 순간에도 덜컥거리지 않는 거군요.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 천천히 출발해서 천천히 도착하는 곡선이라, 돌을 밟는 순간에도 덜컥거리지 않는 거군요.</div></div>
     </div>
   </div>
   <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
@@ -75,7 +75,7 @@
 
 <section class="step" id="experiment">
   <h2>④ 직접 움직여 보기</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>&#x27;직선으로 잇기&#x27;를 켜고 위족을 보세요. 무엇이 달라지나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>직선이 더 곧으니 더 깔끔합니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래프만 보지 말고 아메바를 봐. 1초마다 위족이 &#x27;툭&#x27; 하고 방향을 바꾸지?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>부드럽게 이으면 늘었다 줄었다가 숨 쉬는 것처럼 보여요.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>&#x27;직선으로 잇기&#x27;를 켜고 위족을 보세요. 무엇이 달라지나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>직선이 더 곧으니 더 깔끔합니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래프만 보지 말고 아메바를 봐. 1초마다 위족이 &#x27;툭&#x27; 하고 방향을 바꾸지?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>부드럽게 이으면 늘었다 줄었다가 숨 쉬는 것처럼 보여요.</div></div></div>
   <div id="anim" data-hint="꿈틀대는 빠르기를 올리거나, 직선 잇기를 켜서 비교해 보세요." data-alt="제멋대로지만 부드럽게 — 매끄러운 노이즈 실험 애니메이션"></div>
   <a class="playlink" href="playground.html?wiggle=1.2">3D 놀이터에서 이 값 바꿔 보기 →</a>
   <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
@@ -158,7 +158,7 @@ x = 3.5: 매끄럽게 0.5000  /  직선으로 0.5000
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. t = 0.5이면 s = 3 × 0.25 − 2 × 0.125 = 0.5라, 0.2 + 0.6 × 0.5 = 0.5입니다. 가운데에서는 직선과 같아요." data-wrong="t = 0.5를 3t² − 2t³에 넣어 보세요. 0.75 − 0.25 = 0.5입니다."><b>질문 1. 3에서 0.2, 4에서 0.8일 때, x = 3.5의 부드러운 값은?</b><div class="opts"><button class="opt" data-ok="0">0.294</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 기울기 6t − 6t²에 0을 넣으면 0이라, 정수 자리에서 꺾이지 않습니다." data-wrong="기울기 식 6t − 6t²에 t = 0을 넣어 보세요."><b>질문 2. 부드러운 잇기 s(t) = 3t² − 2t³의 t = 0일 때 기울기는?</b><div class="opts"><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">3</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1초에 30번 제멋대로 바뀌어 떨림처럼 보입니다. 그래서 난수는 정수 자리에만 두고 사이를 잇습니다." data-wrong="1초에 30번 완전히 다른 숫자가 나오면 어떻게 보일지 생각해 보세요."><b>질문 3. 장면마다(1/30초마다) 새 난수로 위족 길이를 정하면?</b><div class="opts"><button class="opt" data-ok="0">부드럽게 꿈틀댄다</button><button class="opt" data-ok="1">덜덜 떤다</button><button class="opt" data-ok="0">움직이지 않는다</button></div><div class="fb" aria-live="polite"></div></div>
   <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>위족이 살아 있는 것처럼 꿈틀댑니다. 하지만 아직 아무 데로나 갑니다. 다음 장에서는 먹이 쪽으로 가게 만듭니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>위족이 살아 있는 것처럼 꿈틀댑니다. 하지만 아직 아무 데로나 갑니다. 다음 장에서는 먹이 쪽으로 가게 만듭니다.</div></div></div>
 </section>
 
 <div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 이분법</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 기울기</a></div>

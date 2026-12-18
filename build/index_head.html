@@ -17,5 +17,6 @@
   body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.65; }
   main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
   .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
-  main img { max-width:100%; height:auto; } figure { margin:0; }
+  main img { max-width:100%; height:auto; }
+  .crew { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin:12px 0 8px; } .crew > div { display:grid; grid-template-columns:72px 1fr; grid-template-rows:auto 1fr; column-gap:12px; align-items:start; border:1px solid var(--line); border-radius:12px; padding:10px; } .crew img { grid-row:span 2; width:72px; height:72px; border-radius:50%; border:2px solid var(--line); object-fit:cover; background:#fff; } .crew b { font-size:15px; } .crew span { font-size:13px; color:var(--sub); line-height:1.5; } figure { margin:0; }
   .hero { display:block; margin:18px 0; } .hero img { width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); }

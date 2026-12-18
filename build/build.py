@@ -358,13 +358,15 @@ def index_page():
 
   {gal}
 
-  <h2>등장인물</h2>
-  <table>
-    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
-    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
-    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
-    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
-  </table>
+  <h2>연구실 식구</h2>
+  <div class="crew">
+    <div><img src="img/cast/doctor.png" alt="박사: 안경을 쓴 흰 가운의 연구실 책임자" width="96" height="96"><b>박사</b><span>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</span></div>
+    <div><img src="img/cast/jupanbot.png" alt="주판봇: 모니터 얼굴에 주판 몸을 가진 로봇" width="96" height="96"><b>주판봇</b><span>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</span></div>
+    <div><img src="img/cast/fruitfly.png" alt="초파리: 빨간 눈의 픽셀 초파리" width="96" height="96"><b>초파리</b><span>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</span></div>
+    <div><img src="img/cast/haru.png" alt="하루: 분홍 머리 조수" width="96" height="96"><b>하루</b><span>조수. 실험을 먼저 돌려 보고 숫자를 보고합니다.</span></div>
+    <div><img src="img/cast/sia.png" alt="시아: 검은 긴 머리 조수" width="96" height="96"><b>시아</b><span>조수. 수식이 낯선 분 대신 '왜'를 묻습니다.</span></div>
+    <div><img src="img/cast/moa.png" alt="모아: 밝은 갈색 머리 조수" width="96" height="96"><b>모아</b><span>조수. 일상의 예로 바꿔 말해 줍니다.</span></div>
+  </div>
 
   <h2>실제 놀이터 화면</h2>
   <div class="cast">

@@ -32,7 +32,7 @@
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 눈을 감고 빵 냄새를 따라 빵집을 찾는다면 어떻게 하겠어요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>왼쪽으로 한 발, 오른쪽으로 한 발 가 보고… 냄새가 더 진한 쪽으로 걸어요!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;양쪽을 재서 빼기&#x27;가 오늘의 수학, 기울기입니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 눈을 감고 빵 냄새를 따라 빵집을 찾는다면 어떻게 하겠어요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>왼쪽으로 한 발, 오른쪽으로 한 발 가 보고… 냄새가 더 진한 쪽으로 걸어요!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;양쪽을 재서 빼기&#x27;가 오늘의 수학, 기울기입니다.</div></div></div>
 </section>
 
 <section class="step" id="why">
@@ -47,13 +47,13 @@
     </div>
     <div class="box math">
       <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
-      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> ∇라는 거꾸로 된 세모가 나와요. 이건 뭐예요?</div></div>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> ∇라는 거꾸로 된 세모가 나와요. 이건 뭐예요?</div></div>
       <p class="school">학교 수학으로 보면: 변화율(기울기), 그리고 방향과 크기를 함께 가진 벡터</p>
       <div class="formula">냄새 C(자리) = Σ 1 ÷ (1 + 거리² ÷ 9)<br>기울기 ∇C ≈ ( [C(x+0.1) − C(x−0.1)] ÷ 0.2 ,  [C(z+0.1) − C(z−0.1)] ÷ 0.2 )</div>
       <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>C</b></td><td>냄새 진하기. 먹이 위에서 1, 멀어질수록 0에 가까워짐</td></tr><tr><td><b>9 (= 3²)</b></td><td>냄새가 퍼지는 넓이. 3만큼 떨어지면 진하기가 반</td></tr><tr><td><b>∇ (나블라)</b></td><td>기울기. 냄새가 가장 빨리 진해지는 방향을 가리키는 화살표</td></tr><tr><td><b>0.1, 0.2</b></td><td>양옆으로 0.1씩 떨어져 재고, 그 거리 0.2로 나눔 (차분)</td></tr></table>
       <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
       <ul class="calc"><li>먹이가 (4, 0)에 있고 아메바가 (0, 0)에 있을 때</li><li>오른쪽 (0.1, 0): 거리² 3.9² = 15.21 → 1 ÷ (1 + 1.69) = <b>0.37175</b></li><li>왼쪽 (−0.1, 0): 거리² 4.1² = 16.81 → 1 ÷ (1 + 1.868) = <b>0.34870</b></li><li>기울기 = (0.37175 − 0.34870) ÷ 0.2 = <b>0.1152</b>, 위아래는 0 → 오른쪽(먹이 쪽)으로</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 먹이가 어디 있는지 몰라도, 양옆 두 번만 재면 갈 방향이 나오네요.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 먹이가 어디 있는지 몰라도, 양옆 두 번만 재면 갈 방향이 나오네요.</div></div>
     </div>
   </div>
   <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
@@ -76,7 +76,7 @@
 
 <section class="step" id="experiment">
   <h2>④ 직접 움직여 보기</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>냄새 따르기를 0으로 내리면 아메바는 먹이에 닿을까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>기울기를 1로 두면 언제나 가장 가까운 먹이로 곧장 갑니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>먹이를 두 개 놓고 가운데쯤에 아메바를 둬 봐. &#x27;가장 가까운&#x27; 먹이로 가는지.</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>두 냄새가 더해져서 처음엔 가운데로 가다가, 한쪽으로 기울면 그쪽으로 가요. 0이면 한참 헤매고요.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>냄새 따르기를 0으로 내리면 아메바는 먹이에 닿을까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>기울기를 1로 두면 언제나 가장 가까운 먹이로 곧장 갑니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>먹이를 두 개 놓고 가운데쯤에 아메바를 둬 봐. &#x27;가장 가까운&#x27; 먹이로 가는지.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>두 냄새가 더해져서 처음엔 가운데로 가다가, 한쪽으로 기울면 그쪽으로 가요. 0이면 한참 헤매고요.</div></div></div>
   <div id="anim" data-hint="캔버스를 누르면 먹이를 옮길 수 있습니다. 화살표는 자리마다의 기울기입니다." data-alt="냄새가 진한 쪽으로 — 기울기 실험 애니메이션"></div>
   <a class="playlink" href="playground.html?sense=1">3D 놀이터에서 이 값 바꿔 보기 →</a>
   <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
@@ -171,7 +171,7 @@ plt.tight_layout(); plt.savefig(&quot;ch04_gradient.png&quot;)
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 차이 0.02305를 두 점 사이 거리 0.2로 나누면 0.1152이고, 양수라 오른쪽(먹이 쪽)입니다." data-wrong="차이 0.02305를 두 측정점 사이 거리 0.2로 나눠야 &#x27;거리 1당 변화&#x27;가 됩니다. 순서는 오른쪽 − 왼쪽이에요."><b>질문 1. 먹이 (4, 0), 아메바 (0, 0)에서 오른쪽 냄새 0.37175, 왼쪽 냄새 0.34870입니다. 기울기는?</b><div class="opts"><button class="opt" data-ok="0">0.02305</button><button class="opt" data-ok="1">0.1152</button><button class="opt" data-ok="0">−0.1152</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 기울기 화살표는 냄새가 진해지는 쪽을 가리킵니다. +x 쪽입니다." data-wrong="기울기의 x 성분이 양수, z 성분이 0이에요."><b>질문 2. 기울기가 (0, 0)에서 (0.1152, 0)입니다. 아메바는 어느 쪽 위족을 길게 뻗을까요?</b><div class="opts"><button class="opt" data-ok="1">오른쪽(+x)</button><button class="opt" data-ok="0">왼쪽(−x)</button><button class="opt" data-ok="0">위쪽(+z)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 결과에서도 20초 뒤 먹이까지 3.32가 남았습니다(따르기 0.6이면 0.16)." data-wrong="기울기를 무시하면 3장의 노이즈만 남아요."><b>질문 3. 냄새 따르기를 0으로 하면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">먹이로 곧장 간다</button><button class="opt" data-ok="1">노이즈대로 헤매다가 우연히 먹이에 닿는다</button><button class="opt" data-ok="0">움직이지 않는다</button></div><div class="fb" aria-live="polite"></div></div>
   <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>아메바가 먹이를 찾아갑니다. 먹고 자라면 언젠가 둘로 나뉘어야 합니다. 다음 장에서는 &#x27;언제 허리가 끊어지는가&#x27;를 계산합니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>아메바가 먹이를 찾아갑니다. 먹고 자라면 언젠가 둘로 나뉘어야 합니다. 다음 장에서는 &#x27;언제 허리가 끊어지는가&#x27;를 계산합니다.</div></div></div>
 </section>
 
 <div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 노이즈</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 분열 문턱</a></div>

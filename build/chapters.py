@@ -4,12 +4,12 @@
 # 숫자는 모두 python/ch0N_*.py 실행 결과와 같다.
 
 CAST = {
-    "doctor": ("박사", "img/cast/doctor.webp", "doctor"),
-    "bot": ("주판봇", "img/cast/jupanbot.webp", "bot"),
-    "fly": ("초파리", "img/cast/fruitfly.webp", "fly"),
-    "haru": ("하루", "img/cast/haru.webp", ""),
-    "sia": ("시아", "img/cast/sia.webp", ""),
-    "moa": ("모아", "img/cast/moa.webp", ""),
+    "doctor": ("박사", "img/cast/doctor.png", "doctor"),
+    "bot": ("주판봇", "img/cast/jupanbot.png", "bot"),
+    "fly": ("초파리", "img/cast/fruitfly.png", "fly"),
+    "haru": ("하루", "img/cast/haru.png", ""),
+    "sia": ("시아", "img/cast/sia.png", ""),
+    "moa": ("모아", "img/cast/moa.png", ""),
 }
 
 # 장면 그림: GPT 그림이 있으면 그것을, 없으면 3D 놀이터 장면을 쓴다 (build.py가 파일이 있는지 보고 고름)

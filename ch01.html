@@ -32,7 +32,7 @@
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 아메바는 1초마다 모양이 바뀝니다. 테두리를 어떻게 그리면 좋을까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>점을 테두리에 하나씩 찍어 두고 움직이면… 아니, 혹이 새로 생기면 점이 모자라겠네요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 그래서 오늘은 테두리를 그리지 않고, 모든 자리에 &#x27;얼마나 몸 안쪽인가&#x27;라는 값을 매겨 봅니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 아메바는 1초마다 모양이 바뀝니다. 테두리를 어떻게 그리면 좋을까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>점을 테두리에 하나씩 찍어 두고 움직이면… 아니, 혹이 새로 생기면 점이 모자라겠네요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 그래서 오늘은 테두리를 그리지 않고, 모든 자리에 &#x27;얼마나 몸 안쪽인가&#x27;라는 값을 매겨 봅니다.</div></div></div>
 </section>
 
 <section class="step" id="why">
@@ -47,13 +47,13 @@
     </div>
     <div class="box math">
       <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
-      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> Σ랑 작은 4가 나와요. 뭐라고 읽고, 왜 하필 4예요?</div></div>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> Σ랑 작은 4가 나와요. 뭐라고 읽고, 왜 하필 4예요?</div></div>
       <p class="school">학교 수학으로 보면: 두 점 사이 거리, 거듭제곱, 여러 개 더하기(Σ)</p>
       <div class="formula">값 f(자리) = Σ (r ÷ d)⁴<br>f &gt; 1 이면 몸 안,  f = 1 이면 테두리,  f &lt; 1 이면 몸 밖</div>
       <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>d</b></td><td>그 자리에서 덩어리 중심까지의 거리</td></tr><tr><td><b>r</b></td><td>덩어리의 크기(반지름). 덩어리 하나면 테두리가 정확히 r 거리에 생김</td></tr><tr><td><b>⁴ (네제곱)</b></td><td>멀어지면 영향이 빨리 줄어듦. 거리가 2배면 영향은 1/16</td></tr><tr><td><b>Σ (시그마)</b></td><td>덩어리 모두의 값을 더하기</td></tr></table>
       <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
       <ul class="calc"><li>덩어리 하나(r = 1), 거리 2인 자리 → (1 ÷ 2)⁴ = <b>0.0625</b> → 1보다 작아 몸 밖</li><li>거리 0.8인 자리 → (1 ÷ 0.8)⁴ = 1.25⁴ = <b>2.441</b> → 몸 안</li><li>덩어리 둘(r = 1)이 2.2 떨어져 있을 때 한가운데 → 2 × (1 ÷ 1.1)⁴ = 2 × 0.683 = <b>1.366</b> → 1보다 커서 둘이 붙어 있음</li><li>같은 몸에 위족 4개: 제곱(²)으로 하면 위족 끝 ÷ 골짜기 = 1.22, 네제곱이면 <b>1.77</b> → 네제곱이라야 혹이 또렷함</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 값 하나만 정해 두면 덩어리가 어디로 가든 테두리는 &#x27;값이 1인 곳&#x27;으로 저절로 정해지는 거네요.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 값 하나만 정해 두면 덩어리가 어디로 가든 테두리는 &#x27;값이 1인 곳&#x27;으로 저절로 정해지는 거네요.</div></div>
     </div>
   </div>
   <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
@@ -80,7 +80,7 @@
 
 <section class="step" id="experiment">
   <h2>④ 직접 움직여 보기</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>덩어리 두 개를 끌어서 멀리 떼어 보세요. 언제 둘로 갈라질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>제곱이든 네제곱이든 결과는 같습니다! 숫자 하나 차이니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;제곱으로 바꾸기&#x27;를 켜고 위족 네 개를 봐.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>제곱이면 혹이 몸에 묻혀서 동그란 방석처럼 돼요. 네제곱이라야 손가락처럼 튀어나와요.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>덩어리 두 개를 끌어서 멀리 떼어 보세요. 언제 둘로 갈라질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>제곱이든 네제곱이든 결과는 같습니다! 숫자 하나 차이니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;제곱으로 바꾸기&#x27;를 켜고 위족 네 개를 봐.</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>제곱이면 혹이 몸에 묻혀서 동그란 방석처럼 돼요. 네제곱이라야 손가락처럼 튀어나와요.</div></div></div>
   <div id="anim" data-hint="밝은 점(덩어리 중심)을 끌어 보세요. 흰 선이 값 1인 테두리입니다." data-alt="몸의 안과 밖을 정하는 값 — 거리장 실험 애니메이션"></div>
   <a class="playlink" href="playground.html?lobeR=0.48">3D 놀이터에서 이 값 바꿔 보기 →</a>
   <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
@@ -176,7 +176,7 @@ plt.tight_layout(); plt.savefig(&quot;ch01_field.png&quot;)
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. (1 ÷ 2)⁴ = 1/16 = 0.0625입니다. 1보다 작으니 몸 밖이에요." data-wrong="1 ÷ 2 = 0.5를 네 번 곱해야 해요. 0.5 × 0.5 × 0.5 × 0.5를 계산해 보세요."><b>질문 1. 반지름 1인 덩어리 하나에서 거리 2인 자리의 값은?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="1">0.0625</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 ÷ 1)⁴ = 1이라 반지름 r 거리가 바로 테두리입니다." data-wrong="(r ÷ d)⁴ = 1이 되려면 d가 r과 같아야 해요."><b>질문 2. 덩어리 하나(r = 1)에서 값이 정확히 1인 곳은 중심에서 얼마나 떨어져 있나요?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제곱은 영향이 멀리 퍼져서, 위족 끝 ÷ 골짜기가 1.77에서 1.22로 줄어듭니다." data-wrong="멀어질 때 영향이 천천히 줄면 여러 덩어리 값이 넓게 겹쳐요. 1.77과 1.22를 비교해 보세요."><b>질문 3. 네제곱 대신 제곱(²)을 쓰면 아메바 모양은 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">혹이 더 또렷해진다</button><button class="opt" data-ok="1">혹이 몸에 묻혀 둥근 방석처럼 된다</button><button class="opt" data-ok="0">아메바가 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
   <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>테두리를 값으로 정해 두었습니다. 그런데 화면에 글자를 찍으려면 &#x27;값이 정확히 1인 자리&#x27;를 실제로 찾아야 합니다. 다음 장에서 그 방법을 봅니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>테두리를 값으로 정해 두었습니다. 그런데 화면에 글자를 찍으려면 &#x27;값이 정확히 1인 자리&#x27;를 실제로 찾아야 합니다. 다음 장에서 그 방법을 봅니다.</div></div></div>
 </section>
 
 <div class="pager"><a href="index.html"><small>← 처음으로</small>아메바 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 이분법</a></div>

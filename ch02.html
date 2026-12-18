@@ -32,7 +32,7 @@
 
 <section class="step" id="situation">
   <h2>① 상황 — 오늘의 질문</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 1부터 1,000 사이 숫자 하나를 맞히는 놀이에서, 몇 번이면 반드시 맞힐까요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>&#x27;500보다 커?&#x27; 하고 물으면 반이 지워지니까… 열 번이요!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정답입니다. 오늘은 그 방법으로 아메바의 테두리를 찾습니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 1부터 1,000 사이 숫자 하나를 맞히는 놀이에서, 몇 번이면 반드시 맞힐까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>&#x27;500보다 커?&#x27; 하고 물으면 반이 지워지니까… 열 번이요!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정답입니다. 오늘은 그 방법으로 아메바의 테두리를 찾습니다.</div></div></div>
 </section>
 
 <section class="step" id="why">
@@ -47,13 +47,13 @@
     </div>
     <div class="box math">
       <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
-      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 2¹⁰ 같은 숫자가 나와요. 반씩 줄이는 게 왜 그렇게 빨라요?</div></div>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 2¹⁰ 같은 숫자가 나와요. 반씩 줄이는 게 왜 그렇게 빨라요?</div></div>
       <p class="school">학교 수학으로 보면: 2의 거듭제곱, 그리고 &#x27;사이에 있으면 반드시 지나간다&#x27;(중간값 정리)</p>
       <div class="formula">가운데 m = (안쪽 + 바깥) ÷ 2<br>f(m) &gt; 1 이면 안쪽 ← m,  아니면 바깥 ← m<br>k번 뒤 범위 폭 = 처음 폭 ÷ 2^k</div>
       <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>안쪽, 바깥</b></td><td>값이 1보다 큰 끝과 작은 끝. 테두리는 늘 이 둘 사이에 있음</td></tr><tr><td><b>m</b></td><td>두 끝의 가운데</td></tr><tr><td><b>2^k</b></td><td>k번 반으로 나눈 횟수. 10번이면 1,024조각</td></tr></table>
       <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
       <ul class="calc"><li>덩어리 하나(r = 1), 처음 범위 [0, 3] → 가운데 1.5의 값 (1 ÷ 1.5)⁴ = <b>0.198</b> → 바깥 → 범위 [0, 1.5]</li><li>가운데 0.75 → 값 <b>3.160</b> → 안쪽 → 범위 [0.75, 1.5]</li><li>가운데 1.125 → 값 0.624 → 바깥,  가운데 0.9375 → 값 1.295 → 안쪽</li><li>10번 뒤 범위 폭 = 3 ÷ 2¹⁰ = <b>0.00293</b> → 찾은 테두리 1.0005 (정답 1)</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 열 번만 물어도 3을 1,024조각 낸 만큼 정확해지네요. 놀이터는 선마다 열세 번 물어요.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 열 번만 물어도 3을 1,024조각 낸 만큼 정확해지네요. 놀이터는 선마다 열세 번 물어요.</div></div>
     </div>
   </div>
   <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
@@ -76,7 +76,7 @@
 
 <section class="step" id="experiment">
   <h2>④ 직접 움직여 보기</h2>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>선 하나에 몇 번 물어야 테두리가 매끈해 보일까요? 반복 횟수를 1부터 올려 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>백 번은 물어야 정확합니다! 많이 물을수록 좋습니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>선이 수천 개야. 백 번씩이면 1초에 30번 그릴 수 있겠어? 몇 번부터 눈에 차이가 없는지 봐.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>여섯 번쯤부터는 울퉁불퉁한 게 안 보여요. 열세 번이면 충분하네요.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>선 하나에 몇 번 물어야 테두리가 매끈해 보일까요? 반복 횟수를 1부터 올려 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>백 번은 물어야 정확합니다! 많이 물을수록 좋습니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>선이 수천 개야. 백 번씩이면 1초에 30번 그릴 수 있겠어? 몇 번부터 눈에 차이가 없는지 봐.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>여섯 번쯤부터는 울퉁불퉁한 게 안 보여요. 열세 번이면 충분하네요.</div></div></div>
   <div id="anim" data-hint="반복 횟수와 선의 수를 바꿔 보세요. 분홍 막대가 선 하나의 &#x27;남은 범위&#x27;입니다." data-alt="테두리는 정확히 어디일까 — 이분법 실험 애니메이션"></div>
   <a class="playlink" href="playground.html?detail=1.5">3D 놀이터에서 이 값 바꿔 보기 →</a>
   <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
@@ -173,7 +173,7 @@ plt.tight_layout(); plt.savefig(&quot;ch02_bisect.png&quot;)
   <h2>⑧ 확인 질문</h2>
   <div class="quiz" data-right="맞아요. 3 ÷ 2¹⁰ = 3 ÷ 1,024 = 0.00293입니다." data-wrong="10으로 나누는 게 아니라 2를 10번 곱한 1,024로 나눠야 해요."><b>질문 1. 처음 범위 폭이 3일 때, 10번 반으로 나누면 남는 폭은?</b><div class="opts"><button class="opt" data-ok="0">0.3</button><button class="opt" data-ok="0">0.0293</button><button class="opt" data-ok="1">0.00293</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.198 &lt; 1이라 이미 바깥이므로, 바깥쪽 끝을 1.5로 옮깁니다." data-wrong="값이 1보다 작으면 바깥이에요. 바깥쪽 끝(3)을 가운데로 옮겨 보세요."><b>질문 2. 범위 [0, 3]에서 첫 가운데 1.5의 값이 0.198이었습니다. 다음 범위는?</b><div class="opts"><button class="opt" data-ok="0">[1.5, 3]</button><button class="opt" data-ok="1">[0, 1.5]</button><button class="opt" data-ok="0">[0.75, 1.5]</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 4 ÷ 2¹³ = 4 ÷ 8,192 ≈ 0.0005입니다." data-wrong="2를 13번 곱하면 8,192예요. 4를 그것으로 나눠 보세요."><b>질문 3. 선 하나에 13번 반으로 나누면, 처음 폭 4는 얼마까지 줄어들까요?</b><div class="opts"><button class="opt" data-ok="1">약 0.0005</button><button class="opt" data-ok="0">약 0.3</button><button class="opt" data-ok="0">약 0.03</button></div><div class="fb" aria-live="polite"></div></div>
   <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이제 테두리의 자리를 실제로 찾을 수 있습니다. 다음 장에서는 이 몸에서 혹(위족)이 제멋대로, 그러나 부드럽게 뻗게 합니다.</div></div></div>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이제 테두리의 자리를 실제로 찾을 수 있습니다. 다음 장에서는 이 몸에서 혹(위족)이 제멋대로, 그러나 부드럽게 뻗게 합니다.</div></div></div>
 </section>
 
 <div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 거리장</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 노이즈</a></div>
