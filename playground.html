@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>아메바 놀이터 · creature_math_03_amoeba</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+<header>
+  <h1>아메바 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 아메바</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 세포막은 숫자, 안쪽 세포질은 자음, 가운데 핵은 모음으로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/amoeba-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>시작 수 · <a href="ch07.html">7장 두 배씩</a></h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1마리</button><button data-n="8">8마리</button><button data-n="40">40마리 접시</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">파랑 = 실제 수, 주황 점선 = 2<sup>t/T</sup> 예상 · <a href="ch07.html">7장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>몸 · 1장 거리장 / 2장 경계 찾기</h3>
+      <div class="row"><label>위족 덩어리 크기<code>lobeR</code><span class="v" id="v-lobeR"></span></label><input type="range" id="lobeR" min="0.2" max="0.9" step="0.01"><small class="hint">작으면 혹이 떨어져 나간 섬처럼, 크면 둥근 덩어리처럼 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>표면 글자 밀도<code>detail</code><span class="v" id="v-detail"></span></label><input type="range" id="detail" min="0.1" max="2" step="0.05"><small class="hint">경계를 찾는 선의 수. 높이면 막이 촘촘해지고 계산이 늘어남 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"><small class="hint">올리면 테두리만 가늘게 빛남</small></div>
+    </div>
+
+    <div class="group">
+      <h3>위족 · 3장 매끄러운 노이즈</h3>
+      <div class="row"><label>위족 수<code>lobes</code><span class="v" id="v-lobes"></span></label><input type="range" id="lobes" min="1" max="8" step="1"><small class="hint">1이면 한쪽으로만 뻗음 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>뻗는 길이<code>reach</code><span class="v" id="v-reach"></span></label><input type="range" id="reach" min="0" max="2.2" step="0.05"><small class="hint">0이면 동그란 공, 2.2면 불가사리처럼</small></div>
+      <div class="row"><label>꿈틀대는 빠르기<code>wiggle</code><span class="v" id="v-wiggle"></span></label><input type="range" id="wiggle" min="0" max="2" step="0.05"><small class="hint">노이즈를 읽는 속도. 0이면 굳고, 2면 바쁘게 꿈틀</small></div>
+    </div>
+
+    <div class="group">
+      <h3>먹이 찾기 · 4장 기울기</h3>
+      <div class="row"><label>냄새 따르는 정도<code>sense</code><span class="v" id="v-sense"></span></label><input type="range" id="sense" min="0" max="1" step="0.05"><small class="hint">0이면 제멋대로 헤매고, 1이면 먹이로 곧장 · <a href="ch04.html">4장</a></small></div>
+      <div class="row"><label>기어가는 빠르기<code>speed</code><span class="v" id="v-speed"></span></label><input type="range" id="speed" min="0" max="1.5" step="0.05"><small class="hint">1초에 몸 반지름의 몇 배만큼</small></div>
+    </div>
+
+    <div class="group">
+      <h3>분열 · 5장 문턱 / 6장 세제곱근 / 7장 두 배</h3>
+      <div class="row"><label>두 배가 되는 시간(초)<code>cycle</code><span class="v" id="v-cycle"></span></label><input type="range" id="cycle" min="4" max="30" step="1"><small class="hint">짧으면 금세 접시가 꽉 참 · <a href="ch07.html">7장</a></small></div>
+      <div class="row"><label>갈라지는 데 걸리는 시간(초)<code>splitTime</code><span class="v" id="v-splitTime"></span></label><input type="range" id="splitTime" min="1" max="8" step="0.5"><small class="hint">길게 하면 허리가 끊어지는 순간을 천천히 볼 수 있음 · <a href="ch05.html">5장</a></small></div>
+      <div class="btns"><button id="split">지금 나누기</button><button id="auto" class="on">저절로 나뉘기 켬</button></div>
+    </div>
+
+    <div class="group">
+      <h3>빛 번짐</h3>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">글자 가까이 보기</button>
+        <button id="food">먹이 더 놓기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 위족 크기를 0.2로 줄이면 혹이 몸에서 떨어져 나간 섬처럼 보입니다. 1장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_03_amoeba · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/amoeba-core.js">amoeba-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+
+<script type="module">
+import { Dish, DEFAULTS, population } from './js/amoeba-core.js';
+import { createView } from './js/amoeba-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['lobeR', 'detail', 'fresnel', 'lobes', 'reach', 'wiggle', 'sense', 'speed', 'cycle', 'splitTime', 'glow'];
+const fmt = { lobeR: 2, detail: 2, fresnel: 1, lobes: 0, reach: 2, wiggle: 2, sense: 2, speed: 2, cycle: 0, splitTime: 1, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?lobeR=0.3&sense=1
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const dish = new Dish(preset, { count: +(Q.get('n') || 1) });
+const view = createView(document.getElementById('stage'), dish, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = dish.p[k]; document.getElementById('v-' + k).textContent = (+dish.p[k]).toFixed(fmt[k]); }
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  dish.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+dish.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+const n0 = () => dish.start;
+function setCount(n) {
+  dish.start = n; dish.rebuild(); hist.length = 0;
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  view.setFollow(true, n > 1); view.zoomTo(n > 8 ? 30 : n > 1 ? 20 : 7.3);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (dish.start > 1) { view.setFollow(true, true); view.zoomTo(dish.start > 8 ? 30 : 20); }
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.setFollow(true, false); view.zoomTo(2.6); };
+document.getElementById('food').onclick = () => { dish.foodCount = Math.min(12, dish.foodCount + 2); while (dish.foods.length < dish.foodCount) dish.addFood(); };
+document.getElementById('split').onclick = () => { for (const c of dish.cells) if (!c.split && dish.cells.length < dish.p.cap) { c.age = dish.p.cycle; c.split = { u: 0, axis: c.heading + Math.PI / 2 }; break; } };
+document.getElementById('auto').onclick = e => { dish.p.autoSplit = dish.p.autoSplit ? 0 : 1; e.target.classList.toggle('on', !!dish.p.autoSplit); e.target.textContent = dish.p.autoSplit ? '저절로 나뉘기 켬' : '저절로 나뉘기 끔'; };
+document.getElementById('reset').onclick = () => { Object.assign(dish.p, DEFAULTS); dish.foodCount = 3; setCount(1); syncUI(); document.getElementById('auto').classList.add('on'); document.getElementById('auto').textContent = '저절로 나뉘기 켬'; };
+
+// 수 그래프 (7장): 실제 수와 2^(t/T)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 10, bot = h - 16, T = Math.max(60, dish.time + 5), cap = dish.p.cap;
+  const Y = n => bot - Math.log2(Math.max(1, n)) / Math.log2(cap) * (bot - top), X = t => pad + t / T * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath();
+  for (let i = 0; i <= 100; i++) { const t = T * i / 100, y = Y(Math.min(cap, population(t, n0(), dish.p.cycle))); i ? g.lineTo(X(t), y) : g.moveTo(X(t), y); }
+  g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); hist.forEach(([t, n], i) => i ? g.lineTo(X(t), Y(n)) : g.moveTo(X(t), Y(n))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('세로 = 수 (1, 2, 4, 8… 같은 간격)', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = dish.main;
+  statusEl.innerHTML =
+    `<span>글자 <b>${dish.count.toLocaleString()}</b></span>` +
+    `<span>아메바 <b>${dish.cells.length}</b></span>` +
+    `<span>반지름 <b>${m ? m.R.toFixed(2) : '-'}</b></span>` +
+    `<span>분열 <b>${dish.births}</b>번</span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { dish.step(DT); if (!hist.length || dish.time - hist[hist.length - 1][0] > 0.25) hist.push([dish.time, dish.cells.length]); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.AMOEBA = { dish, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.AMOEBA.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
