@@ -20,9 +20,9 @@
   main img { max-width:100%; height:auto; }
   .refs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
   .refs .ref { display:flex; flex-direction:column; gap:3px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; color:inherit; text-decoration:none; background:#fff; }
-  .refs .ref:hover { border-color:#b9d9c7; box-shadow:0 4px 12px rgba(20,40,60,.07); }
+  .refs .ref:hover { border-color:#b9d9c7; } .refs .ref > a:hover b { text-decoration:underline; }
   .refs .chs { align-self:flex-start; font-size:11px; font-weight:700; color:#fff; background:#2f8f63; border-radius:999px; padding:0 8px; }
-  .refs b { font-size:14px; line-height:1.4; } .refs span:last-child { font-size:13px; color:var(--sub); line-height:1.5; }
+  .refs .ref > a { color:inherit; text-decoration:none; } .refs b { font-size:14px; line-height:1.4; } .refs .ref > span:not(.chs) { font-size:13px; color:var(--sub); line-height:1.5; } .refs .shelf { margin-top:auto; padding-top:4px; font-size:12px; color:#2f7fb8 !important; }
   .sub { color:var(--sub); font-size:13px; }
   .toc-lead { font-size:14px; color:var(--sub); margin:-4px 0 12px; }
   .toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
