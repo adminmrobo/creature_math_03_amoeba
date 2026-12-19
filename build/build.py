@@ -6,6 +6,7 @@ import html, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS, MORE_QUIZ, SCENES, PREVIEWS
+from toc import cards as toc_cards
 
 SITE = "https://adminmrobo.github.io/creature_math_03_amoeba/"
 SERIES = "아메바 수학 연구실"
@@ -291,7 +292,7 @@ def index_page():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
     cover = ("img/cover_amoeba.webp", "연구실 식구 표지: 하얀 연구실 가운데 큰 접시 위에서 연두색 아메바 봇이 둘로 갈라지는 중. 하루는 두 손으로 볼을 감싸고 지켜보고, 모아는 먹이를 내밀고, 시아는 돋보기로 들여다보며, 박사가 가리키고, 주판봇은 옆에서 지켜보고, 초파리는 아메바에서 길게 늘어난 끈끈한 줄에 붙어 버둥거린다") \
         if exists("img/cover_amoeba.webp") else PREVIEWS["split"]
-    toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)
+    toc = toc_cards()
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
     kg = "\n".join(f'<dt>{E(a)}</dt><dd>{E(b)} <a href="{c["slug"]}.html">({c["num"]}장)</a></dd>' for c in CHAPTERS for a, b in c["kg"])
     gallery = [("sia", "1·2장 거리장과 경계", "시아의 돋보기 속에서 점들이 핵을 둘러싼 등고선처럼 겹겹이 놓여 있습니다. 몸의 테두리는 그중 '값이 1인 고리'입니다."),
@@ -300,7 +301,7 @@ def index_page():
                ("trays", "6·7장 부피와 두 배", "1, 2, 4, 8마리로 늘면서 하나하나는 0.794배씩 작아집니다. 그래도 몸의 양 합계는 그대로입니다. 모아는 다음 열여섯 마리를 담을 빈 접시를 내밉니다.")]
     gal = ""
     if all(exists(SCENES[k][0]) for k, _, _ in gallery):
-        gal = '<h2>아메바 봇과 노는 연구실 식구</h2>\n  <div class="cast">' + "".join(
+        gal = '<h2>아메바 봇 개발 및 테스트 과정</h2>\n  <div class="cast">' + "".join(
             f'<figure><img src="{SCENES[k][0]}" alt="{E(SCENES[k][1])}" loading="lazy"><figcaption><b>{E(t)}</b> — {E(d)}</figcaption></figure>' for k, t, d in gallery) + "</div>"
     vid = ""
     if exists("video/amoeba_build.mp4"):
@@ -348,12 +349,15 @@ def index_page():
   </div>
 
   <h2 id="toc">목차 — 아메바 속 수학 일곱 가지</h2>
-  <table>
-    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr>{toc}
-    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 {ws} / <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></td><td>강의·과제</td></tr>
-    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 배양 접시 관리실 · 그래픽 스튜디오 · 미로 탐색 로봇</a></td><td>종합 미션</td></tr>
-    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
-  </table>
+  <p class="toc-lead">그림 한 장으로 미리 보는 일곱 장입니다. 카드를 누르면 그 장으로 갑니다. 큰 얼굴은 그 장에서 박사와 함께 묻고 답하는 조수입니다.</p>
+  <div class="toc-grid">
+    {toc}
+    <a class="more" href="practice/"><img src="img/preview_dish.webp" alt="" loading="lazy"><b>마지막 장 · 실전 연습장</b><span>배양 접시 관리실 · 그래픽 스튜디오 · 탐색 로봇 실험실에서 일곱 가지를 섞어 푸는 미션 9개</span></a>
+    <a class="more" href="playground.html"><img src="img/preview_one.webp" alt="" loading="lazy"><b>3D 놀이터</b><span>일곱 가지를 한꺼번에 바꿔 보기</span></a>
+  </div>
+  <div class="toc-more">
+    <div class="more"><b>수업 자료</b><span>인쇄용 활동지 {ws} · <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> · <a href="python/check_ai.py">AI 코드 검사기</a></span></div>
+  </div>
   {vid}
 
   {gal}
