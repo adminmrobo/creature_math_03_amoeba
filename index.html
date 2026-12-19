@@ -18,6 +18,12 @@
   main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
   .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
   main img { max-width:100%; height:auto; }
+  .refs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .refs .ref { display:flex; flex-direction:column; gap:3px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; color:inherit; text-decoration:none; background:#fff; }
+  .refs .ref:hover { border-color:#b9d9c7; box-shadow:0 4px 12px rgba(20,40,60,.07); }
+  .refs .chs { align-self:flex-start; font-size:11px; font-weight:700; color:#fff; background:#2f8f63; border-radius:999px; padding:0 8px; }
+  .refs b { font-size:14px; line-height:1.4; } .refs span:last-child { font-size:13px; color:var(--sub); line-height:1.5; }
+  .sub { color:var(--sub); font-size:13px; }
   .toc-lead { font-size:14px; color:var(--sub); margin:-4px 0 12px; }
   .toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
   .toc-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; color:inherit; text-decoration:none; background:#fff; transition:transform .15s, box-shadow .15s; }
@@ -109,6 +115,14 @@
     <figure><a href="playground.html"><img src="img/preview_zoom.webp" alt="아메바 세포막을 가까이 본 모습. 경계를 따라 숫자 글자가 줄지어 있다." loading="lazy"></a><figcaption><b>가까이 보기</b> — 세포막은 숫자, 안쪽은 자음, 핵은 모음입니다.</figcaption></figure>
     <figure><a href="playground.html?n=40"><img src="img/preview_dish.webp" alt="접시 가득 늘어난 아메바 수십 마리." loading="lazy"></a><figcaption><b>40마리 접시</b> — 나뉘고 또 나뉘어 접시가 찹니다.</figcaption></figure>
   </div>
+
+  <section id="refs" style="margin-top:36px">
+    <h2>참고 학습 — 연구실의 다른 글과 이어 읽기</h2>
+    <p class="toc-lead">이 편의 장과 같은 수학을 다른 현장에서 쓰는 글입니다. 장 번호를 보고 골라 읽으세요.</p>
+    <div class="refs"><a class="ref" href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html"><span class="chs">1장 · 2장</span><b>∇ 특별편 · 렌더링 — 빛, 연기, 그림을 만드는 화살표</b><span>표면까지의 거리 지도에 기울기를 쓰면 표면 방향(법선)이 나옵니다. 아메바 막의 빛도 같은 계산입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html"><span class="chs">1장 · 4장</span><b>∇ 네 형제 — 언덕·샘·소용돌이·주변과의 차이</b><span>등고선과 그래디언트를 그림으로 봅니다. 1장의 값 1인 선, 4장의 냄새 화살표와 같은 그림입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/Recursive-Self-Improvement/part2/index.html"><span class="chs">2장</span><b>재귀적 자기개선 2편 — 반씩 나눠서 되돌리기</b><span>원인을 찾을 때 절반씩 되돌리면 최악 log₂(개수)번. 2장 이분법을 다른 현장에서 씁니다.</span></a><a class="ref" href="https://adminmrobo.github.io/drawing_lab_07/04_interp.html"><span class="chs">3장</span><b>그리기 연구실 07 · 보간과 베리에이션 시트</b><span>섞은 값 = A + t × (B − A). 3장에서 &#x27;직선으로 잇기&#x27;가 바로 이 식입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html"><span class="chs">3장</span><b>동작 라이브러리 — 곡선 보간으로 이음매 잇기</b><span>애니메이션 이음매에서 속도가 끊기지 않게 곡선으로 잇습니다. 3t² − 2t³과 같은 생각입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/12_gradient.html"><span class="chs">4장</span><b>수리 도감 12장 · 편미분과 그래디언트</b><span>여러 방향의 기울기를 모은 화살표. 4장 냄새 기울기의 수학을 차근차근 다룹니다.</span></a><a class="ref" href="https://adminmrobo.github.io/gradient_descent_zero_lab/textbook.html"><span class="chs">4장</span><b>제로부터 시작하는 경사하강법 · 친절한 기본서</b><span>아메바는 냄새가 진해지는 쪽으로, AI 학습은 오차가 줄어드는 쪽으로 걷습니다. 방향만 반대입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/2_activation.html"><span class="chs">5장</span><b>신경망은 틀리면서 배운다 2편 · 활성화 함수</b><span>값이 문턱을 넘으면 켜지는 계단 함수. 5장의 &#x27;한가운데 값이 1 아래로&#x27;와 같은 문턱 생각입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/graph_theory_lab/appendix_curvature.html"><span class="chs">7장</span><b>그래프 이론 부록 · 트리는 왜 말안장을 좋아할까</b><span>둘씩 갈라지면 n단계에 2ⁿ개. 7장의 두 배씩 늘어나는 접시와 같은 나무입니다.</span></a><a class="ref" href="https://adminmrobo.github.io/fintech_data_analysis/hands_on_01.html"><span class="chs">7장</span><b>핀테크 데이터 연구실 · 실제로 해보는 분석 #01</b><span>주가를 로그 눈금으로 그리면 &#x27;몇 배&#x27;가 같은 간격. 7장 수 그래프의 로그 눈금과 같습니다.</span></a></div>
+    <p style="font-size:14px;margin-top:12px"><b>생물 수학 시리즈</b>: <a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">01 해파리</a> <span class="sub">(구면좌표·내적·감쇠·베를레 적분)</span> · <a href="https://adminmrobo.github.io/creature_math_02_slime/">02 슬라임</a> <span class="sub">(말랑한 몸의 수학)</span> · <a href="https://adminmrobo.github.io/creature_math_04_virus/">04 바이러스</a> <span class="sub">(가상의 바이러스 봇과 확산 모형)</span></p>
+    <p style="font-size:14px;margin-top:4px"><b>전체 목록</b>: <a href="https://ahnboat.xyz/">ahnboat.xyz · AHNBOAT LAB</a> <span class="sub">— 연구실 콘텐츠 전체 목록(분야별 랙)과 대표 시리즈</span></p>
+  </section>
 
   <section id="kg" style="margin-top:36px">
     <h2>지식 색인</h2>

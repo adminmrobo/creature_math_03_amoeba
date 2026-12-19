@@ -7,6 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS, MORE_QUIZ, SCENES, PREVIEWS
 from toc import cards as toc_cards
+from refs import index_section as refs_index, chapter_block as refs_chapter
 
 SITE = "https://adminmrobo.github.io/creature_math_03_amoeba/"
 SERIES = "아메바 수학 연구실"
@@ -167,6 +168,8 @@ def page(c):
   <p><a class="playlink" href="worksheet/{c['slug']}.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
   {say([('doctor', c['close'])])}
 </section>
+
+{refs_chapter(c['num'])}
 
 {pager}
 
@@ -377,6 +380,8 @@ def index_page():
     <figure><a href="playground.html"><img src="img/preview_zoom.webp" alt="{E(PREVIEWS['zoom'][1])}" loading="lazy"></a><figcaption><b>가까이 보기</b> — 세포막은 숫자, 안쪽은 자음, 핵은 모음입니다.</figcaption></figure>
     <figure><a href="playground.html?n=40"><img src="img/preview_dish.webp" alt="{E(PREVIEWS['dish'][1])}" loading="lazy"></a><figcaption><b>40마리 접시</b> — 나뉘고 또 나뉘어 접시가 찹니다.</figcaption></figure>
   </div>
+
+  {refs_index()}
 
   <section id="kg" style="margin-top:36px">
     <h2>지식 색인</h2>
