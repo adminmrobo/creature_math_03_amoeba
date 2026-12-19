@@ -6,7 +6,7 @@
 
 생물 수학 시리즈 3편 · 1편 [해파리](https://github.com/adminmrobo/creature_math_01_jellyfish)
 
-![아메바가 둘로 갈라지는 순간](img/preview_split.webp)
+![연구실 식구 표지](img/cover_amoeba.webp)
 
 ## 들어 있는 것
 
@@ -62,7 +62,9 @@ python3 -m http.server 8000
 
 ## 그림
 
-표지와 장면 그림 4장은 GPT 이미지 API 작업 꾸러미로 요청합니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`). 그림이 들어오기 전에는 엔진으로 찍은 미리보기 그림이 그 자리를 대신합니다. 연구실 공통 수위 기준을 따릅니다.
+`img/`의 표지와 장면 그림 4장은 GPT 이미지 생성으로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 아메바 봇 설정 시트 `img/refs/ref_amoebabot_sheet.png`). 연구실 공통 수위 기준을 따랐습니다.
+
+![아메바 봇이 접시 위에서 1, 2, 4, 8마리로 늘어나는 장면](img/scene_04_doubling_trays.webp)
 
 ## 참고
 

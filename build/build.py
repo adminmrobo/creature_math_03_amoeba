@@ -289,7 +289,7 @@ def exists(p): return os.path.exists(os.path.join(ROOT, p))
 
 def index_page():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
-    cover = ("img/cover_amoeba.webp", "연구실 식구 픽셀 표지: 하얀 연구실 가운데 큰 접시 위에서 아메바 봇이 둘로 갈라지는 중. 하루는 놀라고, 모아는 먹이를 내밀고, 시아는 잘록한 허리를 돋보기로 보며, 박사가 가리키고, 주판봇은 세고, 초파리는 혹에 발이 붙었다") \
+    cover = ("img/cover_amoeba.webp", "연구실 식구 표지: 하얀 연구실 가운데 큰 접시 위에서 연두색 아메바 봇이 둘로 갈라지는 중. 하루는 두 손으로 볼을 감싸고 지켜보고, 모아는 먹이를 내밀고, 시아는 돋보기로 들여다보며, 박사가 가리키고, 주판봇은 옆에서 지켜보고, 초파리는 아메바에서 길게 늘어난 끈끈한 줄에 붙어 버둥거린다") \
         if exists("img/cover_amoeba.webp") else PREVIEWS["split"]
     toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
@@ -297,7 +297,7 @@ def index_page():
     gallery = [("sia", "1·2장 거리장과 경계", "시아의 돋보기 속에서 점들이 핵을 둘러싼 등고선처럼 겹겹이 놓여 있습니다. 몸의 테두리는 그중 '값이 1인 고리'입니다."),
                ("moa", "3·4장 위족과 먹이 찾기", "모아가 놓은 먹이 쪽으로 혹 하나가 길게 뻗습니다. 냄새가 진해지는 쪽(기울기)의 위족이 더 길어집니다."),
                ("haru", "5·6장 분열", "땅콩 모양으로 늘어난 아메바의 허리가 가늘어집니다. 한가운데 값이 1 아래로 내려가면 끊어집니다."),
-               ("trays", "6·7장 부피와 두 배", "1, 2, 4, 8마리로 늘면서 하나하나는 0.794배씩 작아집니다. 그래도 몸의 양 합계는 그대로입니다.")]
+               ("trays", "6·7장 부피와 두 배", "1, 2, 4, 8마리로 늘면서 하나하나는 0.794배씩 작아집니다. 그래도 몸의 양 합계는 그대로입니다. 모아는 다음 열여섯 마리를 담을 빈 접시를 내밉니다.")]
     gal = ""
     if all(exists(SCENES[k][0]) for k, _, _ in gallery):
         gal = '<h2>아메바 봇과 노는 연구실 식구</h2>\n  <div class="cast">' + "".join(
