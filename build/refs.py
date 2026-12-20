@@ -1,4 +1,5 @@
-# 참고 학습: 연구실(adminmrobo.github.io · ahnboat.xyz)의 다른 글 중 이 편의 장과 이어지는 것
+# 참고 학습: 연구실(adminmrobo.github.io)의 다른 해설 중 이 편의 장과 이어지는 것
+# ahnboat.xyz 블로그 글 32편은 여행·핀테크라 이어지는 글이 없어 넣지 않음
 # 고른 근거: ahnboat_lab_cover_status의 ontology.json 개념 검색(2026-12-19 기준) + 본문 확인
 from html import escape as E
 
@@ -31,42 +32,25 @@ SERIES = [
     ("02 슬라임", GH + "creature_math_02_slime/", "말랑한 몸의 수학"),
     ("04 바이러스", GH + "creature_math_04_virus/", "가상의 바이러스 봇과 확산 모형"),
 ]
-HUB = ("ahnboat.xyz · AHNBOAT LAB", "https://ahnboat.xyz/", "연구실 콘텐츠 전체 목록(분야별 랙)과 대표 시리즈")
-
-# ahnboat.xyz 연구실 서가 주소: ahnboat_lab_cover_status의 catalog.json(랙 번호)과 routes.json(영어 이름표)로 만듦
-AX = "https://ahnboat.xyz/#/lab-server/"
-SHELF = {
-    "vector_calculus_lab": ("수학 · 미분과 적분", AX + "rack05/mathematics/calculus"),
-    "Recursive-Self-Improvement": ("LLM 이해 · 재귀적 자기개선", AX + "rack04/llm-basics/recursive-self-improvement"),
-    "drawing_lab_07": ("캐릭터 디자인 · AI로 그리는 캐릭터", AX + "rack03/character-design/ai-principles"),
-    "motion_ai_series_lab": ("보고 알아보기 · 모션 AI", AX + "rack03/vision/motion-ai"),
-    "math_basic_for_ai_dictionary": ("수학 · 인공지능 수학", AX + "rack05/mathematics/math-for-ai"),
-    "optimization_3d_map": ("최적화 방법 · 수학 응용", AX + "rack05/optimization-methods/applied-math"),
-    "deep_learning_00_neural_net_learns": ("딥러닝 모델 · 딥러닝 A to Z", AX + "rack02/deep-learning-models/deep-learning-a-to-z"),
-    "graph_theory_lab": ("수학 · 그래프 이론", AX + "rack05/mathematics/graph-theory"),
-    "fintech_data_analysis": ("보험·핀테크 · 데이터 분석", AX + "rack06/insurtech-fintech/data-analysis"),
-}
-def shelf(u):
-    return SHELF[u[len(GH):].split("/")[0]]
 
 
 def index_section():
     cards = "".join(
         f'<div class="ref"><span class="chs">{" · ".join(f"{n}장" for n in chs)}</span><a href="{u}"><b>{E(t)}</b></a><span>{E(why)}</span>'
-        f'<a class="shelf" href="{shelf(u)[1]}">ahnboat.xyz 서가: {E(shelf(u)[0])} →</a></div>'
+        '</div>'
         for chs, t, u, why in REFS)
     series = " · ".join(f'<a href="{u}">{E(n)}</a> <span class="sub">({E(d)})</span>' for n, u, d in SERIES)
     return f'''<section id="refs" style="margin-top:36px">
-    <h2>참고 학습 — 연구실의 다른 글과 이어 읽기</h2>
-    <p class="toc-lead">이 편의 장과 같은 수학을 다른 현장에서 쓰는 글입니다. 장 번호를 보고 골라 읽으세요.</p>
+    <h2 id="more">참고 학습 — 함께 읽으면 좋은 글</h2>
+    <p class="toc-lead">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19). 장 번호를 보고 골라 읽으세요.</p>
     <div class="refs">{cards}</div>
     <p style="font-size:14px;margin-top:12px"><b>생물 수학 시리즈</b>: {series}</p>
-    <p style="font-size:14px;margin-top:4px"><b>전체 목록</b>: <a href="{HUB[1]}">{E(HUB[0])}</a> <span class="sub">— {E(HUB[2])}</span></p>
+    <p style="font-size:14px;margin-top:4px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>
   </section>'''
 
 
 def chapter_block(num):
     rs = [(t, u, why) for chs, t, u, why in REFS if num in chs]
-    items = "".join(f'<li><a href="{u}">{E(t)}</a> — {E(why)} <span class="kicker">(<a href="{shelf(u)[1]}">ahnboat.xyz 서가: {E(shelf(u)[0])}</a>)</span></li>' for t, u, why in rs)
-    more = f'<li><a href="index.html#refs">이 편 전체의 참고 학습 목록</a> · <a href="{HUB[1]}">ahnboat.xyz 연구실 전체 목록</a></li>'
-    return f'<section class="step" id="refs"><h2>더 읽기 — 연구실의 다른 글</h2><ul class="refs-ch">{items}{more}</ul></section>'
+    items = "".join(f'<li><a href="{u}">{E(t)}</a> — {E(why)}</li>' for t, u, why in rs)
+    more = f'<li><a href="index.html#refs">이 편 전체의 참고 학습 목록</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a></li>'
+    return f'<section class="step" id="refs"><h2>참고 학습 — 함께 읽으면 좋은 글</h2><ul class="refs-ch">{items}{more}</ul></section>'
