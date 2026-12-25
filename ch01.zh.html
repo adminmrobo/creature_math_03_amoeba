@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "몸의 안과 밖을 정하는 값 — 거리장", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["거리장", "등위선", "메타볼"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch01.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第1章 决定身体内外的数值 — 距离场 · 变形虫数学实验室">
 <meta name="dc.title" content="第1章 决定身体内外的数值 — 距离场 · 变形虫数学实验室">
@@ -215,7 +216,7 @@ plt.tight_layout(); plt.savefig(&quot;ch01_field.png&quot;)
 - 设置一个身体（r=1），以及在 0、90、180、270 度方向各放 3 个团块（距离 0.9、1.26、1.62，半径 0.48、0.413、0.346）。
   用二分法分别求出 0 度（伪足末端）与 45 度（凹陷处）的边界半径，输出 n = 2 和 n = 4 时的“末端 ÷ 凹陷处”。
 - 图像：在 n = 2 和 n = 4 两个子图中绘制数值图（对数刻度），并用白线画出数值为 1 的线。图中文字用英文。</pre></div>
-  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>确认是否只使用平方（n = 2）而非 n = 4——如果输出的“末端 ÷ 谷底”只得到 1.22 而不是 1.77，说明峰被抹平了。</li><li>是否没有累加数值，而只取最近的一个团块（最大值）— 这样两个团块之间不会相连，中间的数值会是 0.683 而不是 1.366。</li><li>是否在距离平方上加了极小的数，若没加，团块中心会出现除以零的警告。</li></ol>
+  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>检查是否只用了平方（n = 2）而不是 n = 4 —— 如果输出的“末端 ÷ 谷底”只有 1.22 而不是 1.77，说明隆起被压平了。</li><li>是否没有累加数值，而只取最近的一个团块（最大值）— 这样两个团块之间不会相连，中间的数值会是 0.683 而不是 1.366。</li><li>是否在距离平方上加了极小的数，若没加，团块中心会出现除以零的警告。</li></ol>
   <p class="kicker" style="margin:8px 0 0">以上列表是生成这类代码时常见的错误类型。要实际检查，请把 AI 生成的代码保存为 <code>ai.py</code>，然后用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch01 ai.py</code></p></div>
 </section>
 

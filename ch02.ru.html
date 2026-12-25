@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Глава 2. Где именно граница — бисекция · Лаборатория математики амёб">
 <meta name="dc.title" content="Глава 2. Где именно граница — бисекция · Лаборатория математики амёб">
@@ -97,10 +98,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="qa"><img src="img/cast/haru.png" alt="Хару"><div><b>Хару</b> Тут число 2¹⁰. Почему деление пополам так быстро работает?</div></div>
       <p class="school">По школьной математике: степени двойки и «между ними обязательно есть переход» (теорема о промежуточном значении)</p>
       <div class="formula">середина m = (ближний + дальний) ÷ 2<br>f(m) &gt; 1 → ближний ← m,  иначе дальний ← m<br>после k шагов ширина отрезка = исходная ширина ÷ 2^k</div>
-      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>ближний, дальний</b></td><td>конец, где значение больше 1, и конец, где значение меньше 1. Граница всегда между ними</td></tr><tr><td><b>m</b></td><td>середина двух концов</td></tr><tr><td><b>2^k</b></td><td>Число делений пополам на k. При 10 делениях — 1 024 кусочка.</td></tr></table>
+      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>ближний, дальний</b></td><td>конец, где значение больше 1, и конец, где значение меньше 1. Граница всегда между ними</td></tr><tr><td><b>m</b></td><td>середина двух концов</td></tr><tr><td><b>2^k</b></td><td>Сколько раз делили пополам. При 10 разах — 1 024 части</td></tr></table>
       <h3 style="margin-top:12px">Попробуем на числах</h3>
       <ul class="calc"><li>один комочек (r = 1), исходный отрезок [0, 3] → значение в середине 1.5: (1 ÷ 1.5)⁴ = <b>0.198</b> → дальний → отрезок [0, 1.5]</li><li>середина 0.75 → значение <b>3.160</b> → ближний → отрезок [0.75, 1.5]</li><li>середина 1.125 → значение 0.624 → дальний,  середина 0.9375 → значение 1.295 → ближний</li><li>после 10 шагов ширина отрезка = 3 ÷ 2¹⁰ = <b>0.00293</b> → найденная граница 1.0005 (верно: 1)</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Хару"><div><b>Хару</b>, всего десять вопросов — и вы уже точны, как если бы разрезали 3 на 1 024 кусочка. На детской площадке мы задаём тринадцать вопросов на каждую линию.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Хару"><div><b>Хару</b> Всего десять вопросов — и получается так же точно, как если бы 3 разделили на 1 024 части. На площадке спрашивают тринадцать раз на каждой линии.</div></div>
     </div>
   </div>
   <p class="relax">Здесь можно и остановиться. Числа выше те же, что на панели опыта и в Python-коде ниже.</p>

@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 2 Đường viền nằm chính xác ở đâu — Chia đôi · Phòng thí nghiệm Toán học Amip">
 <meta name="dc.title" content="Chương 2 Đường viền nằm chính xác ở đâu — Chia đôi · Phòng thí nghiệm Toán học Amip">
@@ -97,10 +98,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Con số như 2¹⁰ là sao vậy ạ? Sao cứ chia đôi lại nhanh thế?</div></div>
       <p class="school">Theo toán học phổ thông: lũy thừa của 2, và "nếu hai đầu khác dấu thì chắc chắn có điểm giữa" (định lý giá trị trung gian)</p>
       <div class="formula">Điểm giữa m = (đầu trong + đầu ngoài) ÷ 2<br>f(m) &gt; 1 thì đầu trong ← m,  còn lại đầu ngoài ← m<br>Sau k lần, độ rộng khoảng = độ rộng ban đầu ÷ 2^k</div>
-      <table class="parts"><tr><th>Ký hiệu</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>Đầu trong, đầu ngoài</b></td><td>Đầu có giá trị lớn hơn 1 và đầu có giá trị nhỏ hơn 1. Đường viền luôn nằm giữa hai đầu này</td></tr><tr><td><b>m</b></td><td>Điểm giữa của hai đầu</td></tr><tr><td><b>2^k</b></td><td>Số lần chia đôi k lần. Chia 10 lần thì được 1.024 mảnh.</td></tr></table>
+      <table class="parts"><tr><th>Ký hiệu</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>Đầu trong, đầu ngoài</b></td><td>Đầu có giá trị lớn hơn 1 và đầu có giá trị nhỏ hơn 1. Đường viền luôn nằm giữa hai đầu này</td></tr><tr><td><b>m</b></td><td>Điểm giữa của hai đầu</td></tr><tr><td><b>2^k</b></td><td>Số lần chia đôi k lần. Chia 10 lần thì được 1,024 mảnh</td></tr></table>
       <h3 style="margin-top:12px">Thử tính bằng số</h3>
       <ul class="calc"><li>Một khối (r = 1), khoảng ban đầu [0, 3] → giá trị tại điểm giữa 1.5 là (1 ÷ 1.5)⁴ = <b>0.198</b> → ngoài → khoảng mới [0, 1.5]</li><li>Điểm giữa 0.75 → giá trị <b>3.160</b> → trong → khoảng [0.75, 1.5]</li><li>Điểm giữa 1.125 → giá trị 0.624 → ngoài,  điểm giữa 0.9375 → giá trị 1.295 → trong</li><li>Sau 10 lần, độ rộng khoảng = 3 ÷ 2¹⁰ = <b>0.00293</b> → đường viền tìm được 1.0005 (đáp số 1)</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> chỉ cần hỏi mười lần là đã chính xác như khi chia 3 thành 1.024 mảnh rồi. Sân chơi thì hỏi mỗi đường thẳng mười ba lần.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Chỉ hỏi mười lần thôi mà đã chính xác như chia 3 thành 1,024 mảnh rồi nhỉ. Ở sân chơi thì mỗi đường hỏi mười ba lần đấy.</div></div>
     </div>
   </div>
   <p class="relax">Có thể dừng ở đây một chút. Các phép tính trên sẽ xuất hiện lại đúng với các giá trị ở bảng thí nghiệm và đoạn code Python bên dưới.</p>

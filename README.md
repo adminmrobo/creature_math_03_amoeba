@@ -495,7 +495,7 @@ Manzil oxiriga `?n=40` qo‘shsangiz, 40 ta amyoba likopcha bilan boshlanadi. `?
 
 ## Manbalar
 
-- Blinn, J. F. (1982). A Generalization of Algebraic Surface Drawing. *ACM Transactions on Graphics*. — masofa maydoni (metaball)
+- Blinn, J. F. (1982). A Generalization of Algebraic Surface Drawing. *ACM Transactions on Graphics*. — 거리장(메타볼)
 - Perlin, K. (1985). An Image Synthesizer. *SIGGRAPH*. — silliq shovqin
 - Lorensen, W. E., & Cline, H. E. (1987). Marching Cubes. *SIGGRAPH*. — izosirt nuqtalarni topish
 - three.js — https://threejs.org (MIT)

@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "반으로 나누면 반지름은 반일까 — 세제곱근", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["세제곱근", "부피 보존", "겉넓이와 부피의 비"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch06.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第6章 一分为二,半径会减半吗 — 立方根 · 变形虫数学实验室">
 <meta name="dc.title" content="第6章 一分为二,半径会减半吗 — 立方根 · 变形虫数学实验室">
@@ -71,7 +72,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="three">
   <h3>初次到访的朋友 — 用三句话了解本章</h3>
-  <ol><li><b>要做什么:</b>决定分开后两只变形虫的大小。使其体积(身体的量)各为一半。</li><li><b>为什么重要：</b> 半径减半时，身体的量各减少为 1/8，两者合计只剩 1/4，即身体的 3/4 消失了。</li><li><b>在现场:</b>把蛋糕平均分开、决定药丸大小、计算雨滴分裂时的大小,都用到同一原理。</li></ol>
+  <ol><li><b>要做什么:</b>决定分开后两只变形虫的大小。使其体积(身体的量)各为一半。</li><li><b>为什么重要：</b>半径减半，体量变为 1/8，两个加起来只剩 1/4，身体的 3/4 就消失了。</li><li><b>在现场:</b>把蛋糕平均分开、决定药丸大小、计算雨滴分裂时的大小,都用到同一原理。</li></ol>
   <p class="note">不懂代码和公式也没关系，Python 代码在最下方的折叠框里。</p>
   <div class="map" aria-label="全景地图"><span class="">1 距离场</span><i>→</i><span class="">2 二分法</span><i>→</i><span class="">3 噪声</span><i>→</i><span class="">4 斜率</span><i>→</i><span class="">5 分裂阈值</span><i>→</i><span class="on">6 立方根</span><i>→</i><span class="">7 一倍一倍</span></div>
 </div>
@@ -189,7 +190,7 @@ plt.tight_layout(); plt.savefig("ch06_cuberoot.png")
 - 分裂后 12 秒内体积从 0.5 均匀长到 1,输出年龄 0、6、12 秒时的半径。
 - 左图:不生长、分裂 0~6 次时,一个细胞的半径、体积和所有细胞的总表面积。右图:12 秒内的半径和体积。
 - 图中的文字用英文。</pre></div>
-  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>请确认子代半径是否取 0.5 —— 那样身体的量只剩 1/4。应看看是否为 0.7937。</li><li>是否按半径的平方计算体积,得到 1/√2 = 0.707?那是扁平圆片的情况。</li><li>生长期间是否把半径“均匀”增加(0.794 → 1 的直线),导致体积不是均匀增加?请确认年龄 6 秒时是否为 0.909。</li></ol>
+  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>检查女儿枝的半径是否取了 0.5 —— 那样体量只剩 1/4。请确认是否为 0.7937。</li><li>是否按半径的平方计算体积,得到 1/√2 = 0.707?那是扁平圆片的情况。</li><li>生长期间是否把半径“均匀”增加(0.794 → 1 的直线),导致体积不是均匀增加?请确认年龄 6 秒时是否为 0.909。</li></ol>
   <p class="kicker" style="margin:8px 0 0">以上清单是编写此类代码时常见的错误类型。要实际检查,请把 AI 生成的代码保存为 <code>ai.py</code>,再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值对照:<code>python check_ai.py ch06 ai.py</code></p></div>
 </section>
 

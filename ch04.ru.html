@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "냄새가 진한 쪽으로 — 기울기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["기울기", "중앙 차분", "화학주성"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch04.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Глава 4. Туда, где запах сильнее — наклон · Лаборатория математики амёбы">
 <meta name="dc.title" content="Глава 4. Туда, где запах сильнее — наклон · Лаборатория математики амёбы">
@@ -209,7 +210,7 @@ plt.tight_layout(); plt.savefig(&quot;ch04_gradient.png&quot;)
 - Пища (4, 0) и (−3, 5), точка стартует из (0, −4) и каждые 1/30 с сдвигается на 0.35 × 1/30.
   Направление поворачивается к наклону на «степень следования × 1.2 × 1/30» и плюс небольшое случайное колебание.
 - Для степеней следования 0, 0.6, 1.0 идём по 20 с, выводим расстояние до ближайшей пищи и рисуем три пути поверх карты запаха (цветом) и стрелок наклона. Подписи на графике — по-английски.</pre></div>
-  <div class="aicheck"><h3>Проверка ответа ИИ — сначала проверьте код, который написал ИИ, по этим пунктам</h3><ol><li>Поменяйте порядок «правая − левая» — получится наклон −0.1152? Тогда амёба убегает от пищи.</li><li>Check that the cell turns instantly in the direction of the tilt, so the path isn't only straight lines — it has to turn gradually to make the amoeba-like curve.</li><li>Направление определяется по положению пищи (atan2(пища − текущее место))? Это не запах, а подглядывание за ответом.</li></ol>
+  <div class="aicheck"><h3>Проверка ответа ИИ — сначала проверьте код, который написал ИИ, по этим пунктам</h3><ol><li>Поменяйте порядок «правая − левая» — получится наклон −0.1152? Тогда амёба убегает от пищи.</li><li>Проверьте, чтобы он сразу поворачивал по направлению наклона — тогда путь будет только прямым? Чтобы получилась изгибающаяся, как у амёбы, траектория, поворот должен происходить постепенно.</li><li>Направление определяется по положению пищи (atan2(пища − текущее место))? Это не запах, а подглядывание за ответом.</li></ol>
   <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохраните код от ИИ как <code>ai.py</code> и сравните с эталоном в <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
 </section>
 

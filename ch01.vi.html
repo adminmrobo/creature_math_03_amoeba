@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "몸의 안과 밖을 정하는 값 — 거리장", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["거리장", "등위선", "메타볼"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch01.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 1 Trường vô hướng định hình trong và ngoài của cơ thể — Phòng thí nghiệm Toán học Amip">
 <meta name="dc.title" content="Chương 1 Trường vô hướng định hình trong và ngoài của cơ thể — Phòng thí nghiệm Toán học Amip">
@@ -215,7 +216,7 @@ Lũy thừa 4: đầu chân 1.987, rãnh 1.122 → đầu ÷ rãnh = 1.77</div>
 - Đặt một thân (r=1) và, ở mỗi hướng 0·90·180·270 độ, ba khối (khoảng cách 0.9, 1.26, 1.62; bán kính 0.48, 0.413, 0.346).
   Tìm bằng chia đôi bán kính biên ở đầu chân (0 độ) và rãnh (45 độ), rồi in "đầu ÷ rãnh" khi n = 2 và n = 4.
 - Hình: vẽ hai ô cho n = 2 và n = 4, bản đồ giá trị (thang log) và đường giá trị 1 màu trắng. Chữ trên đồ thị viết bằng tiếng Anh.</pre></div>
-  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Kiểm tra xem có chỉ dùng bình phương (n = 2) thay vì n = 4 không — nếu "đỉnh ÷ thung lũng" trong đầu ra chỉ ra 1.22 chứ không phải 1.77 thì cái gờ đã bị làm nhòe.</li><li>Có chỉ lấy một khối gần nhất (giá trị lớn nhất) thay vì cộng không — làm vậy hai khối không dính nhau và kết quả là 0.683 thay vì 1.366.</li><li>Có thêm số nhỏ vào bình phương khoảng cách không — nếu không, tại tâm khối sẽ có cảnh báo chia cho 0.</li></ol>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Kiểm tra xem bạn có chỉ dùng bình phương (n = 2) thay vì n = 4 không — nếu kết quả "cuối ÷ đáy thung lũng" chỉ ra 1.22 thay vì 1.77 thì cái bướu đã bị san phẳng.</li><li>Có chỉ lấy một khối gần nhất (giá trị lớn nhất) thay vì cộng không — làm vậy hai khối không dính nhau và kết quả là 0.683 thay vì 1.366.</li><li>Có thêm số nhỏ vào bình phương khoảng cách không — nếu không, tại tâm khối sẽ có cảnh báo chia cho 0.</li></ol>
   <p class="kicker" style="margin:8px 0 0">Danh sách trên là các lỗi thường gặp khi viết loại code này. Để kiểm tra thật, hãy lưu code AI viết thành <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
 </section>
 

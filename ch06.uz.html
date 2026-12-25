@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "반으로 나누면 반지름은 반일까 — 세제곱근", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["세제곱근", "부피 보존", "겉넓이와 부피의 비"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch06.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="6-bob Yarimga bo'lsak radius yarim bo'ladimi — kubik ildiz · Amyoba matematika laboratoriyasi">
 <meta name="dc.title" content="6-bob Yarimga bo'lsak radius yarim bo'ladimi — kubik ildiz · Amyoba matematika laboratoriyasi">
@@ -71,7 +72,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="three">
   <h3>Birinchi marta kelganlar uchun — bu bobni 3 qatorda</h3>
-  <ol><li><b>Nima:</b> Bo'linib hosil bo'lgan ikki amyobaning hajmini belgilaymiz. Tana hajmi (hajm) teng yarimlarga bo'linsin.</li><li><b>Nega muhim:</b> Radius yarmiga tushsa, har bir jism hajmi 1/8 ga kamayadi, ikkalasi birgalikda 1/4 qoladi, ya’ni jismning 3/4 qismi yo‘qoladi.</li><li><b>Amaliyotda:</b> Tortni teng bo'lish, dori kapsulasining hajmini belgilash, tomchi bo'linganda kattalikni hisoblash — hammasida shu prinsip ishlaydi.</li></ol>
+  <ol><li><b>Nima:</b> Bo'linib hosil bo'lgan ikki amyobaning hajmini belgilaymiz. Tana hajmi (hajm) teng yarimlarga bo'linsin.</li><li><b>Nega muhim:</b> radiusni yarmiga kamaytirsangiz, tana hajmi har safar 1/8 ga tushadi, ikkalasi birgalikda atigi 1/4 qoladi va tananing 3/4 qismi yoʻqoladi.</li><li><b>Amaliyotda:</b> Tortni teng bo'lish, dori kapsulasining hajmini belgilash, tomchi bo'linganda kattalikni hisoblash — hammasida shu prinsip ishlaydi.</li></ol>
   <p class="note">Kod va formulalarni bilish shart emas. Python kodi pastdagi yig‘iladigan blokda.</p>
   <div class="map" aria-label="Umumiy xarita"><span class="">1 Masofa maydoni</span><i>→</i><span class="">2 Ikkiga bo'lish</span><i>→</i><span class="">3 Shovqin</span><i>→</i><span class="">4 Gradient</span><i>→</i><span class="">5 Bo'linish chegarasi</span><i>→</i><span class="on">6 Kubik ildiz</span><i>→</i><span class="">7 Ikki barobar</span></div>
 </div>
@@ -189,7 +190,7 @@ O'sish davrida: yosh 12 soniya (bir davr 12 soniya) → radius = ∛(0.5 + 0.5 �
 - Bo'linganidan keyin 12 soniya davomida hajm 0.5 dan 1 gacha tekis o'sganda, yosh 0, 6, 12 soniyadagi radiuslarni chiqar.
 - Chapda: o'smasdan 0~6 marta bo'linganda bitta hujayraning radiusi va hajmi hamda umumiy sirt yuzi. O'ngda: 12 soniya davomidagi radius va hajm.
 - Grafik yozuvlari ingliz tilida bo'lsin.</pre></div>
-  <div class="aicheck"><h3>AI xulosa burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>Qiz radiusini 0.5 deb olamizmi — unda jism hajmining faqat 1/4 qismi qoladi. 0.7937 ekanini ko‘ring.</li><li>Hajmni radius kvadratida hisoblab 1/√2 = 0.707 chiqyaptimi — bu yassi disk holati.</li><li>O'sish davrida radiusni «tekis» oshirib (0.794 → 1 to'g'ri chiziq) hajm tekis o'smayotganini tekshiring. 6 soniyalik yosh 0.909 chiqishini ko'ring.</li></ol>
+  <div class="aicheck"><h3>AI xulosa burchagi — AI yozgan kodda avval shularni tekshiring</h3><ol><li>Qiz radiusini 0.5 qilib olayotganingizni tekshiring — u holda tana hajmi atigi 1/4 qoladi. 0.7937 ekanini koʻring.</li><li>Hajmni radius kvadratida hisoblab 1/√2 = 0.707 chiqyaptimi — bu yassi disk holati.</li><li>O'sish davrida radiusni «tekis» oshirib (0.794 → 1 to'g'ri chiziq) hajm tekis o'smayotganini tekshiring. 6 soniyalik yosh 0.909 chiqishini ko'ring.</li></ol>
   <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro'yxat bunday kod yozishda tez-tez uchraydigan xatolar turlari. Haqiqatan tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch06 ai.py</code></p></div>
 </section>
 

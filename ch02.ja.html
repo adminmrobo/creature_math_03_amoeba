@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室">
 <meta name="dc.title" content="第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室">
@@ -134,14 +135,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="step" id="meaning">
   <h2>⑤ この数字が意味すること</h2>
   <div class="cols"><div><h3>日常でいえば</h3><p>辞書で「アメーバ」を探すとき、真ん中を開いて前か後ろかを見て、また半分を開くのと同じです。</p></div><div><h3>現場では</h3><p>計算機が平方根を求めるとき、開発者が「どのコミットから不具合が入ったか」を探すとき（git bisect）、3Dプログラムが光が物体に当たる場所を探すとき、二分法が使われます。</p></div></div>
-  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>Bisection only knows that the inside is greater than 1 and the outside is less than 1. If a line crosses the boundary two or more times (going through and back out of a lobe), it finds only one of them. The playground fires a line from each blob and keeps only the line that makes this spot strongest, so the gaps shrink.</p></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>二分法は「内側は1より大きく、外側は1より小さい」ということしかわかりません。線が輪郭を二回以上通過すると（こぶを突き抜けて出て入ると）そのうち一つしか見つけられません。遊び場では、かたまりごとに線を飛ばし、「この位置を最も強く作っているかたまり」が飛ばした線だけを残して、すき間を減らしました。</p></div>
 </section>
 
 <section class="step" id="python">
   <h2>⑥ Pythonで同じ値を確かめる</h2>
   <p>下のコードは、この章の計算をそのまま移したものです。実際に実行した出力と図を一緒に載せています。</p>
-  <details class="fold"><summary>Looking at the teaching Python code (you don't need to know it) <span class="sub">python/ch02_bisect.py</span></summary><div class="in">
-    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>mid = (lo + hi) / 2</code></td><td>Check the midpoint</td></tr><tr><td><code>if v &gt; 1: lo = mid</code></td><td>If still inside, move the inside end</td></tr><tr><td><code>for _ in range(14)</code></td><td>Halve 14 times per ray</td></tr></table>
+  <details class="fold"><summary>授業のPythonコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch02_bisect.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>mid = (lo + hi) / 2</code></td><td>真ん中を測る</td></tr><tr><td><code>if v &gt; 1: lo = mid</code></td><td>まだ内側なら内側の端を移す</td></tr><tr><td><code>for _ in range(14)</code></td><td>線ごとに14回半分にする</td></tr></table>
     <pre class="code"><code># Chapter 2 Bisection — On a ray fired from the center, narrow down where the value is exactly 1
 # Run: python ch02_bisect.py  →  ch02_bisect.png
 import numpy as np
@@ -192,43 +193,43 @@ a2.set_title("180 rays, 14 halvings each = the outline")
 plt.tight_layout(); plt.savefig("ch02_bisect.png")
 </code></pre>
     <h3>実行すると出る出力</h3>
-    <div class="out">Step 1: bracket [0.0000, 3.0000]  midpoint 1.5000 → value 0.198 → outside
-Step 2: bracket [0.0000, 1.5000]  midpoint 0.7500 → value 3.160 → inside
-Step 3: bracket [0.7500, 1.5000]  midpoint 1.1250 → value 0.624 → outside
-Step 4: bracket [0.7500, 1.1250]  midpoint 0.9375 → value 1.295 → inside
-Bracket width after 10 steps = 3 ÷ 2^10 = 0.00293,  found boundary = 1.0005
-180 directions × 14 steps = 2,520 value computations giving 180 boundary points</div>
+    <div class="out">1回目：範囲 [0.0000, 3.0000]  真ん中 1.5000 → 値 0.198 → 外側
+2回目：範囲 [0.0000, 1.5000]  真ん中 0.7500 → 値 3.160 → 内側
+3回目：範囲 [0.7500, 1.5000]  真ん中 1.1250 → 値 0.624 → 外側
+4回目：範囲 [0.7500, 1.1250]  真ん中 0.9375 → 値 1.295 → 内側
+10回後の範囲の幅 = 3 ÷ 2^10 = 0.00293、見つけた境界 = 1.0005
+周囲180方向 × 14回 = 値の計算 2,520回で境界の点180個</div>
   </div></details>
-  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch02_bisect.ipynb">Run it right away in Colab (no install) →</a></p>
-  <figure class="result"><img src="img/py/ch02_bisect.webp" alt="Where exactly is the outline — bisection Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch02_bisect.py</figcaption></figure>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch02_bisect.ipynb">Colabですぐに実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch02_bisect.webp" alt="輪郭はいったいどこにあるのか — 二分法Pythonの実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch02_bisect.py の実行結果</figcaption></figure>
 </section>
 
 <section class="step" id="prompt">
   <h2>⑦ このコードをAIに作らせるには</h2>
-  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Write Python (numpy, matplotlib) code that finds the boundary by bisection (narrowing by halves).
-- Value of one blob (r = 1): f(t) = (1 ÷ t)^4. Find t where f = 1 in the range [0, 3].
-- Each time, check the value at the midpoint m; if it's greater than 1, move the inside end, otherwise move the outside end to m.
-- Print the range, midpoint, value, and inside/outside for the first 4 steps as a table, then print the range width and found value after 10 steps.
-- Second figure: for the sum (fourth power) of three blobs [(0,0,1), (1.5,0.3,0.45), (-0.9,-1.2,0.4)], fire rays from the center in 180 directions, halve each 14 times to find boundary points, and overlay with the contour (value 1).
-- Print the number of value computations (180 × 14). Use English for graph labels.</pre></div>
-  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>Did it divide the range into 10 parts or step by 0.01? Check that the printed range width is 0.00293.</li><li>Check whether the inside/outside test was reversed (f > 1 means outside), which would send the value toward 0 or 3.</li><li>Does it verify that the far end of the initial range really has value below 1? If the lobes are long, the boundary may lie beyond 3.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes when writing this kind of code. To check for real, save the AI-made code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で二分法（半分ずつ狭める）によって輪郭を見つけるコードを書いてください。
+- かたまり1つ（r = 1）の値 f(t) = (1 ÷ t)^4。範囲 [0, 3] で f = 1 となる t を見つける。
+- 毎回真ん中 m の値を測り、1より大きければ内側の端を、そうでなければ外側の端を m に移す。
+- 最初の4回の範囲・真ん中・値・内側/外側を表として出力し、10回後の範囲の幅と見つけた値を出力する。
+- 2つ目の図：かたまり3つ [(0,0,1), (1.5,0.3,0.45), (-0.9,-1.2,0.4)] の和（4乗）の値について、中心から180方向に線を飛ばし、それぞれ14回半分にして輪郭の点を見つけ、等高線（値1）と重ねて描く。
+- 値の計算回数（180 × 14）を出力する。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>範囲を半分ではなく10等分して探しているか、0.01ずつ進みながら探しているかを確認してください — 出力の範囲の幅が 0.00293 になっているかを見てください。</li><li>内側・外側の判定が逆（f > 1 なら外側）になって値が0や3へ向かっていないか確認してください。</li><li>最初の範囲の外側の端の値が本当に1より小さいかを確認していないか — 触手が長いと、3より遠くに輪郭がある場合があります。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、この種のコードを作るときによくある間違いの種類です。実際に確認するには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch02 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 確認問題</h2>
-  <div class="quiz" data-right="맞아요. 3 ÷ 2¹⁰ = 3 ÷ 1,024 = 0.00293입니다." data-wrong="10으로 나누는 게 아니라 2를 10번 곱한 1,024로 나눠야 해요."><b>Question 1. With an initial range width of 3, what width remains after 10 halvings?</b><div class="opts"><button class="opt" data-ok="0">0.3</button><button class="opt" data-ok="0">0.0293</button><button class="opt" data-ok="1">0.00293</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.198 &lt; 1이라 이미 바깥이므로, 바깥쪽 끝을 1.5로 옮깁니다." data-wrong="값이 1보다 작으면 바깥이에요. 바깥쪽 끝(3)을 가운데로 옮겨 보세요."><b>Question 2. On the range [0, 3], the value at the first midpoint 1.5 was 0.198. What is the next range?</b><div class="opts"><button class="opt" data-ok="0">[1.5, 3]</button><button class="opt" data-ok="1">[0, 1.5]</button><button class="opt" data-ok="0">[0.75, 1.5]</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 4 ÷ 2¹³ = 4 ÷ 8,192 ≈ 0.0005입니다." data-wrong="2를 13번 곱하면 8,192예요. 4를 그것으로 나눠 보세요."><b>Question 3. If you halve 13 times along one ray, how small does an initial width of 4 get?</b><div class="opts"><button class="opt" data-ok="1">About 0.0005</button><button class="opt" data-ok="0">About 0.3</button><button class="opt" data-ok="0">About 0.03</button></div><div class="fb" aria-live="polite"></div></div>
-  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment log · AI result check · teacher answers) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">Dr.</span>Now we can actually find where the edge is. In the next chapter, we make the outgrowths (lobes) stretch out irregularly yet smoothly from this body.</div></div></div>
+  <div class="quiz" data-right="맞아요. 3 ÷ 2¹⁰ = 3 ÷ 1,024 = 0.00293입니다." data-wrong="10으로 나누는 게 아니라 2를 10번 곱한 1,024로 나눠야 해요."><b>質問1. 最初の範囲の幅が3のとき、10回半分にすると残る幅は？</b><div class="opts"><button class="opt" data-ok="0">0.3</button><button class="opt" data-ok="0">0.0293</button><button class="opt" data-ok="1">0.00293</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.198 &lt; 1이라 이미 바깥이므로, 바깥쪽 끝을 1.5로 옮깁니다." data-wrong="값이 1보다 작으면 바깥이에요. 바깥쪽 끝(3)을 가운데로 옮겨 보세요."><b>質問2. 範囲 [0, 3] で最初の真ん中 1.5 の値は 0.198 でした。次の範囲は？</b><div class="opts"><button class="opt" data-ok="0">[1.5, 3]</button><button class="opt" data-ok="1">[0, 1.5]</button><button class="opt" data-ok="0">[0.75, 1.5]</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 4 ÷ 2¹³ = 4 ÷ 8,192 ≈ 0.0005입니다." data-wrong="2를 13번 곱하면 8,192예요. 4를 그것으로 나눠 보세요."><b>質問3. 線1本で13回半分にすると、最初の幅4はどこまで小さくなるでしょうか？</b><div class="opts"><button class="opt" data-ok="1">About 0.0005</button><button class="opt" data-ok="0">About 0.3</button><button class="opt" data-ok="0">About 0.03</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>これで輪郭の位置を実際に見つけられるようになりました。次の章では、この体から触手（こぶ）を気ままに、でもなめらかに伸ばします。</div></div></div>
 </section>
 
-<section class="step" id="refs"><h2>参考学習 — 一緒に読むと良い記事</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html">∇ 特別編・レンダリング — 光、煙、絵をつくる矢印</a> — 表面までの距離の地図に勾配を使うと、表面の向き（法線）が出ます。アメーバの膜の光も同じ計算です。</li><li><a href="https://adminmrobo.github.io/Recursive-Self-Improvement/part2/index.html">Recursive Self-Improvement Part 2 — undoing by halves</a> — When hunting a cause, halving back gives at most log₂(count) steps. Bisection from Chapter 2 is used in other fields.</li><li><a href="index.html#refs">この編全体の参考学習リスト</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 全体の解説</a></li></ul></section>
+<section class="step" id="refs"><h2>参考学習 — 一緒に読むと良い記事</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html">∇ 特別編・レンダリング — 光、煙、絵をつくる矢印</a> — 表面までの距離の地図に勾配を使うと、表面の向き（法線）が出ます。アメーバの膜の光も同じ計算です。</li><li><a href="https://adminmrobo.github.io/Recursive-Self-Improvement/part2/index.html">再帰的自己改善 第2編 — 半分に分けて戻す</a> — 原因を探すとき半分ずつ戻すと、最悪 log₂(個数) 回です。2章の二分法を別の現場で使います。</li><li><a href="index.html#refs">この編全体の参考学習リスト</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 全体の解説</a></li></ul></section>
 
-<div class="pager"><a href="ch01.html"><small>← Previous</small>Ch1 Distance field</a><a class="next" href="ch03.html"><small>Next →</small>Ch3 Noise</a></div>
+<div class="pager"><a href="ch01.html"><small>← 前の章</small>1章 距離場</a><a class="next" href="ch03.html"><small>次の章 →</small>3章 ノイズ</a></div>
 
 <section id="kg" aria-label="知識索引">
   <h3>知識索引</h3>
-  <dl><dt>二分法</dt><dd>A method that finds an answer by repeatedly checking the midpoint of a range and discarding half</dd><dt>Intermediate value theorem</dt><dd>Property that between a continuous value greater than 1 and one less than 1, there must be a point where it equals 1</dd><dt>Powers of 2</dt><dd>Accuracy doubles with each halving</dd></dl>
+  <dl><dt>二分法</dt><dd>範囲の真ん中を測って半分を捨てることを繰り返し、答えを見つける方法</dd><dt>中間値の定理</dt><dd>連続した値が1より大きい場所と小さい場所の間には、必ず1になる場所があるという性質</dd><dt>Powers of 2</dt><dd>半分にした回数だけ精度が2倍ずつ良くなる</dd></dl>
   <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
 </section>
 

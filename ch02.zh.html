@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第2章 边界究竟在哪里 — 二分法 · 变形虫数学实验室">
 <meta name="dc.title" content="第2章 边界究竟在哪里 — 二分法 · 变形虫数学实验室">
@@ -97,10 +98,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>哈鲁</b>这里出现了 2 的 10 次方之类的数字。为什么每次减半就能那么快？</div></div>
       <p class="school">用学校数学来看：2 的幂，以及“位于两者之间必定经过”（介值定理）</p>
       <div class="formula">中点 m = (内侧 + 外侧) ÷ 2<br>f(m) &gt; 1 则内侧 ← m，否则外侧 ← m<br>k 次之后范围宽度 = 初始宽度 ÷ 2^k</div>
-      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>内侧、外侧</b></td><td>数值大于 1 的一端与数值小于 1 的一端。边界总在这两端之间</td></tr><tr><td><b>m</b></td><td>两端的中点</td></tr><tr><td><b>2^k</b></td><td>对半切分的次数 k。切 10 次就是 1,024 份。</td></tr></table>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>内侧、外侧</b></td><td>数值大于 1 的一端与数值小于 1 的一端。边界总在这两端之间</td></tr><tr><td><b>m</b></td><td>两端的中点</td></tr><tr><td><b>2^k</b></td><td>对半分 k 次的次数。10 次就是 1,024 份</td></tr></table>
       <h3 style="margin-top:12px">用数字算一遍</h3>
       <ul class="calc"><li>一个团块（r = 1），初始区间 [0, 3] → 中点 1.5 的数值 (1 ÷ 1.5)⁴ = <b>0.198</b> → 外侧 → 区间变为 [0, 1.5]</li><li>中点 0.75 → 数值 <b>3.160</b> → 内侧 → 区间变为 [0.75, 1.5]</li><li>中点 1.125 → 数值 0.624 → 外侧，中点 0.9375 → 数值 1.295 → 内侧</li><li>十次之后区间宽度 = 3 ÷ 2¹⁰ = <b>0.00293</b> → 找到的边界 1.0005（正确值 1）</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b>，只要问十次，就能像把 3 切成 1,024 份那样精确。游乐场每条线要问十三次。</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> 只问十次，就已经和把 3 分成 1,024 份一样精确了呢。游乐场每条线问十三次。</div></div>
     </div>
   </div>
   <p class="relax">这里可以先停一下。上面的计算与下面的实验面板和 Python 代码中的数值完全一致。</p>

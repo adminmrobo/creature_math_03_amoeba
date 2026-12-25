@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "반으로 나누면 반지름은 반일까 — 세제곱근", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["세제곱근", "부피 보존", "겉넓이와 부피의 비"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch06.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip">
 <meta name="dc.title" content="Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip">
@@ -71,7 +72,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="three">
   <h3>Nếu bạn mới đến — chương này trong 3 dòng</h3>
-  <ol><li><b>Làm gì:</b> Quyết định kích thước hai con amip sau khi tách. Thể tích (lượng chất) của mỗi con phải bằng một nửa.</li><li><b>Vì sao quan trọng:</b> Nếu bán kính giảm còn một nửa, lượng khối mỗi bên còn 1/8, cộng hai bên chỉ còn 1/4, nghĩa là mất 3/4 khối lượng.</li><li><b>Ngoài hiện trường:</b> Cắt bánh chia đều, định cỡ viên thuốc, tính kích thước giọt mưa khi vỡ đều dùng nguyên lý này.</li></ol>
+  <ol><li><b>Làm gì:</b> Quyết định kích thước hai con amip sau khi tách. Thể tích (lượng chất) của mỗi con phải bằng một nửa.</li><li><b>Vì sao quan trọng:</b> Nếu giảm bán kính đi một nửa, lượng thân cứ thế giảm còn 1/8, cộng cả hai chỉ còn 1/4, tức là 3/4 thân biến mất.</li><li><b>Ngoài hiện trường:</b> Cắt bánh chia đều, định cỡ viên thuốc, tính kích thước giọt mưa khi vỡ đều dùng nguyên lý này.</li></ol>
   <p class="note">Không cần biết công thức hay Python vẫn đọc được. Đoạn code Python nằm trong hộp mở rộng ở cuối trang.</p>
   <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Trường khoảng cách</span><i>→</i><span class="">2 Chia đôi</span><i>→</i><span class="">3 Nhiễu</span><i>→</i><span class="">4 Độ dốc</span><i>→</i><span class="">5 Ngưỡng phân chia</span><i>→</i><span class="on">6 Căn bậc ba</span><i>→</i><span class="">7 Gấp đôi</span></div>
 </div>
@@ -189,7 +190,7 @@ Nếu bán kính giảm một nửa (0.5) thì thể tích = 0.5³ × 2 = 0.25 �
 - Sau khi tách, trong 12 giây thể tích tăng đều từ 0.5 đến 1; in bán kính ở tuổi 0, 6, 12 giây.
 - Bên trái: bán kính và thể tích của một tế bào khi chia 0~6 lần không lớn lại, và tổng diện tích bề mặt. Bên phải: bán kính và thể tích trong 12 giây.
 - Chữ trong đồ thị viết bằng tiếng Anh.</pre></div>
-  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Bạn kiểm tra xem bán kính con có đặt là 0.5 không — nếu vậy thì lượng khối chỉ còn 1/4. Hãy xem có đúng là 0.7937 không.</li><li>Nếu tính bằng bình phương bán kính (diện tích) thì ra 1/√2 = 0.707 — đó là trường hợp của đĩa phẳng, không phải hình cầu.</li><li>Kiểm tra xem khi đang lớn có tăng bán kính &#x27;đều&#x27; (đường thẳng từ 0.794 đến 1) làm thể tích không tăng đều không. Xem tuổi 6 giây có ra 0.909 không.</li></ol>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Kiểm tra xem bạn có đặt bán kính con là 0.5 không — nếu vậy lượng thân chỉ còn 1/4. Hãy xem có phải 0.7937 không.</li><li>Nếu tính bằng bình phương bán kính (diện tích) thì ra 1/√2 = 0.707 — đó là trường hợp của đĩa phẳng, không phải hình cầu.</li><li>Kiểm tra xem khi đang lớn có tăng bán kính &#x27;đều&#x27; (đường thẳng từ 0.794 đến 1) làm thể tích không tăng đều không. Xem tuổi 6 giây có ra 0.909 không.</li></ol>
   <p class="kicker" style="margin:8px 0 0">Danh sách trên là các kiểu lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
 </section>
 
