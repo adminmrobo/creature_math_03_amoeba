@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7章 一只变形虫要多久才能铺满碟子 — 指数增长与对数 · 变形虫数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="计算每 12 秒一分为二的变形虫,几秒后会变成几只。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第7章 一只变形虫要多久铺满培养皿 — 指数增长与对数">
+<meta property="og:description" content="计算每 12 秒一分为二的变形虫,几秒后会变成几只。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "한 마리가 접시를 채우기까지 — 지수 성장과 로그", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["지수 성장", "로그", "두 배 시간"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第7章 一只变形虫要多久才能铺满碟子 — 指数增长与对数 · 变形虫数学实验室">
+<meta name="dc.title" content="第7章 一只变形虫要多久才能铺满碟子 — 指数增长与对数 · 变形虫数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="变形虫数学实验室 · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节列表"><a href="index.html">首页</a><a href="ch01.html">1 距离场</a><a href="ch02.html">2 二分法</a><a href="ch03.html">3 噪声</a><a href="ch04.html">4 斜率</a><a href="ch05.html">5 分裂阈值</a><a href="ch06.html">6 立方根</a><a href="ch07.html" class=on>7 一倍一倍</a><a href="practice/">最后一章练习</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">变形虫数学实验室 · 第7章</div>
+<h1>一只变形虫要多久才能铺满碟子 — 指数增长与对数</h1>
+<figure class="hero"><img src="img/scene_04_doubling_trays.webp" alt="白色实验台上四个碟子里,变形虫机器人依次变成一只、两只、四只、八只,每只都稍微变小。算盘宝匆忙跑来,果蝇研究员抱头,茉雅笑着递上空着的第五个碟子。" width="1200" height="675"><figcaption>白色实验台上四个碟子里,变形虫机器人依次变成一只、两只、四只、八只,每只都稍微变小。算盘宝匆忙跑来,果蝇研究员抱头,茉雅笑着递上空着的第五个碟子。</figcaption></figure>
+
+<div class="three">
+  <h3>初次到访的朋友 — 用三句话了解本章</h3>
+  <ol><li><b>要做什么:</b>计算每 12 秒一分为二的变形虫,几秒后会变成几只。</li><li><b>为什么重要:</b>一倍一倍增加的东西开始很慢,到最后会突然爆发。用眼睛估算总会算错。</li><li><b>在现场:</b>银行复利、细菌培养、文件复制次数、计算机芯片性能预测,都用到同样的数学。</li></ol>
+  <p class="note">不懂代码和公式也没关系，Python 代码在最下方的折叠框里。</p>
+  <div class="map" aria-label="全景地图"><span class="">1 距离场</span><i>→</i><span class="">2 二分法</span><i>→</i><span class="">3 噪声</span><i>→</i><span class="">4 斜率</span><i>→</i><span class="">5 分裂阈值</span><i>→</i><span class="">6 立方根</span><i>→</i><span class="on">7 一倍一倍</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 测验</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境 — 今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>算盘宝,每 12 秒翻一倍的变形虫用了 72 秒才铺满碟子的一半,那么铺满整个碟子要多久?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">主算盘宝</span>每半是72秒，所以全部是144秒！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇</span>你不是说会翻倍吗。在一半的时候只要再分一次就行了吧。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>果蝇说得对，是84秒。今天我们来看这个“翻倍”的数学。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么采用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么采用这种方法</h3>
+      <p><b>问题情境</b> —— 变形虫每个周期数量就翻倍。要知道过一段时间会有几只、要变成几只需要多久，才能准备好培养皿。</p>
+      <p><b>前一种方法的局限</b> —— 如果用“每12秒加一只”来想，72秒后会得到7只，但实际上是64只。</p>
+      <p><b>解法</b> —— 数量 = 初始数量 × 2^(时间 ÷ 周期)。反过来求“要分裂几次”则用对数(log₂)来解。</p>
+      <div class="easy"><b>简单说</b> 每把纸对折一次厚度就翻倍，折十次就是1,024层，就是这个道理。</div>
+    </div>
+    <div class="box math">
+      <h3>看不懂数学公式的助手替大家提问</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="西娅"><div><b>西娅</b> 我第一次见到log₂。它和2^t有什么关系呢？</div></div>
+      <p class="school">用学校数学来看：指数函数 2^x 及其反函数对数函数 log₂x</p>
+      <div class="formula">N(t) = N₀ × 2^(t ÷ T)<br>分裂次数 = log₂(N ÷ N₀)，所需时间 = T × log₂(N ÷ N₀)</div>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>N₀</b></td><td>初始数量（这里是1只）</td></tr><tr><td><b>T</b></td><td>翻倍所需时间（游乐场默认12秒）</td></tr><tr><td><b>2^(t÷T)</b></td><td>乘以2的已分裂次数</td></tr><tr><td><b>log₂ N</b></td><td>要乘几次2才能得到N。log₂64 = 6</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>t = 36秒 → 2^(36 ÷ 12) = 2³ = <b>8</b>只</li><li>64只 → log₂64 = <b>6</b>次 → 6 × 12 = <b>72</b>秒</li><li>1,000只 → log₂1000 = <b>9.97</b>次 → 约120秒</li><li>培养皿上限64只：模拟在45秒时为8只，90秒时停在64只</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="西娅"><div><b>西娅</b> 2^x 是“分裂了几次 → 有几只”，log₂ 是“有几只 → 分裂了几次”。它们互为反过来的关系。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算与下面的实验面板和 Python 代码中的数值完全一致。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图示看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 270" role="img" aria-label="1、2、4、8、16只增长的点，以及普通刻度中向上弯曲、对数刻度中变成直线的两张图">
+<rect width="860" height="270" fill="#fff"/>
+<g fill="#2e9d6a"><circle cx="40" cy="60" r="9"/>
+<circle cx="100" cy="52" r="7"/><circle cx="100" cy="70" r="7"/>
+<circle cx="160" cy="48" r="6"/><circle cx="174" cy="48" r="6"/><circle cx="160" cy="64" r="6"/><circle cx="174" cy="64" r="6"/>
+<g transform="translate(225 40)"><circle cx="0" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="24" cy="0" r="5"/><circle cx="36" cy="0" r="5"/><circle cx="0" cy="13" r="5"/><circle cx="12" cy="13" r="5"/><circle cx="24" cy="13" r="5"/><circle cx="36" cy="13" r="5"/></g></g>
+<text x="30" y="105" font-size="13" fill="#5b6878">0秒 1 · 12秒 2 · 24秒 4 · 36秒 8</text>
+<line x1="330" y1="230" x2="560" y2="230" stroke="#c9d3dd"/><line x1="330" y1="40" x2="330" y2="230" stroke="#c9d3dd"/>
+<path d="M330 228 C430 226 490 215 520 170 C540 135 550 80 556 40" fill="none" stroke="#e0952f" stroke-width="3"/>
+<text x="340" y="255" font-size="13" fill="#5b6878">普通刻度：末端爆发式上升</text>
+<line x1="610" y1="230" x2="840" y2="230" stroke="#c9d3dd"/><line x1="610" y1="40" x2="610" y2="230" stroke="#c9d3dd"/>
+<line x1="610" y1="228" x2="836" y2="46" stroke="#2f7fb8" stroke-width="3"/>
+<g font-size="11" fill="#5b6878"><text x="590" y="230">1</text><text x="590" y="168">4</text><text x="586" y="107">16</text><text x="586" y="50">64</text></g>
+<text x="620" y="255" font-size="13" fill="#5b6878">对数刻度(1, 4, 16, 64)：直线</text>
+</svg><figcaption>每次翻倍增长时，普通刻度中会向上弯曲；而把1、2、4、8等距排列的对数刻度中，则会变成一条直线。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手拖动看看</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>把周期设为12秒，然后打开和关闭“对数刻度”。图形的形状有什么不同？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">主算盘宝</span>普通刻度才是真的。对数刻度会骗人！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇</span>只是用不同的尺子量同一个数字而已。对数刻度上是直线，就意味着“每次都稳定地翻倍”。</div></div><div class="say "><img src="img/cast/sia.png" alt="西娅" width="52" height="52"><div class="b"><span class="who">西娅</span>碰到培养皿上限时，对数刻度上的线也会变平。因为不能再翻倍了。</div></div></div>
+  <div id="anim" data-hint="주기와 접시 한도를 바꿔 보세요. 아래 점들이 실제로 나뉘고, 그래프가 함께 그려집니다." data-alt="한 마리가 접시를 채우기까지 — 지수 성장과 로그 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=8">在3D游乐场里改这些数值 →</a>
+  <details class="fold"><summary>15秒短视频重温 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第7章15秒短视频：问题、实验画面、数字字幕三部分"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>“72法则”：年利率6%的存款，72 ÷ 6 = 12年就会翻倍。只要知道翻倍时间，就能估算指数增长。</p></div><div><h3>在现场</h3><p>微生物实验室会用对数刻度画出培养皿中的细胞数，通过“直线段”的斜率测量翻倍时间。半导体行业的“摩尔定律”，以及病毒式内容的浏览量预测，也都使用同样的图形。</p></div></div>
+  <div class="limit"><h3>这种方法的局限 — 这里是简化处理的</h3><p>现实中如果食物和空间不足，分裂速度会逐渐变慢，形成S形曲线（逻辑斯蒂增长）。游乐场为了简单，设定为“到64只就停止”。另外，每只变形虫的食物运气不同，分裂时间会略有错开，因此台阶会逐渐变得平滑。真正的变形虫(Amoeba proteus)一次分裂需要一两天。12秒是为了便于观看而缩短的游戏用数值。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算，附有实际运行的输出和图像。</p>
+  <details class="fold"><summary>从教案中的Python代码来看（不懂也没关系） <span class="sub">python/ch07_doubling.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>2 ** (t / T)</code></td><td>t秒后的数量 = 2乘(t ÷ 12)次</td></tr><tr><td><code>np.log2(64)</code></td><td>要得到64需要乘几次2 = 6</td></tr><tr><td><code>ax.set_yscale(&#x27;log&#x27;, base=2)</code></td><td>纵轴按1、2、4、8…等距排列</td></tr></table>
+    <pre class="code"><code># 第7章 每次翻倍 — N = N0 × 2^(t/T)。要分裂几次，用 log₂ 反过来求。
+# 运行: python ch07_doubling.py  →  ch07_doubling.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+T = 12.0
+for t in (12, 36, 60):
+    print(f&quot;t = {t}秒: 2^({t}/12) = {2 ** (t / T):.0f}只&quot;)
+n = np.log2(64)
+print(f&quot;要得到64只需要 log₂64 = {n:.0f}次 → {n*T:.0f}秒&quot;)
+print(f&quot;1,000只: log₂1000 = {np.log2(1000):.2f}次 → {np.log2(1000)*T:.0f}秒&quot;)
+
+# 像引擎一样：起初一只，分裂后两个子代年龄为0。吃到食物会稍快长大 → 逐渐错开
+def sim(cap=64, seconds=90, dt=1/30, split=3.0, seed=4):
+    rng = np.random.default_rng(seed)
+    ages, splitting, out = [T * 0.0], [None], []
+    for i in range(int(seconds / dt)):
+        new_a, new_s = [], []
+        for a, s in zip(ages, splitting):
+            if s is not None:
+                s += dt / split
+                if s &gt;= 1: new_a += [0.0, 0.0]; new_s += [None, None]; continue
+                new_a.append(a); new_s.append(s); continue
+            a += dt * (1 + 0.15 * rng.random())                       # 随食物运气略有不同
+            if a &gt;= T and len(ages) &lt; cap: s = 0.0
+            new_a.append(a); new_s.append(s)
+        ages, splitting = new_a, new_s
+        out.append(len(ages))
+    return np.arange(len(out)) * dt, np.array(out)
+t, N = sim()
+print(f&quot;模拟: 45秒 {N[int(45*30)]}只, 90秒 {N[-1]}只 (培养皿上限64)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+tt = np.linspace(0, 90, 300)
+for ax, log in ((a1, False), (a2, True)):
+    ax.plot(tt, np.minimum(64, 2 ** (tt / T)), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;2^(t/T), stopped at 64&quot;)
+    ax.step(t, N, color=&quot;#2f7fb8&quot;, where=&quot;post&quot;, label=&quot;simulation&quot;)
+    if log: ax.set_yscale(&quot;log&quot;, base=2)
+    ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;Count: slow, then suddenly fast&quot;); a2.set_title(&quot;Same, log scale: a straight line&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_doubling.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">t = 12秒: 2^(12/12) = 2只
+t = 36秒: 2^(36/12) = 8只
+t = 60秒: 2^(60/12) = 32只
+要得到64只需要 log₂64 = 6次 → 72秒
+1,000只: log₂1000 = 9.97次 → 120秒
+模拟: 45秒 8只, 90秒 64只 (培养皿上限64)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch07_doubling.ipynb">在Colab中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch07_doubling.webp" alt="一只变形虫填满培养皿的过程 —— 指数增长与对数 Python运行结果图" loading="lazy"><figcaption class="kicker">python/ch07_doubling.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 让 AI 生成这段代码的提示词</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用Python(numpy, matplotlib)编写代码，计算并绘制“每12秒分裂一次的细胞数”。
+- N(t) = 2^(t ÷ 12)。输出 t = 12、36、60秒时的数量。
+- 输出要达到64只和1,000只需要分裂几次(log₂)以及需要多少秒。
+- 模拟：为每个细胞记录年龄，每1/30秒给年龄加上 1/30 × (1 + 0.15 × 0~1的随机数)（食物运气）。
+  年龄达到12后，经过3秒分裂，变成两个年龄为0的细胞。培养皿上限为64只。
+  运行90秒，输出45秒和90秒时的数量。
+- 左图：普通刻度，右图：对数刻度(底数2)，将理论曲线（64处停止）与模拟阶梯线叠加绘制。
+- 图中的文字使用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>不用 2^(t ÷ 12)，而是写成 1 + t ÷ 12 这样的加法计算，检查36秒时是否得到4只——应为8只。</li><li>检查是否漏掉周期12，写成了 2^t —— 如果36秒时得到687亿只，就是这个错误。</li><li>检查是否没有设置培养皿上限，导致模拟无限增长（或变慢）而停不下来。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见错误的类型。若要实际验证，请将AI生成的代码保存为<code>ai.py</code>，并用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检查问题</h2>
+  <div class="quiz" data-right="맞아요. 2를 6번 곱하면 64이니(log₂64 = 6), 12초 × 6 = 72초입니다." data-wrong="한 번에 두 배씩이에요. 1 → 2 → 4 → 8 → 16 → 32 → 64, 몇 번 나뉘었는지 세어 보세요."><b>问题1. 一只每12秒翻倍的变形虫，要变成64只需要多少时间？</b><div class="opts"><button class="opt" data-ok="0">64 × 12 = 768秒</button><button class="opt" data-ok="1">6 × 12 = 72秒</button><button class="opt" data-ok="0">64 ÷ 12 ≈ 5秒</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 36 ÷ 12 = 3번 나뉘어 2³ = 8마리입니다." data-wrong="36초 동안 몇 번 나뉘었는지(36 ÷ 12) 세고, 그만큼 2를 곱해 보세요."><b>问题2. 在游乐场从1只开始，过36秒后理论上会有几只？（翻倍时间12秒）</b><div class="opts"><button class="opt" data-ok="0">3只</button><button class="opt" data-ok="0">4只</button><button class="opt" data-ok="1">8只</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1, 2, 4, 8을 같은 간격으로 놓았으니, 같은 시간마다 한 칸씩 오르면 두 배씩입니다." data-wrong="로그 눈금은 1→2, 2→4가 같은 간격이에요."><b>问题3. 在对数刻度图中，直线表示什么？</b><div class="opts"><button class="opt" data-ok="0">数量每次固定地增加同样的数</button><button class="opt" data-ok="1">数量每隔固定时间就以相同倍数增长</button><button class="opt" data-ok="0">数量在减少</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">可打印活动单（3个问题 · 实验记录表 · AI结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>七个章节我们都走完了。用距离场做出了身体，用二分法找到了边界，用噪声做出了伪足，用斜率找到了食物，用阈值和立方根实现了分裂，用指数实现了增长。现在请到练习室亲自解题吧。</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>延伸学习 — 推荐一起阅读的文章</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/graph_theory_lab/appendix_curvature.html">图论附录 · 为什么树喜欢马鞍形</a> —— 每次分两支，n步后就有2ⁿ个分支。这和第7章不断翻倍的培养皿是同一种树。</li><li><a href="https://adminmrobo.github.io/fintech_data_analysis/hands_on_01.html">金融科技数据实验室 · 亲手做的分析 #01</a> —— 用对数刻度画股价，“几倍”会等距排列。这与第7章数量图中的对数刻度是一样的。</li><li><a href="index.html#refs">本篇完整的延伸学习列表</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 完整讲解</a></li></ul></section>
+
+<div class="pager"><a href="ch06.html"><small>← 上一章</small>第6章 立方根</a><a class="next" href="practice/"><small>最后一章 →</small>实战练习室</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>指数增长</dt><dd>数量每隔固定时间以相同倍数增长。N = N₀ × 2^(t/T)</dd><dt>对数</dt><dd>指数的反运算。log₂N = 要乘几次2才能得到N</dd><dt>翻倍时间</dt><dd>数量翻倍所需的时间 T</dd></dl>
+  <p class="kicker">各章的全部概念和关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "zh": "梯度"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/log-scale"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/gradient"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第7章 一只变形虫要多久才能铺满碟子 — 指数增长与对数 · 变形虫数学实验室", "number": "07", "series": "变形虫数学实验室 · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/log-scale", "lab:concept/prompt", "lab:concept/gradient", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["zh"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文章 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">介绍</a>） · M-Robo 公司 CEO · 图：GPT 图像 · 引擎 <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

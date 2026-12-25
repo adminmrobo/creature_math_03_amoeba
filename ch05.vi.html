@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 5 · Khi nào eo đứt — ngưỡng tách · Phòng thí nghiệm toán amip</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc M-Robo)">
+<meta name="description" content="Tính thời điểm eo của amip đang tách đôi bị đứt.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 5 Eo sẽ đứt khi nào — Ngưỡng tách">
+<meta property="og:description" content="Tính thời điểm eo của amip đang tách đôi bị đứt.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "허리는 언제 끊어질까 — 분열 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["문턱", "네제곱근", "세포 분열"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 5 · Khi nào eo đứt — ngưỡng tách · Phòng thí nghiệm toán amip">
+<meta name="dc.title" content="Chương 5 · Khi nào eo đứt — ngưỡng tách · Phòng thí nghiệm toán amip">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán amoeba · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Trường khoảng cách</a><a href="ch02.html">2 Chia đôi</a><a href="ch03.html">3 Nhiễu</a><a href="ch04.html">4 Độ dốc</a><a href="ch05.html" class=on>5 Ngưỡng tách</a><a href="ch06.html">6 Căn bậc</a><a href="ch07.html">7 Nhân đôi</a><a href="practice/">Bài tập cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán amip · Chương 5</div>
+<h1>Khi nào eo đứt — ngưỡng tách</h1>
+<figure class="hero"><img src="img/scene_03_haru_split.webp" alt="Trước mặt Haru đang ngồi trên sàn, robot amip đang kéo dài thành hình đậu phộng sắp tách thành hai khối. Phần eo ở giữa rất mảnh." width="1200" height="675"><figcaption>Trước mặt Haru đang ngồi trên sàn, robot amip đang kéo dài thành hình đậu phộng sắp tách thành hai khối. Phần eo ở giữa rất mảnh.</figcaption></figure>
+
+<div class="three">
+  <h3>Nếu bạn mới đến — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Tính thời điểm eo của amip đang tách đôi bị đứt.</li><li><b>Vì sao quan trọng:</b> Nếu hai khối vừa xa nhau một chút là đứt, thì như bị bẻ gãy; còn nếu đứt quá muộn thì trông như sợi dây cao su.</li><li><b>Ngoài hiện trường:</b> Khi giọt nước rơi khỏi vòi, hay khi phán đoán hai dây trên mạch bán dẫn có bị dính nhau không, ý tưởng "ngưỡng" tương tự cũng được dùng.</li></ol>
+  <p class="note">Không cần biết công thức hay Python vẫn đọc được. Đoạn code Python nằm trong hộp mở rộng ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Trường khoảng cách</span><i>→</i><span class="">2 Chia đôi</span><i>→</i><span class="">3 Nhiễu</span><i>→</i><span class="">4 Độ dốc</span><i>→</i><span class="on">5 Ngưỡng tách</span><i>→</i><span class="">6 Căn bậc</span><i>→</i><span class="">7 Nhân đôi</span></div>
+</div>
+<nav class="jump" aria-label="Đi nhanh trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru, hai khối amip đang xa dần nhau. Đến khoảnh khắc nào thì chúng thành "hai"?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Eo cứ mảnh dần… rồi thành sợi chỉ thì sao? Nhưng "sợi chỉ" là bao nhiêu ạ?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Câu hỏi hay đấy. Dùng giá trị của chương 1 có thể tính được khoảng cách chính xác.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Khi tách, khoảng cách giữa hai khối tăng dần, nhưng trên màn hình chỉ thấy "còn dính" hoặc "đã rời". Ranh giới đó nằm ở đâu?</p>
+      <p><b>Hạn chế của cách trước</b> — Nếu chọn bừa một con số như "khoảng cách lớn hơn 2 thì vẽ thành hai khối", eo vẫn còn dày mà đã bị tách làm đôi, hoặc đã rời ra mà vẫn còn vẽ dây nối.</p>
+      <p><b>Lời giải</b> — Chỗ yếu nhất là điểm giữa của hai khối. Khi giá trị ở đó giảm xuống dưới 1 thì eo đứt. Ta giải công thức để tìm khoảng cách đó.</p>
+      <div class="easy"><b>Nói dễ hiểu</b> — Giống như dây kéo co: đứt ở chỗ mảnh nhất. Chỉ cần nhìn chỗ đó.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý ngại công thức toán đang hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> ⁴√32 là cái con chưa thấy bao giờ. 32 được làm gì vậy ạ?</div></div>
+      <p class="school">Nhìn theo toán ở trường: căn bậc n (căn bậc bốn), giải phương trình</p>
+      <div class="formula">Giá trị tại điểm giữa = 2 × (r ÷ (d/2))⁴ = 32r⁴ ÷ d⁴<br>Lúc đứt: 32r⁴ ÷ d⁴ = 1  →  d = ⁴√32 × r ≈ 2.378 × r</div>
+      <table class="parts"><tr><th>Ký hiệu</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>d</b></td><td>Khoảng cách giữa tâm hai khối</td></tr><tr><td><b>d/2</b></td><td>Khoảng cách từ điểm giữa tới mỗi khối</td></tr><tr><td><b>2 ×</b></td><td>Cộng giá trị của hai khối</td></tr><tr><td><b>⁴√32</b></td><td>Số mà khi nhân bốn lần được 32 = 2.378 (2.378⁴ ≈ 32)</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>r = 1, d = 2.2 → 2 × (2 ÷ 2.2)⁴ = 2 × 0.683 = <b>1.366</b> → vẫn còn dính</li><li>r = 1, d = 2.6 → 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = <b>0.700</b> → đã đứt</li><li>Khoảng cách đứt = ⁴√32 × r = <b>2.378 × r</b> (với bán kính khối con 0.794 thì là 1.888)</li><li>Trong sân chơi, eo đứt ở <b>1.96 giây</b> trong số 3 giây kể từ lúc bắt đầu tách</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Chỉ cần nhìn một điểm ở giữa là đủ, nên một công thức là ra đúng khoảng cách đứt luôn nhỉ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Có thể dừng ở đây một chút. Các phép tính trên sẽ xuất hiện lại đúng với các giá trị ở bảng thí nghiệm và đoạn code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 880 260" role="img" aria-label="Hình minh họa bốn giai đoạn khi khoảng cách giữa hai khối tăng lên 2.0, 2.3, 2.45, 2.8 và eo mảnh dần rồi đứt">
+<rect width="860" height="260" fill="#fff"/>
+<g stroke="#2f7fb8" stroke-width="3" fill="#d8ecf8">
+<path d="M40 110 C40 60 100 60 125 85 C140 98 150 98 165 85 C190 60 230 60 230 110 C230 160 190 160 165 135 C150 122 140 122 125 135 C100 160 40 160 40 110Z"/>
+<path d="M255 110 C255 60 315 60 345 90 C355 100 365 100 375 90 C405 60 455 60 455 110 C455 160 405 160 375 130 C365 120 355 120 345 130 C315 160 255 160 255 110Z"/>
+<path d="M480 110 C480 60 540 60 572 98 C578 106 588 106 594 98 C626 60 686 60 686 110 C686 160 626 160 594 122 C588 114 578 114 572 122 C540 160 480 160 480 110Z" stroke="#e0952f"/>
+</g>
+<g stroke="#e2577f" stroke-width="3" fill="#fbe1e8"><circle cx="738" cy="110" r="42"/><circle cx="832" cy="110" r="42"/></g>
+<text x="90" y="200" font-size="13" fill="#5b6878">d = 2.0  giá trị 2.0</text>
+<text x="305" y="200" font-size="13" fill="#5b6878">d = 2.3  giá trị 1.14</text>
+<text x="520" y="200" font-size="13" fill="#e0952f">d ≈ 2.378  giá trị 1</text>
+<text x="715" y="200" font-size="13" fill="#e2577f">d = 2.8  đã đứt</text>
+<text x="40" y="240" font-size="14" fill="#5b6878">Khoảnh khắc giá trị ở điểm giữa xuống dưới 1 thì thành hai khối (r = 1)</text>
+</svg><figcaption>Chỗ eo mảnh nhất luôn là điểm giữa. Chỉ cần xem giá trị của một điểm đó là biết được khoảnh khắc đứt.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Thử kéo tay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Dùng thanh trượt tách hai khối ra xem. Bạn có tìm được khoảng cách mà giá trị điểm giữa bằng 1 không?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Bán kính là 1 nên đứt ở khoảng cách 2! 1 + 1 = 2.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Hai vòng tròn chạm nhau ở khoảng cách 2 đúng không. Nhưng bạn quên là phải cộng giá trị lại. Hãy nhìn giá trị điểm giữa ở khoảng cách 2.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Ở khoảng cách 2 thì giá trị là 2.0. Vẫn còn dày và dính nhau. Phải đến khoảng 2.378 mới đứt ạ.</div></div></div>
+  <div id="anim" data-hint="거리 슬라이더를 움직이거나 ▶로 자동으로 갈라 보세요. 주황 숫자가 한가운데 값입니다." data-alt="허리는 언제 끊어질까 — 분열 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?splitTime=6">Đổi giá trị này trong sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 5: câu hỏi, màn hình thí nghiệm, ba chú thích số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Khoảnh khắc giọt nước kéo dài từ vòi rồi rơi xuống, hay lúc kéo phô mai pizza lên thì phô mai đứt, đều được quyết định ở chỗ mảnh nhất.</p></div><div><h3>Ngoài thực tế</h3><p>Phần mềm thiết kế mạch bán dẫn coi hình dạng hai dây kim loại là giá trị, rồi dùng ngưỡng để phán đoán chúng có dính nhau (ngắn mạch) không. Mô phỏng giọt mực hay giọt nước cũng dùng cách tương tự để quyết định "khi nào rơi".</p></div></div>
+  <div class="limit"><h3>Giới hạn của cách này — ở đây ta làm đơn giản</h3><p>Amip thật có vòng co (actin và myosin) ở giữa để siết eo và tách ra. Ở đây chỉ kéo hai khối ra xa, còn hình dạng thì do giá trị ở chương 1 tự tạo ra. Ngoài ra trong 3D, do hình dẹt, eo theo phương trên–dưới mỏng đi trước, nên trên màn hình có thể trông như đứt sớm hơn ngưỡng một chút.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm chứng cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép lại đúng phép tính của chương này. Kèm theo là kết quả in ra và hình vẽ thực tế.</p>
+  <details class="fold"><summary>Nhìn theo mã Python của giáo án (không biết cũng được) <span class="sub">python/ch05_split.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>2 * (2 * r / d) ** 4</code></td><td>Giá trị tại điểm giữa = số khối × (r ÷ (d/2))⁴</td></tr><tr><td><code>32 ** 0.25</code></td><td>Căn bậc bốn ⁴√32 = 2.378</td></tr><tr><td><code>s * 3.3 &lt; 32 ** 0.25</code></td><td>Tìm khoảng cách tách để vượt ngưỡng trong bộ máy mô phỏng</td></tr></table>
+    <pre class="code"><code># Chương 5 Ngưỡng tách — giá trị tại điểm giữa giữa hai khối = 2 × (2r/d)⁴. Khi xuống dưới 1 thì phần eo bị đứt.
+# Chạy: python ch05_split.py  →  ch05_split.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def mid(r, d): return 2 * (2 * r / d) ** 4
+r = 1.0
+for d in (2.2, 2.6):
+    v = mid(r, d)
+    print(f&quot;r = 1, khoảng cách d = {d}: giá trị giữa = 2 × (2/{d})^4 = {v:.3f} → {&#x27;còn dính&#x27; if v &gt; 1 else &#x27;đã đứt&#x27;}&quot;)
+gap = 32 ** 0.25 * r
+print(f&quot;Khoảng cách đứt d = (32)^(1/4) × r = {gap:.3f} × r&quot;)
+rd = 1 / 2 ** (1 / 3)
+print(f&quot;Nếu bán kính con là 0.794 thì ngưỡng = {32 ** 0.25 * rd:.3f}&quot;)
+# Engine: khoảng cách = smooth(u) × 3.3 × bán kính con. Tìm u vượt ngưỡng và thời điểm (3 giây tách)
+from math import isclose
+lo, hi = 0.0, 1.0
+for _ in range(40):
+    u = (lo + hi) / 2; s = u * u * (3 - 2 * u)
+    if s * 3.3 &lt; 32 ** 0.25: lo = u
+    else: hi = u
+print(f&quot;Trong engine, phần eo đứt lúc: {u*3:.2f} giây sau khi bắt đầu tách (trong 3 giây)&quot;)
+
+ds = np.linspace(1.4, 3.4, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(ds, mid(r, ds), color=&quot;#2f7fb8&quot;); a1.axhline(1, color=&quot;#e0952f&quot;, ls=&quot;--&quot;); a1.axvline(gap, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_ylim(0, 6); a1.set_xlabel(&quot;distance between the two halves d (r = 1)&quot;); a1.set_title(f&quot;Value at the midpoint; breaks at d = {gap:.3f}&quot;)
+xs = np.linspace(-3, 3, 400); ys = np.linspace(-1.6, 1.6, 220); X, Y = np.meshgrid(xs, ys)
+for d, col in ((2.0, &quot;#2e9d6a&quot;), (2.3, &quot;#2f7fb8&quot;), (2.45, &quot;#e0952f&quot;), (2.8, &quot;#e2577f&quot;)):
+    F = (r * r / ((X - d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2 + (r * r / ((X + d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2
+    cs = a2.contour(X, Y, F, levels=[1], colors=col)
+    a2.plot([], [], color=col, label=f&quot;d = {d}&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8, loc=&quot;upper right&quot;); a2.set_title(&quot;Outline as the halves move apart&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_split.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">r = 1, khoảng cách d = 2.2: giá trị giữa = 2 × (2/2.2)^4 = 1.366 → còn dính
+r = 1, khoảng cách d = 2.6: giá trị giữa = 2 × (2/2.6)^4 = 0.700 → đã đứt
+Khoảng cách đứt d = (32)^(1/4) × r = 2.378 × r
+Nếu bán kính con là 0.794 thì ngưỡng = 1.888
+Trong động cơ, eo đứt lúc: 1.96 giây sau khi bắt đầu tách (trong 3 giây)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch05_split.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch05_split.webp" alt="Eo sẽ đứt khi nào — đồ thị kết quả chạy Python về ngưỡng phân chia" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch05_split.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Muốn AI viết đoạn code này thì hỏi thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI viết code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) tính &#x27;khoảng cách mà eo đứt khi hai cục rời nhau&#x27;.
+- Giá trị của mỗi cục là (r ÷ khoảng cách)^4 và cộng giá trị hai cục lại. Chỗ có giá trị 1 là đường viền.
+- Giá trị giữa của hai cục bán kính r = 1 = 2 × (2r ÷ d)^4. In kết quả với d = 2.2 và 2.6 đến 3 chữ số thập phân, rồi ghi là còn dính hay đã đứt.
+- In khoảng cách đứt d = 32^(1/4) × r, và cũng in khi bán kính con là 0.794.
+- Khi khoảng cách tách là smooth(u) × 3.3 × bán kính con (smooth = 3u² − 2u³), tìm u vượt ngưỡng bằng phương pháp chia đôi và in ra &#x27;bao nhiêu giây trong 3 giây&#x27;.
+- Bên trái: đường giá trị giữa theo d và đường 1. Bên phải: chồng các đường viền (đường có giá trị 1) của d = 2.0, 2.3, 2.45, 2.8.
+- Chữ trong đồ thị viết bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Có tính bằng (r/d)² thay vì (r/d)⁴ nên khoảng cách đứt ra 2.828 không — phải khớp với lũy thừa bốn đã chọn ở chương 1.</li><li>Hãy kiểm tra xem khi chỉ dùng một cục thay vì cộng hai cục thì ngưỡng có ra 2.0 (khoảng cách hai vòng vừa chạm) không.</li><li>Kiểm tra xem khoảng cách giữa có bị đưa vào là d thay vì d/2 khiến giá trị nhỏ đi 16 lần không.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các kiểu lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = 0.700으로 1보다 작아 끊어졌습니다." data-wrong="한가운데에서 각 덩어리까지는 1.3이에요. (1 ÷ 1.3)⁴을 구해서 2배 해 보세요."><b>Câu hỏi 1. Hai cục bán kính 1 cách nhau khoảng 2.6 thì giá trị giữa và trạng thái là gì?</b><div class="opts"><button class="opt" data-ok="0">1.366, còn dính</button><button class="opt" data-ok="1">0.700, đã đứt</button><button class="opt" data-ok="0">2.0, còn dính</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 32 ÷ d⁴ = 1에서 d = ⁴√32 ≈ 2.378입니다." data-wrong="2.0은 원 두 개가 닿는 거리, 2.828은 제곱으로 계산한 거리예요. 네제곱으로 풀어 보세요."><b>Câu hỏi 2. Khoảng cách mà eo của hai cục bán kính 1 đứt là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">2.0</button><button class="opt" data-ok="1">2.378</button><button class="opt" data-ok="0">2.828</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2.378 × 0.794 = 1.888입니다. 문턱은 반지름에 비례합니다." data-wrong="끊어지는 거리 = 2.378 × r이에요."><b>Câu hỏi 3. Nếu bán kính con là 0.794 thì khoảng cách đứt là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="1">1.888</button><button class="opt" data-ok="0">2.378</button><button class="opt" data-ok="0">1.588</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã biết lúc eo đứt. Nhưng hai con amip tách ra phải lớn đến mức nào? Chương tiếp theo ta sẽ xem nghĩa thật của &#x27;một nửa&#x27;.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Học thêm — đọc cùng sẽ tốt</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/2_activation.html">Mạng nơ-ron học bằng cách sai · Phần 2 · Hàm kích hoạt</a> — hàm bậc bật lên khi giá trị vượt ngưỡng. Đây cũng là tư duy ngưỡng giống &#x27;giá trị giữa xuống dưới 1&#x27; ở chương 5.</li><li><a href="index.html#refs">Danh mục học thêm của cả phần này</a> · <a href="https://adminmrobo.github.io/">Toàn bộ giải thích tại adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch04.html"><small>← Chương trước</small>Chương 4 Độ dốc</a><a class="next" href="ch06.html"><small>Chương tiếp →</small>Chương 6 Căn bậc ba</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Ngưỡng</dt><dd>Giá trị ranh giới làm trạng thái đổi. Ở đây là giá trị giữa 1</dd><dt>Căn bậc bốn</dt><dd>Số mà khi nhân bốn lần với chính nó thì ra số đã cho. ⁴√32 ≈ 2.378</dd><dt>Phân chia tế bào</dt><dd>Một tế bào tách thành hai. Amip sinh sản bằng cách này</dd></dl>
+  <p class="kicker">Có thể lấy toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">gói tải trên trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "vi": "Độ dốc"}, "page": "ch05", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state"}, "page": "ch05", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#refs", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:term/judgment"},{"@id":"lab:concept/prompt"},{"@id":"lab:method/s10-01"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 5 · Khi nào eo đứt — ngưỡng tách · Phòng thí nghiệm toán amip", "number": "05", "series": "Phòng thí nghiệm toán amoeba · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/judgment", "lab:concept/prompt", "lab:method/s10-01", "lab:concept/model-as-engine", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["vi"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT Image · Engine <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

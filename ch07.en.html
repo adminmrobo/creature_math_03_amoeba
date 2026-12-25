@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 How long until one amoeba fills the dish — exponential growth and logarithms · Amoeba Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Calculate how many seconds later, and how many amoebas, an amoeba that splits into two every 12 seconds will number.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch.7 How long until one amoeba fills the dish — exponential growth and logs">
+<meta property="og:description" content="Calculate how many seconds later, and how many amoebas, an amoeba that splits into two every 12 seconds will number.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "한 마리가 접시를 채우기까지 — 지수 성장과 로그", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["지수 성장", "로그", "두 배 시간"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 7 How long until one amoeba fills the dish — exponential growth and logarithms · Amoeba Math Lab">
+<meta name="dc.title" content="Chapter 7 How long until one amoeba fills the dish — exponential growth and logarithms · Amoeba Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Amoeba math lab · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Distance field</a><a href="ch02.html">2 Bisection</a><a href="ch03.html">3 Noise</a><a href="ch04.html">4 Gradient</a><a href="ch05.html">5 Split threshold</a><a href="ch06.html">6 Cube root</a><a href="ch07.html" class=on>7 Doubling</a><a href="practice/">Final chapter practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Amoeba Math Lab · Chapter 7</div>
+<h1>How long until one amoeba fills the dish — exponential growth and logarithms</h1>
+<figure class="hero"><img src="img/scene_04_doubling_trays.webp" alt="On a white lab bench, four dishes hold amoeba bots growing to one, two, four, and eight, each getting a little smaller. AbaBot runs over busily, the Fruit Fly clutches its head, and Moa smiles and offers an empty fifth dish." width="1200" height="675"><figcaption>On a white lab bench, four dishes hold amoeba bots growing to one, two, four, and eight, each getting a little smaller. AbaBot runs over busily, the Fruit Fly clutches its head, and Moa smiles and offers an empty fifth dish.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers: this chapter in three lines</h3>
+  <ol><li><b>What:</b> Calculate how many seconds later, and how many amoebas, an amoeba that splits into two every 12 seconds will number.</li><li><b>Why it matters:</b> Doubling growth is slow at first, then suddenly explodes at the end. Estimating by eye is always wrong.</li><li><b>On the shop floor:</b> Bank compound interest, bacterial culture, the number of file copies, and predicting computer chip performance all use the same math.</li></ol>
+  <p class="note">You don't need to know the math or code. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Distance field</span><i>→</i><span class="">2 Bisection</span><i>→</i><span class="">3 Noise</span><i>→</i><span class="">4 Gradient</span><i>→</i><span class="">5 Split threshold</span><i>→</i><span class="">6 Cube root</span><i>→</i><span class="on">7 Doubling</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>AbaBot, if an amoeba that doubles every 12 seconds takes 72 seconds to fill half the dish, how long until the whole dish is full?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Half of 72 seconds, so the full cycle is 144 seconds!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>You said it doubles. Halfway through, it only has to split once more, right?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>The fruit fly was right: it's 84 seconds. Today we look at the mathematics of this "doubling".</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — An amoeba doubles its count every cycle. To prepare a dish, you need to know how many there will be after some time, and how long it takes to reach a given count.</p>
+      <p><b>Limits of the earlier method</b> — Thinking of it as "one more every 12 seconds" gives 7 after 72 seconds, but the real answer is 64.</p>
+      <p><b>The solution</b> — count = initial count × 2^(time ÷ period). To go the other way, "how many splits are needed?", use the logarithm (log₂).</p>
+      <div class="easy"><b>Put simply</b> Each time you fold a sheet of paper in half, its thickness doubles; after ten folds it has 1,024 layers.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who struggles with math formulas, asks on our behalf</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> I've never seen log₂ before. How does it relate to 2^t?</div></div>
+      <p class="school">In school math terms: the exponential function 2^x and its inverse, the logarithm log₂x.</p>
+      <div class="formula">N(t) = N₀ × 2^(t ÷ T)<br>Number of splits = log₂(N ÷ N₀),   time taken = T × log₂(N ÷ N₀)</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it and what it means</th></tr><tr><td><b>N₀</b></td><td>Initial count (here 1 amoeba)</td></tr><tr><td><b>T</b></td><td>Time to double (12 seconds by default in the playground)</td></tr><tr><td><b>2^(t÷T)</b></td><td>Multiply 2 by itself once for each split so far</td></tr><tr><td><b>log₂ N</b></td><td>How many times must 2 be multiplied to reach N? log₂64 = 6</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>t = 36 s → 2^(36 ÷ 12) = 2³ = <b>8</b> amoebas</li><li>64 amoebas → log₂64 = <b>6</b> splits → 6 × 12 = <b>72</b> seconds</li><li>1,000 amoebas → log₂1000 = <b>9.97</b> splits → about 120 seconds</li><li>Dish limit of 64 amoebas: the simulation reaches 8 at 45 seconds and stops at 64 at 90 seconds</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> 2^x goes from "number of splits → count", and log₂ goes from "count → number of splits". They are inverses of each other.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out again with the same values in the experiment panel and Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 270" role="img" aria-label="Two graphs: points at 1, 2, 4, 8, 16 amoebas that bend upward on a normal scale and become a straight line on a log scale">
+<rect width="860" height="270" fill="#fff"/>
+<g fill="#2e9d6a"><circle cx="40" cy="60" r="9"/>
+<circle cx="100" cy="52" r="7"/><circle cx="100" cy="70" r="7"/>
+<circle cx="160" cy="48" r="6"/><circle cx="174" cy="48" r="6"/><circle cx="160" cy="64" r="6"/><circle cx="174" cy="64" r="6"/>
+<g transform="translate(225 40)"><circle cx="0" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="24" cy="0" r="5"/><circle cx="36" cy="0" r="5"/><circle cx="0" cy="13" r="5"/><circle cx="12" cy="13" r="5"/><circle cx="24" cy="13" r="5"/><circle cx="36" cy="13" r="5"/></g></g>
+<text x="30" y="105" font-size="13" fill="#5b6878">0 s 1 · 12 s 2 · 24 s 4 · 36 s 8</text>
+<line x1="330" y1="230" x2="560" y2="230" stroke="#c9d3dd"/><line x1="330" y1="40" x2="330" y2="230" stroke="#c9d3dd"/>
+<path d="M330 228 C430 226 490 215 520 170 C540 135 550 80 556 40" fill="none" stroke="#e0952f" stroke-width="3"/>
+<text x="340" y="255" font-size="13" fill="#5b6878">Normal scale: explodes at the end</text>
+<line x1="610" y1="230" x2="840" y2="230" stroke="#c9d3dd"/><line x1="610" y1="40" x2="610" y2="230" stroke="#c9d3dd"/>
+<line x1="610" y1="228" x2="836" y2="46" stroke="#2f7fb8" stroke-width="3"/>
+<g font-size="11" fill="#5b6878"><text x="590" y="230">1</text><text x="590" y="168">4</text><text x="586" y="107">16</text><text x="586" y="50">64</text></g>
+<text x="620" y="255" font-size="13" fill="#5b6878">Log scale (1, 4, 16, 64): straight line</text>
+</svg><figcaption>When the count doubles each step, a normal scale bends upward, while a log scale with 1, 2, 4, 8 spaced evenly becomes a straight line.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Move it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Set the period to 12 seconds and toggle the "log scale" on and off. How does the shape of the graph change?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>The normal scale is the real one. The log scale is deceptive!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>It's the same numbers measured with a different ruler. A straight line on a log scale means "doubling at a constant rate".</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>When it hits the dish limit, the line flattens even on the log scale, because it can't double anymore.</div></div></div>
+  <div id="anim" data-hint="주기와 접시 한도를 바꿔 보세요. 아래 점들이 실제로 나뉘고, 그래프가 함께 그려집니다." data-alt="한 마리가 접시를 채우기까지 — 지수 성장과 로그 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=8">Try changing these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again as a 15-second short <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 7 15-second short: a question, the experiment screen, and three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>"Rule of 72": at 6% annual interest, a deposit doubles in 72 ÷ 6 = 12 years. Knowing the doubling time alone lets you estimate exponential growth.</p></div><div><h3>On the shop floor</h3><p>Microbiology labs plot cell counts from culture dishes on a log scale and measure the doubling time from the slope of the straight section. Semiconductor industry "Moore's law" and predictions of viral content views use the same kind of graph.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>In reality, when food and space run short, the splitting slows down and the curve becomes an S-shape (logistic growth). The playground simplifies this to "stop at 64". Also, each amoeba gets different amounts of food, so splits drift apart and the steps gradually smooth out. A real amoeba (Amoeba proteus) takes a day or two to split; 12 seconds is a playful value chosen for easier viewing.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below copies this chapter's calculation as is. The output and picture from actually running it are included.</p>
+  <details class="fold"><summary>Viewed as the Python code in the lesson (you don't need to understand it) <span class="sub">python/ch07_doubling.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>2 ** (t / T)</code></td><td>Count after t seconds = multiply 2 by itself (t ÷ 12) times</td></tr><tr><td><code>np.log2(64)</code></td><td>How many times must 2 be multiplied to reach 64? = 6</td></tr><tr><td><code>ax.set_yscale(&#x27;log&#x27;, base=2)</code></td><td>Stack the vertical axis evenly as 1, 2, 4, 8…</td></tr></table>
+    <pre class="code"><code># Chapter 7 doubling — N = N0 × 2^(t/T). To find how many splits, solve backwards with log₂.
+# Run: python ch07_doubling.py  →  ch07_doubling.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+T = 12.0
+for t in (12, 36, 60):
+    print(f&quot;t = {t} s: 2^({t}/12) = {2 ** (t / T):.0f} amoebas&quot;)
+n = np.log2(64)
+print(f&quot;To reach 64 amoebas: log₂64 = {n:.0f} splits → {n*T:.0f} s&quot;)
+print(f&quot;1,000 amoebas: log₂1000 = {np.log2(1000):.2f} splits → {np.log2(1000)*T:.0f} s&quot;)
+
+# Like the engine: start with one; after splitting, each daughter has age 0. Eating makes some grow a little faster → gradually out of step
+def sim(cap=64, seconds=90, dt=1/30, split=3.0, seed=4):
+    rng = np.random.default_rng(seed)
+    ages, splitting, out = [T * 0.0], [None], []
+    for i in range(int(seconds / dt)):
+        new_a, new_s = [], []
+        for a, s in zip(ages, splitting):
+            if s is not None:
+                s += dt / split
+                if s &gt;= 1: new_a += [0.0, 0.0]; new_s += [None, None]; continue
+                new_a.append(a); new_s.append(s); continue
+            a += dt * (1 + 0.15 * rng.random())                       # varies a bit with food luck
+            if a &gt;= T and len(ages) &lt; cap: s = 0.0
+            new_a.append(a); new_s.append(s)
+        ages, splitting = new_a, new_s
+        out.append(len(ages))
+    return np.arange(len(out)) * dt, np.array(out)
+t, N = sim()
+print(f&quot;Simulation: at 45 s {N[int(45*30)]} amoebas, at 90 s {N[-1]} (dish limit 64)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+tt = np.linspace(0, 90, 300)
+for ax, log in ((a1, False), (a2, True)):
+    ax.plot(tt, np.minimum(64, 2 ** (tt / T)), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;2^(t/T), stopped at 64&quot;)
+    ax.step(t, N, color=&quot;#2f7fb8&quot;, where=&quot;post&quot;, label=&quot;simulation&quot;)
+    if log: ax.set_yscale(&quot;log&quot;, base=2)
+    ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;Count: slow, then suddenly fast&quot;); a2.set_title(&quot;Same, log scale: a straight line&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_doubling.png&quot;)
+</code></pre>
+    <h3>Output printed when you run it</h3>
+    <div class="out">t = 12 s: 2^(12/12) = 2 amoebas
+t = 36 s: 2^(36/12) = 8 amoebas
+t = 60 s: 2^(60/12) = 32 amoebas
+64 amoebas need log₂64 = 6 splits → 72 seconds
+1,000 amoebas: log₂1000 = 9.97 splits → 120 seconds
+Simulation: 45 s 8 amoebas, 90 s 64 amoebas (dish limit 64)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch07_doubling.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch07_doubling.webp" alt="From one amoeba to filling the dish — exponential growth and logarithms, the Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch07_doubling.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ To have AI write this code, use this prompt</h2>
+  <div class="prompt"><h3>Prompt for making the code</h3><button class="btn copy">Copy prompt</button><pre>Please write code using Python (numpy, matplotlib) that computes and plots a cell count that doubles every 12 seconds.
+- N(t) = 2^(t ÷ 12). Print the counts at t = 12, 36, 60 seconds.
+- Print how many splits (log₂) are needed to reach 64 and 1,000 amoebas, and how many seconds each takes.
+- Simulation: give each cell an age; every 1/30 second add 1/30 × (1 + 0.15 × random 0–1) to its age (variation in food).
+  When the age reaches 12, the cell splits over 3 seconds into two cells of age 0. Dish limit: 64 amoebas.
+  Run for 90 seconds and print the counts at 45 and 90 seconds.
+- Left: normal scale; right: log scale (base 2), overlaying the theoretical curve (stops at 64) and the simulation steps.
+- Write the graph labels in English.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in the code AI gives you</h3><ol><li>Instead of 2^(t ÷ 12), if you compute it additively as 1 + t ÷ 12, check whether 36 seconds gives 4 amoebas — it should be 8.</li><li>If you write 2^t and forget the period 12, check: at 36 seconds you get 68.7 billion amoebas, which is that mistake.</li><li>If you leave out the dish limit, the simulation grows without end and never stops (or slows drastically). Check for this.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows typical mistakes when writing this kind of code. To verify it yourself, save the AI-generated code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 2를 6번 곱하면 64이니(log₂64 = 6), 12초 × 6 = 72초입니다." data-wrong="한 번에 두 배씩이에요. 1 → 2 → 4 → 8 → 16 → 32 → 64, 몇 번 나뉘었는지 세어 보세요."><b>Question 1. How long does it take for 1 amoeba that doubles every 12 seconds to reach 64 amoebas?</b><div class="opts"><button class="opt" data-ok="0">64 × 12 = 768 seconds</button><button class="opt" data-ok="1">6 × 12 = 72 seconds</button><button class="opt" data-ok="0">64 ÷ 12 ≈ 5 seconds</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 36 ÷ 12 = 3번 나뉘어 2³ = 8마리입니다." data-wrong="36초 동안 몇 번 나뉘었는지(36 ÷ 12) 세고, 그만큼 2를 곱해 보세요."><b>Question 2. Starting with 1 amoeba in the playground, how many would there theoretically be after 36 seconds? (doubling time 12 seconds)</b><div class="opts"><button class="opt" data-ok="0">3 amoebas</button><button class="opt" data-ok="0">4 amoebas</button><button class="opt" data-ok="1">8 amoebas</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1, 2, 4, 8을 같은 간격으로 놓았으니, 같은 시간마다 한 칸씩 오르면 두 배씩입니다." data-wrong="로그 눈금은 1→2, 2→4가 같은 간격이에요."><b>Question 3. On a log-scale graph, what does a straight line mean?</b><div class="opts"><button class="opt" data-ok="0">The count increases by a constant amount</button><button class="opt" data-ok="1">The count multiplies by the same factor each fixed time interval</button><button class="opt" data-ok="0">The count decreases</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher's answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>You've made it through all seven chapters. Distance fields shaped the body, bisection the outline, noise the pseudopods, slope the food search, thresholds and cube roots the splitting, and exponents the growth. Now try the problems yourself in the practice notebook.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Further reading — good to read together</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/graph_theory_lab/appendix_curvature.html">Graph theory appendix · why trees love saddles</a> — splitting in two at each step gives 2ⁿ at step n. It's the same kind of tree as the dish that doubles in chapter 7.</li><li><a href="https://adminmrobo.github.io/fintech_data_analysis/hands_on_01.html">Fintech data lab · Hands-on analysis #01</a> — plot stock prices on a log scale and "times as much" becomes equal spacing, just like the log scale of the chapter 7 counts.</li><li><a href="index.html#refs">Full reading list for this volume</a> · <a href="https://adminmrobo.github.io/">Full explanations at adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch06.html"><small>← Previous chapter</small>Chapter 6: Cube roots</a><a class="next" href="practice/"><small>Final chapter →</small>Practice notebook</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Exponential growth</dt><dd>Growth by the same factor over each fixed time interval. N = N₀ × 2^(t/T)</dd><dt>Logarithm</dt><dd>The inverse of the exponent: log₂N = how many times 2 must be multiplied to reach N</dd><dt>Doubling time</dt><dd>The time it takes for a count to double, T</dd></dl>
+  <p class="kicker">The concepts and connections of every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/log-scale"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/gradient"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 7 How long until one amoeba fills the dish — exponential growth and logarithms · Amoeba Math Lab", "number": "07", "series": "Amoeba math lab · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/log-scale", "lab:concept/prompt", "lab:concept/gradient", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["en"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

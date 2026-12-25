@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 3 Mượt mà nhưng vẫn bất thường — nhiễu mượt · Phòng thí nghiệm toán amip</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc M-Robo)">
+<meta name="description" content="Tạo chuyển động co giãn của bốn chân giả (bướu).">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 3 Mượt nhưng không theo quy luật — Nhiễu mượt">
+<meta property="og:description" content="Tạo chuyển động co giãn của bốn chân giả (bướu).">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "제멋대로지만 부드럽게 — 매끄러운 노이즈", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["값 노이즈", "스무스스텝", "위족"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 3 Mượt mà nhưng vẫn bất thường — nhiễu mượt · Phòng thí nghiệm toán amip">
+<meta name="dc.title" content="Chương 3 Mượt mà nhưng vẫn bất thường — nhiễu mượt · Phòng thí nghiệm toán amip">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán amoeba · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang chủ</a><a href="ch01.html">1 Trường khoảng cách</a><a href="ch02.html">2 Chia đôi</a><a href="ch03.html" class=on>3 Nhiễu</a><a href="ch04.html">4 Độ dốc</a><a href="ch05.html">5 Ngưỡng phân chia</a><a href="ch06.html">6 Căn bậc ba</a><a href="ch07.html">7 Gấp đôi</a><a href="practice/">Bài thực hành chương cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán amip · Chương 3</div>
+<h1>Mượt mà nhưng vẫn bất thường — nhiễu mượt</h1>
+<figure class="hero"><img src="img/scene_02_moa_feeding.webp" alt="Moa đặt một miếng mồi phát sáng xuống sàn, con bot amip vươn một bướu dài ra và thân trôi theo sau." width="1200" height="675"><figcaption>Moa đặt một miếng mồi phát sáng xuống sàn, con bot amip vươn một bướu dài ra và thân trôi theo sau.</figcaption></figure>
+
+<div class="three">
+  <h3>Nếu bạn mới đến — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Tạo chuyển động co giãn của bốn chân giả (bướu).</li><li><b>Vì sao quan trọng:</b> Nếu lặp lại y hệt thì trông như máy; nếu dùng số ngẫu nhiên tùy ý thì giật cục mỗi 1/30 giây. Không đoán trước được nhưng phải mượt mới trông như sinh vật sống.</li><li><b>Ngoài hiện trường:</b> Địa hình và mây trong game, camera rung lắc trong phim, gió trong mô phỏng thời tiết đều dùng cùng phương pháp này.</li></ol>
+  <p class="note">Không cần biết công thức hay Python vẫn đọc được. Đoạn code Python nằm trong hộp mở rộng ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Trường khoảng cách</span><i>→</i><span class="">2 Chia đôi</span><i>→</i><span class="on">3 Nhiễu</span><i>→</i><span class="">4 Độ dốc</span><i>→</i><span class="">5 Ngưỡng phân chia</span><i>→</i><span class="">6 Căn bậc ba</span><i>→</i><span class="">7 Gấp đôi</span></div>
+</div>
+<nav class="jump" aria-label="Đi nhanh trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chị Moa, nếu mỗi cảnh chọn độ dài chân giả bằng số ngẫu nhiên thì trông sẽ thế nào?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Mỗi giây có 30 số mới thì chắc amip run lên bần bật quá…</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Đúng vậy. Vì thế ta chỉ rút số ngẫu nhiên khoảng vài lần mỗi giây, còn khoảng giữa thì nối mượt lại.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Chân giả phải vươn ra theo cách không đoán trước được, nhưng từ cảnh này sang cảnh khác chỉ được thay đổi từ từ.</p>
+      <p><b>Hạn chế của cách trước</b> — Đường cong đều đặn như sin thì mượt nhưng lặp lại y hệt; số ngẫu nhiên rút ở mỗi cảnh thì bất thường nhưng giật cục.</p>
+      <p><b>Cách giải quyết</b> — Chỉ đặt số ngẫu nhiên ở các vị trí nguyên (0, 1, 2, …), rồi nối khoảng giữa bằng đường cong 3t² − 2t³. Đường cong này có độ dốc bằng 0 ở hai đầu nên chỗ nối không gãy.</p>
+      <div class="easy"><b>Nói đơn giản</b> Vị trí các viên đá kê bước là ngẫu nhiên, nhưng bước chân đi qua giữa các viên đá thì nối liền mượt mà.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý ngại công thức toán đang hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> Sao lại lũy thừa ba của t? Nối thẳng bằng đường thẳng không được à?</div></div>
+      <p class="school">Theo toán học ở trường: hàm bậc nhất và bậc ba, và độ dốc (đạo hàm)</p>
+      <div class="formula">t = x − (phần nguyên của x),   s(t) = 3t² − 2t³<br>Nhiễu(x) = a + (b − a) × s(t)     (a, b = số ngẫu nhiên ở hai vị trí nguyên bên cạnh)</div>
+      <table class="parts"><tr><th>Ký hiệu</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>t</b></td><td>Đã đi được bao xa giữa hai vị trí nguyên (0 ~ 1)</td></tr><tr><td><b>s(t)</b></td><td>Nối mượt. s(0) = 0, s(1) = 1, độ dốc hai đầu bằng 0</td></tr><tr><td><b>a, b</b></td><td>Số ngẫu nhiên đặt sẵn ở vị trí nguyên bên trái và bên phải</td></tr><tr><td><b>Nối bằng đường thẳng</b></td><td>s(t) = t. Vẫn nối nhưng bị gãy ở vị trí nguyên</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Với 0.2 tại 3 và 0.8 tại 4, x = 3.25 → t = 0.25</li><li>s(0.25) = 3 × 0.0625 − 2 × 0.015625 = 0.15625 → 0.2 + 0.6 × 0.15625 = <b>0.294</b></li><li>Nối thẳng cho 0.2 + 0.6 × 0.25 = <b>0.35</b> (tại x = 3.5 cả hai đều là 0.5)</li><li>Độ dốc 6t − 6t²: t = 0 thì <b>0</b>, t = 1 thì <b>0</b> → không gãy tại vị trí nguyên</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> Vậy là đường cong xuất phát chậm và đến chậm, nên ngay cả khi đi qua viên đá cũng không bị giật.</div></div>
+    </div>
+  </div>
+  <p class="relax">Có thể dừng ở đây một chút. Các phép tính trên sẽ xuất hiện lại đúng với các giá trị ở bảng thí nghiệm và đoạn code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="Hình nối năm điểm ngẫu nhiên tại các vị trí nguyên bằng đường gấp khúc xám và đường cong mượt xanh">
+<rect width="860" height="260" fill="#fff"/>
+<line x1="60" y1="220" x2="820" y2="220" stroke="#c9d3dd"/>
+<polyline points="80,170 260,60 440,150 620,80 800,190" fill="none" stroke="#c9d3dd" stroke-width="2"/>
+<path d="M80 170 C170 170 170 60 260 60 C350 60 350 150 440 150 C530 150 530 80 620 80 C710 80 710 190 800 190" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<g fill="#e2577f"><circle cx="80" cy="170" r="6"/><circle cx="260" cy="60" r="6"/><circle cx="440" cy="150" r="6"/><circle cx="620" cy="80" r="6"/><circle cx="800" cy="190" r="6"/></g>
+<text x="76" y="242" font-size="13" fill="#5b6878">0</text><text x="256" y="242" font-size="13" fill="#5b6878">1</text><text x="436" y="242" font-size="13" fill="#5b6878">2</text><text x="616" y="242" font-size="13" fill="#5b6878">3</text><text x="796" y="242" font-size="13" fill="#5b6878">4</text>
+<text x="280" y="40" font-size="13" fill="#2f7fb8">Xanh: nối bằng 3t² − 2t³ (phẳng tại các đỉnh)</text>
+<text x="470" y="205" font-size="13" fill="#9aa8b6">Xám: nối bằng đường thẳng (gãy tại các đỉnh)</text>
+</svg><figcaption>Các điểm hồng (số ngẫu nhiên) giống nhau, chỉ cách nối khác. Bốn chân giả đọc bốn loại nhiễu có hạt giống khác nhau.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Thử kéo tay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Hãy bật 'nối bằng đường thẳng' và nhìn chân giả. Có gì khác không?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Đường thẳng thẳng hơn nên gọn gàng hơn đó!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Đừng chỉ nhìn đồ thị, nhìn amip đi. Cứ mỗi giây chân giả lại 'tạch' đổi hướng đúng không?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Nối mượt thì trông như đang co giãn và thở vậy.</div></div></div>
+  <div id="anim" data-hint="꿈틀대는 빠르기를 올리거나, 직선 잇기를 켜서 비교해 보세요." data-alt="제멋대로지만 부드럽게 — 매끄러운 노이즈 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wiggle=1.2">Thử đổi giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bản shorts 15 giây <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Shorts 15 giây chương 3: ba khung hình gồm câu hỏi, màn hình thí nghiệm và chữ số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Chiếc lá trên sông không biết sẽ trôi đi đâu, nhưng nó trôi êm đềm chứ không dịch chuyển tức thời.</p></div><div><h3>Ngoài thực tế</h3><p>Việc tạo địa hình trong game như 'Minecraft', hiệu ứng khói và lửa trong phim, và hiệu ứng rung tay trong ứng dụng quay phim đều dùng loại nhiễu này. Nhiễu của Ken Perlin tạo nên chất liệu trong phim 'Tron' thập niên 1980 là ví dụ tiêu biểu.</p></div></div>
+  <div class="limit"><h3>Giới hạn của cách này — ở đây ta làm đơn giản</h3><p>Phần đã viết ở đây là 'nhiễu giá trị' đơn giản nhất. Chỉ đặt độ cao (giá trị) ở các vị trí nguyên nên đôi khi thấy hình dạng na ná nhau. Trong sản xuất thực tế, người ta thường dùng nhiễu Perlin hoặc Simplex, đặt độ dốc ở các vị trí nguyên. Ngoài ra, chân giả của amip thật không ngẫu nhiên — protein (actin) trong tế bào đẩy nó vươn về phía trước.</p><p class="kicker" style="margin:6px 0 0">Tham khảo: Perlin, K. (1985) An Image Synthesizer, SIGGRAPH Computer Graphics 19(3), 287–296</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm chứng cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép lại đúng phép tính của chương này. Kèm theo là kết quả in ra và hình vẽ thực tế.</p>
+  <details class="fold"><summary>Xem bằng mã Python trong giáo án (không biết cũng không sao) <span class="sub">python/ch03_noise.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>t * t * (3 - 2 * t)</code></td><td>3t² − 2t³ nối mượt</td></tr><tr><td><code>np.floor(x)</code></td><td>Phần nguyên — tìm vị trí số ngẫu nhiên bên trái và bên phải</td></tr><tr><td><code>default_rng(10 + k)</code></td><td>Hạt giống khác nhau cho từng chân giả = nhiễu khác nhau</td></tr></table>
+    <pre class="code"><code># Chương 3 Nhiễu mượt — số ngẫu nhiên ở mỗi vị trí nguyên, khoảng giữa nối mượt bằng 3t² − 2t³
+# Chạy: python ch03_noise.py  →  ch03_noise.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def smooth(t): return t * t * (3 - 2 * t)
+def noise(x, values):
+    i = np.floor(x).astype(int); t = x - i
+    a, b = values[i % len(values)], values[(i + 1) % len(values)]
+    return a + (b - a) * smooth(t)
+def linear(x, values):
+    i = np.floor(x).astype(int); t = x - i
+    a, b = values[i % len(values)], values[(i + 1) % len(values)]
+    return a + (b - a) * t
+
+# Thử bằng số: 0.2 tại 3, 0.8 tại 4
+v = np.zeros(8); v[3], v[4] = 0.2, 0.8
+for x in (3.25, 3.5):
+    print(f&quot;x = {x}: mượt {float(noise(np.array(x), v)):.4f}  /  thẳng {float(linear(np.array(x), v)):.4f}&quot;)
+print(f&quot;Độ dốc của 3t² − 2t³ là 6t − 6t²: t=0 → {6*0-6*0:.0f}, t=0.5 → {6*.5-6*.25:.1f}, t=1 → {6-6:.0f}  (bằng 0 ở hai đầu nên không gãy)&quot;)
+
+rng = np.random.default_rng(3)
+vals = rng.random(32)
+x = np.linspace(0, 12, 1200)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(x, linear(x, vals), color=&quot;#c9d3dd&quot;, label=&quot;straight lines (kinks)&quot;)
+a1.plot(x, noise(x, vals), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;smoothstep 3t^2 - 2t^3&quot;)
+a1.plot(np.arange(13), vals[:13], &quot;o&quot;, color=&quot;#e2577f&quot;, ms=4, label=&quot;random value at each integer&quot;)
+a1.set_title(&quot;Value noise&quot;); a1.set_xlabel(&quot;time x speed&quot;); a1.legend(fontsize=8)
+# Độ dài bốn chân giả theo thời gian: cùng hàm, khác hạt giống
+for k, col in enumerate((&quot;#2f7fb8&quot;, &quot;#e0952f&quot;, &quot;#2e9d6a&quot;, &quot;#8a6fd1&quot;)):
+    vk = np.random.default_rng(10 + k).random(32)
+    a2.plot(x, 1.35 * (0.12 + 0.88 * noise(x * 0.35 * 3, vk) ** 1.2), color=col, label=f&quot;lobe {k+1}&quot;)
+a2.set_title(&quot;Lobe reach over time (4 lobes, 4 seeds)&quot;); a2.set_xlabel(&quot;seconds x 3&quot;); a2.legend(fontsize=8)
+plt.tight_layout(); plt.savefig(&quot;ch03_noise.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">x = 3.25: mượt 0.2938  /  thẳng 0.3500
+x = 3.5: mượt 0.5000  /  thẳng 0.5000
+Độ dốc 6t − 6t² của 3t² − 2t³: t=0 → 0, t=0.5 → 1.5, t=1 → 0  (bằng 0 ở hai đầu nên không gãy)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch03_noise.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch03_noise.webp" alt="Mượt mà nhưng vẫn bất thường — kết quả chạy mã nhiễu mượt Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch03_noise.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Muốn AI viết đoạn code này thì hỏi thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI viết code</h3><button class="btn copy">Sao chép prompt</button><pre>Viết mã Python (numpy, matplotlib) tạo 'nhiễu giá trị' một chiều.
+- Đặt một số ngẫu nhiên từ 0 đến 1 cho mỗi vị trí nguyên (mảng). Giá trị tại x được nối từ các số ngẫu nhiên a, b ở hai vị trí nguyên bên cạnh bằng a + (b − a) × s với t = x − floor(x), s = 3t² − 2t³.
+- Đặt 0.2 tại 3 và 0.8 tại 4, in giá trị mượt và giá trị nối thẳng tại x = 3.25 và 3.5 đến 4 chữ số thập phân.
+- In độ dốc 6t − 6t² của s tại t = 0, 0.5, 1.
+- Hình bên trái: chồng đường nối thẳng và đường nối mượt của cùng các số ngẫu nhiên.
+- Hình bên phải: dùng 4 nhiễu với hạt giống khác nhau, vẽ độ dài 4 chân giả 1.35 × (0.12 + 0.88 × nhiễu^1.2) theo thời gian.
+- Chữ trên đồ thị bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Kiểm tra xem có dùng s(t) = t nên nối thẳng không — nếu x = 3.25 cho 0.35 chứ không phải 0.294 thì thiếu bước nối mượt.</li><li>Kiểm tra xem có gọi np.random.random() mới cho từng cảnh không — nếu không đặt sẵn số ngẫu nhiên ở vị trí nguyên, cùng một x sẽ cho giá trị khác nhau mỗi lần.</li><li>Dùng sin thay cho s(t) = 3t² − 2t³ cũng được, nhưng nhớ kiểm tra độ dốc ở hai đầu có bằng 0 không.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi thường gặp khi viết mã kiểu này. Để kiểm chứng thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. t = 0.5이면 s = 3 × 0.25 − 2 × 0.125 = 0.5라, 0.2 + 0.6 × 0.5 = 0.5입니다. 가운데에서는 직선과 같아요." data-wrong="t = 0.5를 3t² − 2t³에 넣어 보세요. 0.75 − 0.25 = 0.5입니다."><b>Câu hỏi 1. Với 0.2 tại 3 và 0.8 tại 4, giá trị mượt tại x = 3.5 là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.294</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 기울기 6t − 6t²에 0을 넣으면 0이라, 정수 자리에서 꺾이지 않습니다." data-wrong="기울기 식 6t − 6t²에 t = 0을 넣어 보세요."><b>Câu hỏi 2. Khi t = 0, độ dốc của đường nối mượt s(t) = 3t² − 2t³ là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">1</button><button class="opt" data-ok="0">3</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1초에 30번 제멋대로 바뀌어 떨림처럼 보입니다. 그래서 난수는 정수 자리에만 두고 사이를 잇습니다." data-wrong="1초에 30번 완전히 다른 숫자가 나오면 어떻게 보일지 생각해 보세요."><b>Câu hỏi 3. Nếu mỗi cảnh (cứ 1/30 giây) chọn độ dài chân giả bằng số ngẫu nhiên mới thì sao?</b><div class="opts"><button class="opt" data-ok="0">Co giãn mượt mà</button><button class="opt" data-ok="1">Run lên bần bật</button><button class="opt" data-ok="0">Không nhúc nhích</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chân giả đã co giãn như đang sống. Nhưng nó vẫn đi lung tung. Chương sau, ta sẽ khiến nó hướng về phía mồi.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Học thêm — đọc cùng sẽ tốt</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/drawing_lab_07/04_interp.html">Phòng thí nghiệm vẽ 07 · Trang nội suy và biến thể</a> — Giá trị pha trộn = A + t × (B − A). Chính 'nối bằng đường thẳng' của Chương 3 là công thức này.</li><li><a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">Thư viện chuyển động — nối mối bằng nội suy đường cong</a> — Ở chỗ nối hoạt ảnh, người ta nối bằng đường cong để tốc độ không bị đứt. Ý tưởng giống với 3t² − 2t³.</li><li><a href="index.html#refs">Danh mục học thêm của cả phần này</a> · <a href="https://adminmrobo.github.io/">Toàn bộ giải thích tại adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch02.html"><small>← Chương trước</small>Chương 2 Chia đôi</a><a class="next" href="ch04.html"><small>Chương sau →</small>Chương 4 Độ dốc</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Nhiễu giá trị</dt><dd>Hàm đặt số ngẫu nhiên ở mỗi vị trí nguyên rồi nối mượt các khoảng giữa</dd><dt>Smoothstep</dt><dd>3t² − 2t³. Đi từ 0 đến 1 nhưng độ dốc ở hai đầu đều bằng 0.</dd><dt>chân giả</dt><dd>Chỗ phồng do amip đẩy cơ thể ra. Nhờ nó mà amip bò đi và bao lấy thức ăn.</dd></dl>
+  <p class="kicker">Có thể lấy toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">gói tải trên trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "vi": "Độ dốc"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 제멋대로지만 부드럽게 — 매끄러운 노이즈 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/gradient"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 3 Mượt mà nhưng vẫn bất thường — nhiễu mượt · Phòng thí nghiệm toán amip", "number": "03", "series": "Phòng thí nghiệm toán amoeba · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/gradient", "lab:concept/prompt", "lab:concept/norm", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 제멋대로지만 부드럽게 — 매끄러운 노이즈 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "3장 제멋대로지만 부드럽게 — 매끄러운 노이즈 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 3장 제멋대로지만 부드럽게 — 매끄러운 노이즈 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["vi"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT Image · Engine <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

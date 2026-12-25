@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Where exactly is the outline — bisection · Amoeba Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="We find the place where the value is exactly 1 by halving the range again and again.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch.2 Where exactly is the edge — bisection">
+<meta property="og:description" content="We find the place where the value is exactly 1 by halving the range again and again.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 2: Where exactly is the outline — bisection · Amoeba Math Lab">
+<meta name="dc.title" content="Chapter 2: Where exactly is the outline — bisection · Amoeba Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Amoeba math lab · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Distance field</a><a href="ch02.html" class=on>2 Bisection</a><a href="ch03.html">3 Noise</a><a href="ch04.html">4 Gradient</a><a href="ch05.html">5 Split threshold</a><a href="ch06.html">6 Cube root</a><a href="ch07.html">7 Doubling</a><a href="practice/">Final practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Amoeba Math Lab · Chapter 2</div>
+<h1>Where exactly is the outline — bisection</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="A close look at the amoeba's cell membrane. Numbers line up along the boundary." width="1200" height="675"><figcaption>A close look at the amoeba's cell membrane. Numbers line up along the boundary.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers: this chapter in three lines</h3>
+  <ol><li><b>What:</b> We find the place where the value is exactly 1 by halving the range again and again.</li><li><b>Why it matters:</b> We may have the formula for the value, but we cannot solve 'value = 1' backwards. Halving brings us to about 1/5,000 accuracy in fourteen steps.</li><li><b>On the shop floor:</b> The number-guessing game, looking up a phone book, computing square roots in a calculator, and finding the commit where a program bug entered all use this method.</li></ol>
+  <p class="note">You don't need to know the math or code. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Distance field</span><i>→</i><span class="on">2 Bisection</span><i>→</i><span class="">3 Noise</span><i>→</i><span class="">4 Gradient</span><i>→</i><span class="">5 Split threshold</span><i>→</i><span class="">6 Cube root</span><i>→</i><span class="">7 Doubling</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Haru, in a game of guessing a number from 1 to 1,000, how many guesses will always be enough?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>If I ask 'Is it bigger than 500?' half is gone each time… ten times!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Correct. Today we find the amoeba's outline with that method.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> — In chapter 1 we set the outline as 'where the value is 1,' but with several blobs there is no formula that solves f = 1 backwards for the distance.</p>
+      <p><b>Limit of the previous method</b> — Walking 0.01 at a time and measuring the value is accurate, but one line would need hundreds of measurements, too slow to draw 30 times a second.</p>
+      <p><b>Solution</b> — Measure the midpoint between the blob center (value above 1) and a far place (value below 1). If the value is above 1, move the inner end to that spot; if below, move the outer end. The range halves at each step.</p>
+      <div class="easy"><b>Put simply:</b> It's just like the number game where you only ask 'higher or lower?' to find the number.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who struggles with math formulas, asks on our behalf</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> The number comes out as 2¹⁰. Why does halving get there so fast?</div></div>
+      <p class="school">In school math terms: powers of 2, and 'if it is between, it must cross' (intermediate value theorem)</p>
+      <div class="formula">Midpoint m = (inner + outer) ÷ 2<br>If f(m) &gt; 1 then inner ← m, otherwise outer ← m<br>Range width after k steps = starting width ÷ 2^k</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it and what it means</th></tr><tr><td><b>Inner, outer</b></td><td>The end where the value is greater than 1 and the end where it is less. The outline always lies between them</td></tr><tr><td><b>m</b></td><td>The midpoint of the two ends</td></tr><tr><td><b>2^k</b></td><td>The number of times it's halved, k. 10 times gives 1,024 pieces</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>One blob (r = 1), starting range [0, 3] → value at midpoint 1.5: (1 ÷ 1.5)⁴ = <b>0.198</b> → outer → range [0, 1.5]</li><li>Midpoint 0.75 → value <b>3.160</b> → inner → range [0.75, 1.5]</li><li>Midpoint 1.125 → value 0.624 → outer, midpoint 0.9375 → value 1.295 → inner</li><li>After 10 steps the range width = 3 ÷ 2¹⁰ = <b>0.00293</b> → found outline 1.0005 (true answer 1)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Even asking just ten times makes 3 as accurate as cutting it into 1,024 pieces. The playground asks thirteen times per line.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out again with the same values in the experiment panel and Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 250" role="img" aria-label="A picture of bars from distance 0 to 3, each row halving to gather near 1">
+<rect width="860" height="250" fill="#fff"/>
+<line x1="80" y1="215" x2="800" y2="215" stroke="#c9d3dd"/>
+<text x="74" y="236" font-size="13" fill="#5b6878">0</text><text x="314" y="236" font-size="13" fill="#2f7fb8">1 (outline)</text><text x="792" y="236" font-size="13" fill="#5b6878">3</text>
+<line x1="320" y1="20" x2="320" y2="215" stroke="#2f7fb8" stroke-dasharray="4 5"/>
+<rect x="80" y="30" width="720" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="440" cy="39" r="5" fill="#1b2430"/><text x="810" y="44" font-size="12" fill="#5b6878">1.5 → 0.198 outer</text>
+<rect x="80" y="70" width="360" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="260" cy="79" r="5" fill="#1b2430"/><text x="450" y="84" font-size="12" fill="#5b6878">0.75 → 3.160 inner</text>
+<rect x="260" y="110" width="180" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="350" cy="119" r="5" fill="#1b2430"/><text x="450" y="124" font-size="12" fill="#5b6878">1.125 → 0.624 outer</text>
+<rect x="260" y="150" width="90" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="305" cy="159" r="5" fill="#1b2430"/><text x="360" y="164" font-size="12" fill="#5b6878">0.9375 → 1.295 inner</text>
+<rect x="305" y="190" width="45" height="14" rx="4" fill="#e0952f"/><text x="360" y="202" font-size="12" fill="#e0952f">… after ten steps the width is 0.003</text>
+</svg><figcaption>Each measurement halves the range. The playground does this thirteen times for each line shot out from the center to fix the position of each letter.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Move it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>How many questions per line will make the outline look smooth? Raise the number of repetitions from 1.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>You need a hundred to be accurate! The more you ask, the better.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit fly</span>There are thousands of lines. Can you draw 30 a second at a hundred each? See at which count you can no longer tell the difference.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Around six the bumps aren't visible anymore. Thirteen is plenty.</div></div></div>
+  <div id="anim" data-hint="반복 횟수와 선의 수를 바꿔 보세요. 분홍 막대가 선 하나의 &#x27;남은 범위&#x27;입니다." data-alt="테두리는 정확히 어디일까 — 이분법 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?detail=1.5">Change this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch the 15-second Short again <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 2 15-second Short: a question, the experiment screen, and three number captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>It's like looking up 'amoeba' in a dictionary: open to the middle, see whether it's before or after, then open the middle of that half again.</p></div><div><h3>On the shop floor</h3><p>Calculators use it to compute square roots, developers use it to find which commit first introduced a bug (git bisect), and 3D programs use it to find where light hits an object. The bisection method is used there.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>Bisection only knows that the inside is greater than 1 and the outside is less than 1. If a line crosses the boundary more than twice (passing through a lobe in and out), it finds only one of them. The playground fires a line from each blob and keeps only the line that makes the most "strength" at each spot, reducing the gaps.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below copies this chapter's calculation as is. The output and picture from actually running it are included.</p>
+  <details class="fold"><summary>Looking at the lesson's Python code (you don't need to know it) <span class="sub">python/ch02_bisect.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>mid = (lo + hi) / 2</code></td><td>Measure the midpoint</td></tr><tr><td><code>if v &gt; 1: lo = mid</code></td><td>If still inside, move the inside end</td></tr><tr><td><code>for _ in range(14)</code></td><td>Halve 14 times for each ray</td></tr></table>
+    <pre class="code"><code># Chapter 2 Bisection — narrowing down where the value is exactly 1 along a ray from the center
+# Run: python ch02_bisect.py  →  ch02_bisect.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["axes.unicode_minus"] = False
+
+def f(t, r=1.0):               # one blob (r=1), value at distance t from the center
+    return (r / t) ** 4
+
+lo, hi = 0.0, 3.0
+rows = []
+for k in range(1, 11):
+    mid = (lo + hi) / 2
+    v = f(mid)
+    rows.append((k, lo, hi, mid, v))
+    if v > 1: lo = mid          # still inside → move the inside end
+    else: hi = mid              # already outside → move the outside end
+for k, a, b, m, v in rows[:4]:
+    print(f"Step {k}: bracket [{a:.4f}, {b:.4f}]  midpoint {m:.4f} → value {v:.3f} → {'inside' if v > 1 else 'outside'}")
+print(f"After 10 steps bracket width = 3 ÷ 2^10 = {hi - lo:.5f},  boundary found = {(lo + hi) / 2:.4f}")
+
+# Whole outline instead of one line: body + two lobes
+blobs = [(0, 0, 1.0), (1.5, 0.3, 0.45), (-0.9, -1.2, 0.4)]
+def F(x, y):
+    return sum((r * r / ((x - bx) ** 2 + (y - by) ** 2 + 1e-12)) ** 2 for bx, by, r in blobs)
+edge = []
+for a in np.linspace(0, 2 * np.pi, 180, endpoint=False):
+    lo, hi = 0.0, 4.0
+    for _ in range(14):
+        m = (lo + hi) / 2
+        if F(m * np.cos(a), m * np.sin(a)) > 1: lo = m
+        else: hi = m
+    edge.append(((lo + hi) / 2 * np.cos(a), (lo + hi) / 2 * np.sin(a)))
+edge = np.array(edge)
+print(f"180 directions × 14 steps = {180*14:,} value computations give 180 boundary points")
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+ts = np.linspace(0.3, 3, 300)
+a1.plot(ts, f(ts), color="#2f7fb8"); a1.axhline(1, color="#e0952f", ls="--"); a1.set_ylim(0, 4)
+for k, a, b, m, v in rows[:5]:
+    a1.plot([a, b], [3.6 - 0.3 * k] * 2, color="#e2577f", lw=3); a1.plot(m, 3.6 - 0.3 * k, "ko", ms=3)
+a1.set_title("Bisection: the bracket halves every step"); a1.set_xlabel("distance from the center t"); a1.set_ylabel("field value")
+xs = np.linspace(-2.2, 2.6, 300); X, Y = np.meshgrid(xs, xs)
+a2.contour(X, Y, F(X, Y), levels=[1], colors="#2f7fb8")
+a2.plot(edge[:, 0], edge[:, 1], ".", color="#e2577f", ms=4); a2.set_aspect("equal")
+for e in edge[::12]: a2.plot([0, e[0]], [0, e[1]], color="#c9d3dd", lw=.6)
+a2.set_title("180 rays, 14 halvings each = the outline")
+plt.tight_layout(); plt.savefig("ch02_bisect.png")
+</code></pre>
+    <h3>Output printed when you run it</h3>
+    <div class="out">Step 1: bracket [0.0000, 3.0000]  midpoint 1.5000 → value 0.198 → outside
+Step 2: bracket [0.0000, 1.5000]  midpoint 0.7500 → value 3.160 → inside
+Step 3: bracket [0.7500, 1.5000]  midpoint 1.1250 → value 0.624 → outside
+Step 4: bracket [0.7500, 1.1250]  midpoint 0.9375 → value 1.295 → inside
+After 10 steps bracket width = 3 ÷ 2^10 = 0.00293,  boundary found = 1.0005
+180 directions × 14 steps = 2,520 value computations give 180 boundary points</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch02_bisect.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch02_bisect.webp" alt="Where exactly is the outline — bisection Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch02_bisect.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ To have AI write this code, use this prompt</h2>
+  <div class="prompt"><h3>Prompt for making the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python (numpy, matplotlib) code that finds the boundary by bisection (narrowing by halves).
+- One blob (r = 1) has value f(t) = (1 ÷ t)^4. Find t in the range [0, 3] where f = 1.
+- Each time, measure the value at the midpoint m: if it's greater than 1, move the inside end; otherwise move the outside end to m.
+- Print the first 4 steps' bracket, midpoint, value, and inside/outside as a table, then print the bracket width and the found value after 10 steps.
+- Second figure: for the sum (fourth power) of three blobs [(0,0,1), (1.5,0.3,0.45), (-0.9,-1.2,0.4)], fire rays from the center in 180 directions, halve each 14 times to find boundary points, and overlay them with the contour at value 1.
+- Print the number of value computations (180 × 14). Use English for graph labels.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in the code AI gives you</h3><ol><li>Did it divide the range into 10 parts instead of halves, or step along by 0.01? Check that the printed bracket width is 0.00293.</li><li>Check whether the inside/outside test is reversed (f > 1 means outside), which would make values run toward 0 or 3.</li><li>Check whether it verifies that the outer end of the initial range really has a value below 1 — if a lobe is long, the boundary may lie beyond 3.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows typical mistakes when writing this kind of code. To verify, save the AI-written code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 3 ÷ 2¹⁰ = 3 ÷ 1,024 = 0.00293입니다." data-wrong="10으로 나누는 게 아니라 2를 10번 곱한 1,024로 나눠야 해요."><b>Question 1. With an initial bracket width of 3, what width remains after 10 halvings?</b><div class="opts"><button class="opt" data-ok="0">0.3</button><button class="opt" data-ok="0">0.0293</button><button class="opt" data-ok="1">0.00293</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.198 &lt; 1이라 이미 바깥이므로, 바깥쪽 끝을 1.5로 옮깁니다." data-wrong="값이 1보다 작으면 바깥이에요. 바깥쪽 끝(3)을 가운데로 옮겨 보세요."><b>Question 2. For the range [0, 3], the value at the first midpoint 1.5 was 0.198. What is the next range?</b><div class="opts"><button class="opt" data-ok="0">[1.5, 3]</button><button class="opt" data-ok="1">[0, 1.5]</button><button class="opt" data-ok="0">[0.75, 1.5]</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 4 ÷ 2¹³ = 4 ÷ 8,192 ≈ 0.0005입니다." data-wrong="2를 13번 곱하면 8,192예요. 4를 그것으로 나눠 보세요."><b>Question 3. If you halve 13 times along one ray, how small does the initial width 4 get?</b><div class="opts"><button class="opt" data-ok="1">About 0.0005</button><button class="opt" data-ok="0">About 0.3</button><button class="opt" data-ok="0">About 0.03</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment log · AI check table · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Now you can actually find where the boundary is. In the next chapter, we make the lobes extend wildly yet smoothly from this body.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Further reading — good to read together</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html">∇ Special: Rendering — arrows that make light, smoke, and pictures</a> — If you apply a gradient to the distance map to the surface, you get the surface direction (normal). The light on the amoeba membrane uses the same calculation.</li><li><a href="https://adminmrobo.github.io/Recursive-Self-Improvement/part2/index.html">Recursive Self-Improvement Part 2 — undoing by halves</a> — when finding a cause, halving back takes at most log₂(count) steps. Bisection is used in other fields too.</li><li><a href="index.html#refs">Full reading list for this volume</a> · <a href="https://adminmrobo.github.io/">Full explanations at adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch01.html"><small>← Previous</small>Ch 1 Distance field</a><a class="next" href="ch03.html"><small>Next →</small>Ch 3 Noise</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Bisection</dt><dd>A method of finding an answer by repeatedly measuring the midpoint of a range and discarding half</dd><dt>Intermediate value theorem</dt><dd>The property that between a place where a continuous value is above 1 and a place where it is below 1, there must be a place where it equals 1</dd><dt>Powers of 2</dt><dd>Accuracy doubles with each halving</dd></dl>
+  <p class="kicker">The concepts and connections of every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient"}, "page": "ch02", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch02", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#refs", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/centroid"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 2: Where exactly is the outline — bisection · Amoeba Math Lab", "number": "02", "series": "Amoeba math lab · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/centroid", "lab:term/judgment", "lab:concept/token", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["en"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

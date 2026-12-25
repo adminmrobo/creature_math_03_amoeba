@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第4章 におい濃度の高い方へ ― 傾き・アメーバ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="餌のにおいがより濃くなる方向を計算し、その側の偽足を長く伸ばします。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4章 においの濃い方へ — 勾配">
+<meta property="og:description" content="餌のにおいがより濃くなる方向を計算し、その側の偽足を長く伸ばします。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "냄새가 진한 쪽으로 — 기울기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["기울기", "중앙 차분", "화학주성"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第4章 におい濃度の高い方へ ― 傾き・アメーバ数学研究室">
+<meta name="dc.title" content="第4章 におい濃度の高い方へ ― 傾き・アメーバ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="アメーバ数学研究室 · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめに</a><a href="ch01.html">1 距離場</a><a href="ch02.html">2 二分法</a><a href="ch03.html">3 ノイズ</a><a href="ch04.html" class=on>4 傾き</a><a href="ch05.html">5 分裂の閾値</a><a href="ch06.html">6 立方根</a><a href="ch07.html">7 倍々</a><a href="practice/">最終章 演習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">アメーバ数学研究室・第4章</div>
+<h1>におい濃度の高い方へ ― 傾き</h1>
+<figure class="hero"><img src="img/preview_food.webp" alt="餌（ピンクの粒）の方へ偽足を伸ばしながら這うアメーバ。" width="1200" height="675"><figcaption>餌（ピンクの粒）の方へ偽足を伸ばしながら這うアメーバ。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 餌のにおいがより濃くなる方向を計算し、その側の偽足を長く伸ばします。</li><li><b>なぜ大事か:</b> アメーバには目がありません。体の左右のにおいの差だけで方向を決める必要があります。</li><li><b>現場では:</b> ドローンが信号の強い方へ向かうこと、AIが誤差の減る方へ学ぶこと（勾配降下法）も同じ考え方です。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体の地図"><span class="">1 距離場</span><i>→</i><span class="">2 二分法</span><i>→</i><span class="">3 ノイズ</span><i>→</i><span class="on">4 傾き</span><i>→</i><span class="">5 分裂の閾値</span><i>→</i><span class="">6 立方根</span><i>→</i><span class="">7 倍々</span></div>
+</div>
+<nav class="jump" aria-label="この章の中へのリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>モアさん、目を閉じてパンのにおいをたどってパン屋を探すなら、どうしますか？</div></div><div class="say "><img src="img/cast/moa.png" alt="モア" width="52" height="52"><div class="b"><span class="who">モア</span>左に一歩、右に一歩行ってみて…においが濃くなる方へ歩きます！</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>その「両側を測って引く」が今日の数学、傾きです。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 餌がどこにあるか分からないまま、いまいる場所のにおい情報だけで進む方向を選ばなければなりません。</p>
+      <p><b>前の方法の限界</b> — 餌の位置を教えて真っ直ぐ向かわせると、それはアメーバではなくナビです。餌が複数あるとどれを追うかも決められません。</p>
+      <p><b>解法</b> — 左右（東西・南北）に少しずつ離れた場所のにおいを測って引きます。その差が大きい方が「においが濃くなる方向」で、その側の偽足を長く伸ばします。</p>
+      <div class="easy"><b>簡単に言うと</b> 目を閉じて坂を登るとき、足で左右を確かめ、より高い方へ一歩ずつ進むのと同じです。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="モア"><div><b>モア</b> ∇という上下逆の三角が出てきます。これは何ですか？</div></div>
+      <p class="school">学校の数学で見ると: 変化率（傾き）、そして向きと大きさをあわせ持つベクトル</p>
+      <div class="formula">におい C(場所) = Σ 1 ÷ (1 + 距離² ÷ 9)<br>傾き ∇C ≈ ( [C(x+0.1) − C(x−0.1)] ÷ 0.2 ,  [C(z+0.1) − C(z−0.1)] ÷ 0.2 )</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>C</b></td><td>においの濃さ。餌の上で1、離れるほど0に近づく</td></tr><tr><td><b>9 (= 3²)</b></td><td>においが広がる範囲。3だけ離れると濃さが半分</td></tr><tr><td><b>∇ (ナブラ)</b></td><td>傾き。においが最も速く濃くなる方向を指す矢印</td></tr><tr><td><b>0.1, 0.2</b></td><td>左右に0.1ずつ離れて測り、その距離0.2で割る（差分）</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>餌が (4, 0) にあり、アメーバが (0, 0) にいるとき</li><li>右 (0.1, 0): 距離² 3.9² = 15.21 → 1 ÷ (1 + 1.69) = <b>0.37175</b></li><li>左 (−0.1, 0): 距離² 4.1² = 16.81 → 1 ÷ (1 + 1.868) = <b>0.34870</b></li><li>傾き = (0.37175 − 0.34870) ÷ 0.2 = <b>0.1152</b>、上下は0 → 右（餌の方）へ</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="モア"><div><b>モア</b> 餌の場所が分からなくても、左右の二回の測定で進む方向が出るんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで少し立ち止まってもかまいません。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="ピンクの餌を中心ににおいの輪が広がり、アメーバの左右の二つの測定点と餌の方への矢印がある図">
+<rect width="860" height="280" fill="#fff"/>
+<g fill="none" stroke="#f3c6d3"><circle cx="620" cy="140" r="40"/><circle cx="620" cy="140" r="90"/><circle cx="620" cy="140" r="150"/><circle cx="620" cy="140" r="220"/></g>
+<circle cx="620" cy="140" r="12" fill="#e2577f"/><text x="600" y="120" font-size="14" fill="#e2577f">餌</text>
+<ellipse cx="220" cy="140" rx="70" ry="50" fill="#e6f7ef" stroke="#2e9d6a" stroke-width="3"/>
+<circle cx="190" cy="140" r="6" fill="#5b6878"/><circle cx="250" cy="140" r="6" fill="#5b6878"/>
+<text x="120" y="210" font-size="13" fill="#5b6878">左 0.34870</text><text x="235" y="210" font-size="13" fill="#5b6878">右 0.37175</text>
+<line x1="220" y1="140" x2="380" y2="140" stroke="#e0952f" stroke-width="4"/><path d="M380 140 l-14 -8 v16 z" fill="#e0952f"/>
+<text x="290" y="128" font-size="14" fill="#e0952f">傾き 0.1152 →</text>
+<text x="60" y="265" font-size="14" fill="#5b6878">左右のにおいの差 ÷ 0.2 = においが濃くなる方向とその強さ</text>
+</svg><figcaption>アメーバは餌の場所を知りません。体の左右のにおいの差さえ分かれば、進む方向が出ます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>におい追従を0にすると、アメーバは餌に届くでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>傾きを1にすれば、いつも一番近い餌へまっすぐ行きます！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>餌を二つ置いて、真ん中あたりにアメーバを置いてみて。「一番近い」餌に行くか確かめて。</div></div><div class="say "><img src="img/cast/moa.png" alt="モア" width="52" height="52"><div class="b"><span class="who">モア</span>二つのにおいが足し合わさって、最初は真ん中へ行き、片方に傾くとそちらへ行きます。0だと長く迷いますね。</div></div></div>
+  <div id="anim" data-hint="캔버스를 누르면 먹이를 옮길 수 있습니다. 화살표는 자리마다의 기울기입니다." data-alt="냄새가 진한 쪽으로 — 기울기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?sense=1">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第4章15秒ショート：質問、実験画面、数字の字幕の三つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>目を閉じて丘を登る登山者、暖かい方へ集まる猫、Wi-Fiの強い方へスマホを掲げて動く私たち、みな同じ計算をしています。</p></div><div><h3>現場では</h3><p>AI学習の基本である勾配降下法は、「誤差が減る方」へ一歩ずつ進みます。においの代わりに誤差、登るの代わりに下るだけで、計算は同じです。大腸菌が餌を探す化学走性の研究もこのモデルから出発します。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>実際のアメーバは体表の受容体で化学物質を感じ、信号の強い側の細胞の前部で偽足が伸びます。ここでは体の中心一点でにおいを測った単純なモデルです。また傾きだけに従うと、においの山が二つあるときその谷で足踏みすることがあるため、エンジンには小さなランダムな揺れも入れてあります。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま移したものです。実際に実行した出力と図を一緒に載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（分からなくてもかまいません） <span class="sub">python/ch04_gradient.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>1 / (1 + d2 / S ** 2)</code></td><td>餌一つのにおい。遠いほど小さくなる</td></tr><tr><td><code>(smell(x + h) - smell(x - h)) / (2 * h)</code></td><td>左右の差 ÷ 距離 = 傾き（差分）</td></tr><tr><td><code>head += dh * min(1, sense * 1.2 * dt)</code></td><td>行きたい方向へ少しずつ向きを変える</td></tr></table>
+    <pre class="code"><code># 第4章 傾き — 餌のにおいが濃くなる方を左右二回測って見つけ、その方へ少しずつ這い進む
+# 実行: python ch04_gradient.py  →  ch04_gradient.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+S = 3.0
+def smell(x, z, foods):
+    return sum(1 / (1 + ((x - fx) ** 2 + (z - fz) ** 2) / S ** 2) for fx, fz in foods)
+def grad(x, z, foods, h=0.1):
+    return np.array([(smell(x + h, z, foods) - smell(x - h, z, foods)) / (2 * h),
+                     (smell(x, z + h, foods) - smell(x, z - h, foods)) / (2 * h)])
+
+food = [(4, 0)]
+r, l = smell(0.1, 0, food), smell(-0.1, 0, food)
+print(f&quot;右(0.1, 0)のにおい {r:.5f}、左(-0.1, 0)のにおい {l:.5f} → 傾き = ({r:.5f} − {l:.5f}) ÷ 0.2 = {(r-l)/0.2:.4f}&quot;)
+print(f&quot;上下で測ると {grad(0, 0, food)[1]:.4f} → 右（餌の方）へ行けばよい&quot;)
+
+foods = [(4, 0), (-3, 5)]
+def walk(sense, seed=1, steps=600, dt=1/30, speed=0.35):
+    rng = np.random.default_rng(seed)
+    p, head, path = np.array([0.0, -4.0]), rng.random() * 2 * np.pi, []
+    for _ in range(steps):
+        g = grad(*p, foods)
+        want = np.arctan2(g[1], g[0])
+        dh = np.arctan2(np.sin(want - head), np.cos(want - head))
+        head += dh * min(1, sense * 1.2 * dt) + rng.normal(0, 0.5) * np.sqrt(dt)   # においの方へ + ランダム
+        p = p + speed * np.array([np.cos(head), np.sin(head)]) * dt
+        path.append(p.copy())
+    return np.array(path)
+for s in (0.0, 0.6, 1.0):
+    P = walk(s)
+    d = min(np.hypot(P[-1, 0] - fx, P[-1, 1] - fz) for fx, fz in foods)
+    print(f&quot;においの追従 {s}: 20秒後、最も近い餌まで {d:.2f}&quot;)
+
+xs = np.linspace(-7, 7, 200); X, Z = np.meshgrid(xs, xs)
+fig, ax = plt.subplots(figsize=(6, 5.2), dpi=110)
+ax.imshow(smell(X, Z, foods), extent=(-7, 7, -7, 7), origin=&quot;lower&quot;, cmap=&quot;magma&quot;)
+gx, gz = np.meshgrid(np.linspace(-6, 6, 13), np.linspace(-6, 6, 13))
+G = np.array([[grad(a, b, foods) for a, b in zip(ra, rb)] for ra, rb in zip(gx, gz)])
+ax.quiver(gx, gz, G[..., 0], G[..., 1], color=&quot;white&quot;, alpha=.6)
+for s, col in ((0.0, &quot;#9fb3c8&quot;), (0.6, &quot;#7fd3ff&quot;), (1.0, &quot;#7be0a8&quot;)):
+    P = walk(s, steps=900); ax.plot(P[:, 0], P[:, 1], color=col, lw=2, label=f&quot;sense = {s}&quot;)
+ax.plot(*zip(*foods), &quot;o&quot;, color=&quot;#ff7a9c&quot;, ms=10); ax.legend(loc=&quot;lower left&quot;, fontsize=8)
+ax.set_title(&quot;Smell field, its gradient (arrows) and three walks&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_gradient.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">右(0.1, 0)のにおい 0.37175、左(-0.1, 0)のにおい 0.34870 → 傾き = (0.37175 − 0.34870) ÷ 0.2 = 0.1152
+上下で測ると 0.0000 → 右（餌の方）へ行けばよい
+においの追従 0.0: 20秒後、最も近い餌まで 3.32
+においの追従 0.6: 20秒後、最も近い餌まで 0.16
+においの追従 1.0: 20秒後、最も近い餌まで 0.17</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch04_gradient.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch04_gradient.webp" alt="におい濃度の高い方へ ― 傾き Python実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch04_gradient.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）で「餌のにおいの傾きをたどって這う点」を作るコードを書いてください。
+- におい C(x, z) = Σ 1 ÷ (1 + 距離² ÷ 9)。餌はリストで受け取る。
+- 傾きは左右0.1ずつ離れた場所のにおいの差を0.2で割って求める（中央差分）。
+- 餌 (4, 0) 一つ、位置 (0, 0) で右・左のにおいを小数第5位、傾きを第4位まで出力する。
+- 餌 (4, 0) と (−3, 5) を置き、(0, −4) から出発する点を1/30秒ごとに 0.35 × 1/30 だけ動かす。
+  向きは傾きの方向へ「追従の度合い × 1.2 × 1/30」だけ回し、小さなランダムな揺れを加える。
+- 追従 0、0.6、1.0 でそれぞれ20秒動かし、最も近い餌までの距離を出力する。
+  においの地図（色）と傾きの矢印の上に三つの経路を描く。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>右−左の順序を入れ替えて傾きが −0.1152 になるか確かめる — そうするとアメーバは餌から逃げていきます。</li><li>傾き方向へ「即座に」向きを変えさせて経路が直線だけになるか — 少しずつ回してこそアメーバらしい曲線になります。</li><li>餌の場所を直接使って向きを決めていないか（atan2(餌 − 位置)）— それはにおいではなく正解を見て進んでいることになります。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストはこの種のコードを作るときによくある間違いの型です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 차이 0.02305를 두 점 사이 거리 0.2로 나누면 0.1152이고, 양수라 오른쪽(먹이 쪽)입니다." data-wrong="차이 0.02305를 두 측정점 사이 거리 0.2로 나눠야 &#x27;거리 1당 변화&#x27;가 됩니다. 순서는 오른쪽 − 왼쪽이에요."><b>質問1. 餌 (4, 0)、アメーバ (0, 0)で右のにおいは 0.37175、左のにおいは 0.34870 です。傾きは？</b><div class="opts"><button class="opt" data-ok="0">0.02305</button><button class="opt" data-ok="1">0.1152</button><button class="opt" data-ok="0">−0.1152</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 기울기 화살표는 냄새가 진해지는 쪽을 가리킵니다. +x 쪽입니다." data-wrong="기울기의 x 성분이 양수, z 성분이 0이에요."><b>質問2. (0, 0) での傾きは (0.1152, 0) です。アメーバはどちら側の偽足を長く伸ばすでしょうか？</b><div class="opts"><button class="opt" data-ok="1">右（+x）</button><button class="opt" data-ok="0">左（−x）</button><button class="opt" data-ok="0">上（+z）</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 결과에서도 20초 뒤 먹이까지 3.32가 남았습니다(따르기 0.6이면 0.16)." data-wrong="기울기를 무시하면 3장의 노이즈만 남아요."><b>質問3. におい追従を0にするとどうなるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">餌へまっすぐ向かう</button><button class="opt" data-ok="1">ノイズのまま迷い、たまたま餌に触れる。動かないまま</button><button class="opt" data-ok="0">Doesn't move</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>アメーバは餌を探して向かいます。食べて育てば、いつかは二つに分かれなければなりません。次の章では「いつくびれが切れるか」を計算します。</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>参考学習 — 一緒に読むと良い記事</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ 四兄弟 — 丘・源・渦・周りとの差</a> — 等高線と勾配を絵で見ます。第1章の値1の線、第4章のにおい矢印と同じ絵です。</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/12_gradient.html">数学図鑑 第12章 偏微分と勾配</a> — いくつもの方向の傾きを集めた矢印。第4章のにおいの傾きの数学を丁寧に扱います。</li><li><a href="https://adminmrobo.github.io/optimization_3d_map/1_math_map.html">座標軸の上の器 ① 数学編 — 傾き・曲がり・ゆがみで読む3D誤差マップ</a> — アメーバはにおいが濃くなる方へ、AI学習は誤差が減る方へ歩きます。向きだけが逆です。</li><li><a href="index.html#refs">この編全体の参考学習リスト</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 全体の解説</a></li></ul></section>
+
+<div class="pager"><a href="ch03.html"><small>← 前の章</small>第3章 ノイズ</a><a class="next" href="ch05.html"><small>次の章 →</small>第5章 分裂の閾値</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>勾配</dt><dd>値が最も速く大きくなる方向とその強さを指す矢印（∇）</dd><dt>中央差分</dt><dd>左右に少しずつ離れた二つの値の差を距離で割って、傾きを見積もる方法</dd><dt>化学走性</dt><dd>生物が化学物質の濃い方（または薄い方）へ動く性質</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ja": "勾配"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch04", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 냄새가 진한 쪽으로 — 기울기 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/gradient"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第4章 におい濃度の高い方へ ― 傾き・アメーバ数学研究室", "number": "04", "series": "アメーバ数学研究室 · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/gradient", "lab:concept/prompt", "lab:term/judgment", "lab:concept/vector-2d", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 냄새가 진한 쪽으로 — 기울기 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "4장 냄새가 진한 쪽으로 — 기울기 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 4장 냄새가 진한 쪽으로 — 기울기 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["ja"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

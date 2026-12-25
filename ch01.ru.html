@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 1. Значение, которое задаёт внутри и снаружи — поле расстояний · Лаборатория математики амёб</title>
+<meta name="author" content="Ан Сансон (генеральный директор M-Robo)">
+<meta name="description" content="Значение в каждой точке пространства определяет, где заканчивается тело амёбы.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 1. Значение, определяющее внутри и снаружи тела — поле расстояний">
+<meta property="og:description" content="Значение в каждой точке пространства определяет, где заканчивается тело амёбы.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "몸의 안과 밖을 정하는 값 — 거리장", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["거리장", "등위선", "메타볼"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 1. Значение, которое задаёт внутри и снаружи — поле расстояний · Лаборатория математики амёб">
+<meta name="dc.title" content="Глава 1. Значение, которое задаёт внутри и снаружи — поле расстояний · Лаборатория математики амёб">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики амёб · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Начало</a><a href="ch01.html" class=on>1 Поле расстояний</a><a href="ch02.html">2 Бисекция</a><a href="ch03.html">3 Шум</a><a href="ch04.html">4 Градиент</a><a href="ch05.html">5 Порог деления</a><a href="ch06.html">6 Кубический корень</a><a href="ch07.html">7 По два</a><a href="practice/">Практикум последней главы</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики амёб · Глава 1</div>
+<h1>Значение, которое задаёт внутри и снаружи — поле расстояний</h1>
+<figure class="hero"><img src="img/scene_01_sia_contour.webp" alt="Сия, глядя через лупу на амёбу-бота, видит, что точки вокруг ядра образуют слои, как горизонтали на карте, и граница тела идёт по одному из этих слоёв." width="1200" height="675"><figcaption>Сия, глядя через лупу на амёбу-бота, видит, что точки вокруг ядра образуют слои, как горизонтали на карте, и граница тела идёт по одному из этих слоёв.</figcaption></figure>
+
+<div class="three">
+  <h3>Если вы в первый раз — эта глава в 3 строках</h3>
+  <ol><li><b>Что:</b> определяем, где заканчивается тело амёбы, задавая значение в каждой точке пространства.</li><li><b>Почему важно:</b> форма, которая вечно меняется, не нарисуешь заранее линией границы. Если задать значение, граница сама движется вместе с комочками.</li><li><b>На практике:</b> горизонтали на карте, изобары на метеокарте, капли и лава в 3D-играх используют одну и ту же идею.</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Python-код — в свёрнутом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="on">1 Поле расстояний</span><i>→</i><span class="">2 Бисекция</span><i>→</i><span class="">3 Шум</span><i>→</i><span class="">4 Градиент</span><i>→</i><span class="">5 Порог деления</span><i>→</i><span class="">6 Кубический корень</span><i>→</i><span class="">7 По два</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Сия, амёба меняет форму каждую секунду. Как лучше нарисовать её границу?</div></div><div class="say "><img src="img/cast/sia.png" alt="Сия" width="52" height="52"><div class="b"><span class="who">Сия</span>Если ставить точки на границе и двигать их, то когда появляется новый комочек, точек не хватит.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Верно. Поэтому сегодня мы не будем рисовать границу, а в каждой точке запишем значение «насколько я внутри тела».</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Зачем нужен этот метод</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> — тело амёбы круглое, потом появляется выступ, потом оно делится на два. Форма границы всё время меняется.</p>
+      <p><b>Ограничение прежнего метода</b> — если двигать точки границы, при слиянии и отрыве комочков их каждый раз надо заново соединять, и линии легко путаются.</p>
+      <p><b>Решение</b> — смотрим на тело как на несколько комочков и в каждой точке суммируем «насколько она близка к комочку». Там, где значение равно 1, проходит граница.</p>
+      <div class="easy"><b>Проще говоря</b> — если в комнате несколько печек и мы соединяем точки, где «ровно 20 градусов», то при перемещении печки эта линия сама поедет за ней.</div>
+    </div>
+    <div class="box math">
+      <h3>Ассистент, который не любит формулы, спрашивает за всех</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> Тут Σ и маленькая 4. Как это читать и почему именно 4?</div></div>
+      <p class="school">По школьной математике: расстояние между двумя точками, степени, сумма многих слагаемых (Σ)</p>
+      <div class="formula">Значение f(точка) = Σ (r ÷ d)⁴<br>f &gt; 1 — внутри тела,  f = 1 — граница,  f &lt; 1 — снаружи</div>
+      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>d</b></td><td>расстояние от этой точки до центра комочка</td></tr><tr><td><b>r</b></td><td>размер комочка (радиус). Для одного комочка граница ровно на расстоянии r</td></tr><tr><td><b>⁴ (четвёртая степень)</b></td><td>влияние быстро слабеет с расстоянием. При двойном расстоянии влияние 1/16</td></tr><tr><td><b>Σ (сигма)</b></td><td>сложить значения всех комочков</td></tr></table>
+      <h3 style="margin-top:12px">Попробуем на числах</h3>
+      <ul class="calc"><li>один комочек (r = 1), точка на расстоянии 2 → (1 ÷ 2)⁴ = <b>0.0625</b> → меньше 1, снаружи</li><li>точка на расстоянии 0.8 → (1 ÷ 0.8)⁴ = 1.25⁴ = <b>2.441</b> → внутри</li><li>два комочка (r = 1), расстояние между центрами 2.2, посередине → 2 × (1 ÷ 1.1)⁴ = 2 × 0.683 = <b>1.366</b> → больше 1, значит они слиплись</li><li>тело с 4 выступами: при квадрате (²) отношение конца выступа к впадине = 1.22, при четвёртой степени <b>1.77</b> → четвёртая степень даёт чёткий выступ</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> Значит, если задать одно значение, граница сама определится как «место, где значение равно 1», куда бы ни двигались комочки.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно и остановиться. Числа выше те же, что на панели опыта и в Python-коде ниже.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Слева — концентрические круги для одного комочка со значениями 0.0625, 1 и 2.441, справа — два комочка, значения которых складываются и дают форму арахиса с общей границей">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="200" cy="150" r="120" fill="#eef5fb" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<circle cx="200" cy="150" r="60" fill="#d8ecf8" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="200" cy="150" r="5" fill="#e0952f"/>
+<line x1="200" y1="150" x2="320" y2="150" stroke="#5b6878"/>
+<circle cx="248" cy="150" r="5" fill="#e2577f"/><text x="232" y="140" font-size="13" fill="#e2577f">2.441</text>
+<circle cx="260" cy="150" r="5" fill="#2f7fb8"/><text x="262" y="172" font-size="13" fill="#2f7fb8">1 (граница)</text>
+<circle cx="320" cy="150" r="5" fill="#5b6878"/><text x="300" y="140" font-size="13" fill="#5b6878">0.0625</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">один комочек: на расстоянии r значение ровно 1</text>
+<path d="M520 150 C520 85 600 85 625 120 C640 138 660 138 675 120 C700 85 780 85 780 150 C780 215 700 215 675 180 C660 162 640 162 625 180 C600 215 520 215 520 150 Z" fill="#d8ecf8" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="590" cy="150" r="5" fill="#e0952f"/><circle cx="710" cy="150" r="5" fill="#e0952f"/>
+<circle cx="650" cy="150" r="5" fill="#e2577f"/><text x="620" y="135" font-size="13" fill="#e2577f">1.366</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">два комочка: при сложении значение в середине тоже больше 1, и они сливаются в одно</text>
+</svg><figcaption>Границу не рисуют — она сама появляется там, где «значение равно 1».</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Поиграем сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Растяните два комочка подальше. Когда они разделятся?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Квадрат или четвёртая степень — результат одинаков! Разница всего в одной цифре.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Исследователь</span>Правда? Включи «заменить на квадрат» и посмотри на четыре выступа.</div></div><div class="say "><img src="img/cast/sia.png" alt="Сия" width="52" height="52"><div class="b"><span class="who">Сия</span>При квадрате выступ как бы вдавливается в тело и получается круглая подушка. Только четвёртая степень даёт острый, торчащий палец.</div></div></div>
+  <div id="anim" data-hint="밝은 점(덩어리 중심)을 끌어 보세요. 흰 선이 값 1인 테두리입니다." data-alt="몸의 안과 밖을 정하는 값 — 거리장 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?lobeR=0.48">Поменять это значение на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть короткое видео на 15 секунд <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Короткое видео главы 1 на 15 секунд: вопрос, экран опыта, три подписи с числами"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значат эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Горизонталь на карте — линия, соединяющая точки «высотой 500 м». Если срезать гору, линия тоже сама сместится.</p></div><div><h3>На практике</h3><p>Мягкие объекты в 3D-играх — капли, лава, шипы, медицинская томография (вытаскивание поверхности органа), изобары на метеокарте — все используют способ соединения точек с одинаковым значением.</p></div></div>
+  <div class="limit"><h3>Ограничения этого метода — здесь всё упрощено</h3><p>Настоящая клеточная мембрана не задаётся значением: форму создают внутренний каркас (цитоскелет) и натяжение мембраны вместе. Здесь мы упростили картину и только приблизили форму правилом рисования. Кроме того, четвёртая степень влияет без конца, поэтому даже очень далёкие комочки немного тянут границу.</p><p class="kicker" style="margin:6px 0 0">Первоисточник метода: Blinn, J. F. (1982) A Generalization of Algebraic Surface Drawing, ACM Transactions on Graphics 1(3) — «blobby»-объекты</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверим то же значение на Python</h2>
+  <p>Код ниже повторяет расчёты этой главы. Вывод и картинка — те, что реально получены при запуске.</p>
+  <details class="fold"><summary>Код из учебного пособия на Python (знать не обязательно) <span class="sub">python/ch01_field.py</span></summary><div class="in">
+    <table class="parts"><tr><th>строка кода</th><th>смысл</th></tr><tr><td><code>(r * r / d2) ** (n / 2)</code></td><td>(r ÷ d)ⁿ — корень не берём, поэтому сразу используем квадрат расстояния d2</td></tr><tr><td><code>f = f + ...</code></td><td>складываем значения по комочкам (Σ)</td></tr><tr><td><code>ax.contour(..., levels=[1])</code></td><td>рисуем линией только места, где значение равно 1</td></tr></table>
+    <pre class="code"><code># Глава 1. Поле расстояний — для каждого комочка складываем (r ÷ расстояние)⁴; граница тела — где значение равно 1
+# Запуск: python ch01_field.py  →  ch01_field.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False   # подписи графика по-английски (чтобы не было ошибок без шрифта)
+
+def field(x, y, blobs, n=4):
+    &quot;&quot;&quot;blobs: [(x, y, радиус)]  n: во сколько степеней убывает влияние&quot;&quot;&quot;
+    f = 0.0
+    for bx, by, r in blobs:
+        d2 = (x - bx) ** 2 + (y - by) ** 2 + 1e-12
+        f = f + (r * r / d2) ** (n / 2)
+    return f
+
+one = [(0, 0, 1.0)]
+for d in (0.8, 1.0, 2.0):
+    print(f&quot;один комочек (r=1), расстояние {d} → значение {field(d, 0, one):.4f}&quot;, &quot;(внутри)&quot; if field(d, 0, one) &gt; 1 else &quot;(граница)&quot; if abs(field(d, 0, one) - 1) &lt; 1e-9 else &quot;(снаружи)&quot;)
+two = [(-1.1, 0, 1.0), (1.1, 0, 1.0)]
+print(f&quot;два комочка (r=1, расстояние между центрами 2.2), посередине значение = 2 × (1/1.1)^4 = {field(0, 0, two):.3f} → больше 1, значит слиплись&quot;)
+
+# Тело (r=1) + 4 выступа по 3 комочка (та же раскладка, что в движке): радиус границы у конца выступа и во впадине между ними
+body_lobes = [(0, 0, 1.0)]
+for a in (0, 90, 180, 270):
+    for j in range(3):
+        e = 0.5 + 1.0 * (0.4 + 0.36 * j)
+        body_lobes.append((e * np.cos(np.radians(a)), e * np.sin(np.radians(a)), 0.48 * (1 - 0.14 * j)))
+def edge(angle, n):
+    lo, hi = 0.0, 5.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if field(m * np.cos(angle), m * np.sin(angle), body_lobes, n) &gt; 1: lo = m
+        else: hi = m
+    return lo
+for n in (2, 4):
+    tip, valley = edge(0, n), edge(np.pi / 4, n)
+    print(f&quot;степень {n}: конец выступа {tip:.3f}, впадина {valley:.3f} → конец ÷ впадина = {tip / valley:.2f}&quot;)
+
+xs = np.linspace(-2.8, 2.8, 360); ys = np.linspace(-2.8, 2.8, 360)
+X, Y = np.meshgrid(xs, ys)
+fig, axs = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for ax, n in zip(axs, (2, 4)):
+    F = field(X, Y, body_lobes, n)
+    ax.imshow(np.log10(F), extent=(xs[0], xs[-1], ys[0], ys[-1]), origin=&quot;lower&quot;, cmap=&quot;viridis&quot;, vmin=-1.5, vmax=1)
+    ax.contour(X, Y, F, levels=[1], colors=&quot;white&quot;, linewidths=2)
+    ax.set_title(f&quot;Body + 4 lobes, power n = {n}  (white = value 1)&quot;); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_field.png&quot;)
+</code></pre>
+    <h3>Вывод, который появится при запуске</h3>
+    <div class="out">один комочек (r=1), расстояние 0.8 → значение 2.4414 (внутри)
+один комочек (r=1), расстояние 1.0 → значение 1.0000 (граница)
+один комочек (r=1), расстояние 2.0 → значение 0.0625 (снаружи)
+два комочка (r=1, расстояние между центрами 2.2), посередине значение = 2 × (1/1.1)^4 = 1.366 → больше 1, значит слиплись
+степень 2: конец выступа 2.253, впадина 1.853 → конец ÷ впадина = 1.22
+степень 4: конец выступа 1.987, впадина 1.122 → конец ÷ впадина = 1.77</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch01_field.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch01_field.webp" alt="График, который выдаёт Python-код: поле расстояний, определяющее внутри и снаружи" loading="lazy"><figcaption class="kicker">Результат запуска python/ch01_field.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Как попросить ИИ написать этот код</h2>
+  <div class="prompt"><h3>Промпт для создания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), который рисует «поле расстояний» для комочков.
+- Комочки задаются списком (x, y, радиус r). В каждой точке значение f = Σ (r ÷ расстояние)^n. По умолчанию n = 4.
+- Чтобы не делить на ноль, к квадрату расстояния добавляй очень маленькое число.
+- Выведи значение для одного комочка (r=1) при расстояниях 0.8, 1.0 и 2.0 с четырьмя знаками после запятой.
+- Выведи значение посередине между двумя комочками радиуса 1, центры которых разнесены на 2.2.
+- Задай тело (r=1) и по 3 комочка в направлениях 0, 90, 180 и 270 градусов (расстояния 0.9, 1.26, 1.62; радиусы 0.48, 0.413, 0.346).
+  Методом бисекции найди радиус границы на конце выступа (0 градусов) и во впадине (45 градусов), выведи «конец ÷ впадина» для n = 2 и n = 4.
+- График: два окна для n = 2 и n = 4, карта значений (логарифмическая шкала) и белая линия значения 1. Подписи на графике — по-английски.</pre></div>
+  <div class="aicheck"><h3>Проверка ответа ИИ — сначала проверьте код, который написал ИИ, по этим пунктам</h3><ol><li>Если использовать только квадрат (n = 2), а не n = 4 — и если «конец ÷ впадина» в выводе даёт 1.22, а не 1.77, значит, горб сгладился.</li><li>Суммирует ли код значения, а не берёт только самый близкий комочек (максимум)? Иначе два комочка не слипнутся, и вместо 1.366 получится 0.683.</li><li>Прибавлено ли маленькое число к квадрату расстояния? Если нет, при центре комочка появится предупреждение о делении на ноль.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохраните код ИИ как <code>ai.py</code> и сверьте его с эталонными значениями через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Вопросы для проверки</h2>
+  <div class="quiz" data-right="맞아요. (1 ÷ 2)⁴ = 1/16 = 0.0625입니다. 1보다 작으니 몸 밖이에요." data-wrong="1 ÷ 2 = 0.5를 네 번 곱해야 해요. 0.5 × 0.5 × 0.5 × 0.5를 계산해 보세요."><b>Вопрос 1. Для одного комочка радиуса 1 чему равно значение на расстоянии 2?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="1">0.0625</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 ÷ 1)⁴ = 1이라 반지름 r 거리가 바로 테두리입니다." data-wrong="(r ÷ d)⁴ = 1이 되려면 d가 r과 같아야 해요."><b>Вопрос 2. Для одного комочка (r = 1) на каком расстоянии от центра значение ровно 1?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제곱은 영향이 멀리 퍼져서, 위족 끝 ÷ 골짜기가 1.77에서 1.22로 줄어듭니다." data-wrong="멀어질 때 영향이 천천히 줄면 여러 덩어리 값이 넓게 겹쳐요. 1.77과 1.22를 비교해 보세요."><b>Вопрос 3. Что будет с формой амёбы, если вместо четвёртой степени (⁴) взять квадрат (²)?</b><div class="opts"><button class="opt" data-ok="0">Выступ станет более чётким</button><button class="opt" data-ok="1">Выступ вдавится в тело, получится круглая подушка</button><button class="opt" data-ok="0">Амёба исчезнет</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Рабочий лист для печати (3 вопроса · таблица опыта · таблица проверки ответов ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Мы задали границу через значение. Но чтобы вывести буквы на экран, нужно на самом деле найти «место, где значение ровно 1». Об этом расскажем в следующей главе.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Дополнительное чтение — полезные статьи</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html">Спецвыпуск ∇ · Рендеринг — свет, дым и стрелки, которые создают картинку</a> — если к карте расстояний до поверхности применить градиент, получается направление поверхности (нормаль). Свет на мембране амёбы считается так же.</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ Четыре брата — холм, источник, вихрь и разность с соседями</a> — горизонтали и градиент в картинках. Линия значения 1 из главы 1 и стрелки запаха из главы 4 — то же самое.</li><li><a href="index.html#refs">Полный список дополнительного чтения по этому выпуску</a> · <a href="https://adminmrobo.github.io/">полные разборы на adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="index.html"><small>← к началу</small>Лаборатория математики амёб</a><a class="next" href="ch02.html"><small>Следующая глава →</small>Глава 2. Бисекция</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Поле расстояний</dt><dd>Значение в каждой точке пространства, показывающее, насколько она близка к комочкам</dd><dt>Изолиния</dt><dd>Линия, соединяющая точки с одинаковым значением. Здесь линия значения 1 — клеточная мембрана</dd><dt>Метабол</dt><dd>Способ сложить значения комочков, чтобы они слипались в единую форму</dd></dl>
+  <p class="kicker">Все понятия и связи глав можно получить в <a href="index.html#export">наборе с главной страницы</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch01", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:concept/contour-line", "type": "Concept", "label": {"ko": "등고선", "en": "Contour line"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "높이(목표 값)가 같은 점을 이은 선."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ru": "Градиент"}, "page": "ch01", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch01", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gradient", "type": "Topic", "label": {"ko": "그래디언트(∇)", "en": "Gradient (nabla)"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/contour-line", "p": "lab:broader", "o": "lab:topic/gradient", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#refs", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#refs", "confidence": "medium"}, {"s": "lab:concept/contour-line", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#meaning", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 몸의 안과 밖을 정하는 값 — 거리장 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/centroid"},{"@id":"lab:concept/contour-line"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:concept/contour-line","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등고선","@language":"ko"},{"@value":"Contour line","@language":"en"}],"skos:definition":[{"@value":"높이(목표 값)가 같은 점을 이은 선.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/gradient"}],"skos:broader":[{"@id":"lab:topic/gradient"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/gradient","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래디언트(∇)","@language":"ko"},{"@value":"Gradient (nabla)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 1. Значение, которое задаёт внутри и снаружи — поле расстояний · Лаборатория математики амёб", "number": "01", "series": "Лаборатория математики амёб · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/centroid", "lab:concept/contour-line", "lab:term/judgment", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 몸의 안과 밖을 정하는 값 — 거리장 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "1장 몸의 안과 밖을 정하는 값 — 거리장 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 1장 몸의 안과 밖을 정하는 값 — 거리장 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["ru"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

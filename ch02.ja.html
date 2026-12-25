@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="値がちょうど1になる場所を、範囲を半分ずつ狭めながら探します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2章 輪郭はどこか正確に？ — 二分法">
+<meta property="og:description" content="値がちょうど1になる場所を、範囲を半分ずつ狭めながら探します。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "테두리는 정확히 어디일까 — 이분법", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["이분법", "중간값 정리", "2의 거듭제곱"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室">
+<meta name="dc.title" content="第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="アメーバ数学研究室 · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめに</a><a href="ch01.html">1 距離場</a><a href="ch02.html" class=on>2 二分法</a><a href="ch03.html">3 ノイズ</a><a href="ch04.html">4 勾配</a><a href="ch05.html">5 分裂のしきい値</a><a href="ch06.html">6 立方根</a><a href="ch07.html">7 2倍ずつ</a><a href="practice/">最終章 演習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">アメーバ数学研究室 · 第2章</div>
+<h1>輪郭はどこにあるのか — 二分法</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="アメーバの細胞膜を近くで見た様子。境界に沿って数字の文字が並んでいる。" width="1200" height="675"><figcaption>アメーバの細胞膜を近くで見た様子。境界に沿って数字の文字が並んでいる。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 値がちょうど1になる場所を、範囲を半分ずつ狭めながら探します。</li><li><b>なぜ大切か:</b> 値の式はあっても、「値 = 1」を逆向きに解くことはできません。半分ずつ狭めていくと、十四回で 1/5,000 ほどの精度になります。</li><li><b>現場では:</b> 数当てゲーム、電話帳の検索、計算機の平方根の計算、プログラムの不具合が入ったコミットを探すことが、同じ方法を使います。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体の地図"><span class="">1 距離場</span><i>→</i><span class="on">2 二分法</span><i>→</i><span class="">3 ノイズ</span><i>→</i><span class="">4 勾配</span><i>→</i><span class="">5 分裂のしきい値</span><i>→</i><span class="">6 立方根</span><i>→</i><span class="">7 2倍ずつ</span></div>
+</div>
+<nav class="jump" aria-label="この章の中へのリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、1から1,000までの数字を1つ当てるゲームで、何回あれば必ず当てられるでしょうか？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>「500より大きい？」と聞けば半分が消えるから……10回です！</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>正解です。今日はその方法でアメーバの輪郭を探します。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 第1章で「値が1の場所が輪郭」と決めましたが、かたまりが複数あると、f = 1 を距離について逆に解く式がありません。</p>
+      <p><b>前の方法の限界</b> — 0.01ずつ歩いて値を測れば正確ですが、線1本ごとに何百回も測る必要があり、1秒に30回描くには遅すぎます。</p>
+      <p><b>解決策</b> — かたまりの中心（値が1より大きい）と、とても遠い場所（値が1より小さい）の真ん中を測ります。1より大きければ内側の端を、小さければ外側の端をその場所へ動かします。1回で範囲が半分になります。</p>
+      <div class="easy"><b>やさしく言えば</b>「もっと大きい？ もっと小さい？」だけを聞いて数字を当てるゲームと同じです。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 2¹⁰ という数字が出てきましたね。半分ずつ減らすと、どうしてそんなに早いのですか？</div></div>
+      <p class="school">学校の数学で見ると: 2の累乗、そして「間にあれば必ずどこかを通る」（中間値の定理）</p>
+      <div class="formula">真ん中 m = (内側 + 外側) ÷ 2<br>f(m) &gt; 1 なら内側 ← m、そうでなければ外側 ← m<br>k回後の範囲の幅 = 最初の幅 ÷ 2^k</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>内側、外側</b></td><td>値が1より大きい端と小さい端。輪郭は必ずこの2つの間にある</td></tr><tr><td><b>m</b></td><td>2つの端の真ん中</td></tr><tr><td><b>2^k</b></td><td>k 回半分に分けた回数。10 回なら 1,024 個のかけら</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>かたまり1つ（r = 1）、最初の範囲 [0, 3] → 真ん中1.5の値 (1 ÷ 1.5)⁴ = <b>0.198</b> → 外側 → 範囲 [0, 1.5]</li><li>真ん中 0.75 → 値 <b>3.160</b> → 内側 → 範囲 [0.75, 1.5]</li><li>真ん中 1.125 → 値 0.624 → 外側、真ん中 0.9375 → 値 1.295 → 内側</li><li>10回後の範囲の幅 = 3 ÷ 2¹⁰ = <b>0.00293</b> → 見つけた輪郭 1.0005（正解は1）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 十回聞くだけで、3 を 1,024 個に分けた分だけ正確になるんですね。遊び場は線ごとに十三回聞きます。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで少し立ち止まってもかまいません。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 250" role="img" aria-label="距離0から3までの棒が1行ずつ下がるたびに半分になり、1の近くに集まる図">
+<rect width="860" height="250" fill="#fff"/>
+<line x1="80" y1="215" x2="800" y2="215" stroke="#c9d3dd"/>
+<text x="74" y="236" font-size="13" fill="#5b6878">0</text><text x="314" y="236" font-size="13" fill="#2f7fb8">1（輪郭）</text><text x="792" y="236" font-size="13" fill="#5b6878">3</text>
+<line x1="320" y1="20" x2="320" y2="215" stroke="#2f7fb8" stroke-dasharray="4 5"/>
+<rect x="80" y="30" width="720" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="440" cy="39" r="5" fill="#1b2430"/><text x="810" y="44" font-size="12" fill="#5b6878">1.5 → 0.198 外側</text>
+<rect x="80" y="70" width="360" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="260" cy="79" r="5" fill="#1b2430"/><text x="450" y="84" font-size="12" fill="#5b6878">0.75 → 3.160 内側</text>
+<rect x="260" y="110" width="180" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="350" cy="119" r="5" fill="#1b2430"/><text x="450" y="124" font-size="12" fill="#5b6878">1.125 → 0.624 外側</text>
+<rect x="260" y="150" width="90" height="18" rx="4" fill="#e2577f" opacity=".75"/><circle cx="305" cy="159" r="5" fill="#1b2430"/><text x="360" y="164" font-size="12" fill="#5b6878">0.9375 → 1.295 内側</text>
+<rect x="305" y="190" width="45" height="14" rx="4" fill="#e0952f"/><text x="360" y="202" font-size="12" fill="#e0952f">… 10回で幅 0.003</text>
+</svg><figcaption>一回測るたびに範囲が半分になります。遊び場は中心から放った線ごとにこれを十三回行って、文字一つの位置を決めます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>1本の線に何回尋ねれば、輪郭が滑らかに見えるでしょうか？ 繰り返し回数を1から上げてみてください。</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>百回は聞かないと正確になりません！ たくさん聞くほどいいんです。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>線は何千本もあるんだ。百回ずつで 1 秒に 30 回も描けるのか？ 何回から見た目に差が出なくなるか見てみなよ。</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>六回くらいからは、でこぼこが見えなくなります。十三回で十分ですね。</div></div></div>
+  <div id="anim" data-hint="반복 횟수와 선의 수를 바꿔 보세요. 분홍 막대가 선 하나의 &#x27;남은 범위&#x27;입니다." data-alt="테두리는 정확히 어디일까 — 이분법 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?detail=1.5">3D遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第2章 15秒ショート: 問い、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>辞書で「アメーバ」を探すとき、真ん中を開いて前か後ろかを見て、また半分を開くのと同じです。</p></div><div><h3>現場では</h3><p>計算機が平方根を求めるとき、開発者が「どのコミットから不具合が入ったか」を探すとき（git bisect）、3Dプログラムが光が物体に当たる場所を探すとき、二分法が使われます。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>Bisection only knows that the inside is greater than 1 and the outside is less than 1. If a line crosses the boundary two or more times (going through and back out of a lobe), it finds only one of them. The playground fires a line from each blob and keeps only the line that makes this spot strongest, so the gaps shrink.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま移したものです。実際に実行した出力と図を一緒に載せています。</p>
+  <details class="fold"><summary>Looking at the teaching Python code (you don't need to know it) <span class="sub">python/ch02_bisect.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>mid = (lo + hi) / 2</code></td><td>Check the midpoint</td></tr><tr><td><code>if v &gt; 1: lo = mid</code></td><td>If still inside, move the inside end</td></tr><tr><td><code>for _ in range(14)</code></td><td>Halve 14 times per ray</td></tr></table>
+    <pre class="code"><code># Chapter 2 Bisection — On a ray fired from the center, narrow down where the value is exactly 1
+# Run: python ch02_bisect.py  →  ch02_bisect.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams["axes.unicode_minus"] = False
+
+def f(t, r=1.0):               # one blob (r=1), value at distance t from the center
+    return (r / t) ** 4
+
+lo, hi = 0.0, 3.0
+rows = []
+for k in range(1, 11):
+    mid = (lo + hi) / 2
+    v = f(mid)
+    rows.append((k, lo, hi, mid, v))
+    if v > 1: lo = mid          # still inside → move the inside end
+    else: hi = mid              # already outside → move the outside end
+for k, a, b, m, v in rows[:4]:
+    print(f"Step {k}: bracket [{a:.4f}, {b:.4f}]  midpoint {m:.4f} → value {v:.3f} → {'inside' if v > 1 else 'outside'}")
+print(f"Bracket width after 10 steps = 3 ÷ 2^10 = {hi - lo:.5f},  found boundary = {(lo + hi) / 2:.4f}")
+
+# Not one line but the whole outline: body + two lobes
+blobs = [(0, 0, 1.0), (1.5, 0.3, 0.45), (-0.9, -1.2, 0.4)]
+def F(x, y):
+    return sum((r * r / ((x - bx) ** 2 + (y - by) ** 2 + 1e-12)) ** 2 for bx, by, r in blobs)
+edge = []
+for a in np.linspace(0, 2 * np.pi, 180, endpoint=False):
+    lo, hi = 0.0, 4.0
+    for _ in range(14):
+        m = (lo + hi) / 2
+        if F(m * np.cos(a), m * np.sin(a)) > 1: lo = m
+        else: hi = m
+    edge.append(((lo + hi) / 2 * np.cos(a), (lo + hi) / 2 * np.sin(a)))
+edge = np.array(edge)
+print(f"180 directions × 14 steps = {180*14:,} value computations giving 180 boundary points")
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+ts = np.linspace(0.3, 3, 300)
+a1.plot(ts, f(ts), color="#2f7fb8"); a1.axhline(1, color="#e0952f", ls="--"); a1.set_ylim(0, 4)
+for k, a, b, m, v in rows[:5]:
+    a1.plot([a, b], [3.6 - 0.3 * k] * 2, color="#e2577f", lw=3); a1.plot(m, 3.6 - 0.3 * k, "ko", ms=3)
+a1.set_title("Bisection: the bracket halves every step"); a1.set_xlabel("distance from the center t"); a1.set_ylabel("field value")
+xs = np.linspace(-2.2, 2.6, 300); X, Y = np.meshgrid(xs, xs)
+a2.contour(X, Y, F(X, Y), levels=[1], colors="#2f7fb8")
+a2.plot(edge[:, 0], edge[:, 1], ".", color="#e2577f", ms=4); a2.set_aspect("equal")
+for e in edge[::12]: a2.plot([0, e[0]], [0, e[1]], color="#c9d3dd", lw=.6)
+a2.set_title("180 rays, 14 halvings each = the outline")
+plt.tight_layout(); plt.savefig("ch02_bisect.png")
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">Step 1: bracket [0.0000, 3.0000]  midpoint 1.5000 → value 0.198 → outside
+Step 2: bracket [0.0000, 1.5000]  midpoint 0.7500 → value 3.160 → inside
+Step 3: bracket [0.7500, 1.5000]  midpoint 1.1250 → value 0.624 → outside
+Step 4: bracket [0.7500, 1.1250]  midpoint 0.9375 → value 1.295 → inside
+Bracket width after 10 steps = 3 ÷ 2^10 = 0.00293,  found boundary = 1.0005
+180 directions × 14 steps = 2,520 value computations giving 180 boundary points</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch02_bisect.ipynb">Run it right away in Colab (no install) →</a></p>
+  <figure class="result"><img src="img/py/ch02_bisect.webp" alt="Where exactly is the outline — bisection Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch02_bisect.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作らせるプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Write Python (numpy, matplotlib) code that finds the boundary by bisection (narrowing by halves).
+- Value of one blob (r = 1): f(t) = (1 ÷ t)^4. Find t where f = 1 in the range [0, 3].
+- Each time, check the value at the midpoint m; if it's greater than 1, move the inside end, otherwise move the outside end to m.
+- Print the range, midpoint, value, and inside/outside for the first 4 steps as a table, then print the range width and found value after 10 steps.
+- Second figure: for the sum (fourth power) of three blobs [(0,0,1), (1.5,0.3,0.45), (-0.9,-1.2,0.4)], fire rays from the center in 180 directions, halve each 14 times to find boundary points, and overlay with the contour (value 1).
+- Print the number of value computations (180 × 14). Use English for graph labels.</pre></div>
+  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>Did it divide the range into 10 parts or step by 0.01? Check that the printed range width is 0.00293.</li><li>Check whether the inside/outside test was reversed (f > 1 means outside), which would send the value toward 0 or 3.</li><li>Does it verify that the far end of the initial range really has value below 1? If the lobes are long, the boundary may lie beyond 3.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes when writing this kind of code. To check for real, save the AI-made code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 3 ÷ 2¹⁰ = 3 ÷ 1,024 = 0.00293입니다." data-wrong="10으로 나누는 게 아니라 2를 10번 곱한 1,024로 나눠야 해요."><b>Question 1. With an initial range width of 3, what width remains after 10 halvings?</b><div class="opts"><button class="opt" data-ok="0">0.3</button><button class="opt" data-ok="0">0.0293</button><button class="opt" data-ok="1">0.00293</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.198 &lt; 1이라 이미 바깥이므로, 바깥쪽 끝을 1.5로 옮깁니다." data-wrong="값이 1보다 작으면 바깥이에요. 바깥쪽 끝(3)을 가운데로 옮겨 보세요."><b>Question 2. On the range [0, 3], the value at the first midpoint 1.5 was 0.198. What is the next range?</b><div class="opts"><button class="opt" data-ok="0">[1.5, 3]</button><button class="opt" data-ok="1">[0, 1.5]</button><button class="opt" data-ok="0">[0.75, 1.5]</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 4 ÷ 2¹³ = 4 ÷ 8,192 ≈ 0.0005입니다." data-wrong="2를 13번 곱하면 8,192예요. 4를 그것으로 나눠 보세요."><b>Question 3. If you halve 13 times along one ray, how small does an initial width of 4 get?</b><div class="opts"><button class="opt" data-ok="1">About 0.0005</button><button class="opt" data-ok="0">About 0.3</button><button class="opt" data-ok="0">About 0.03</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment log · AI result check · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">Dr.</span>Now we can actually find where the edge is. In the next chapter, we make the outgrowths (lobes) stretch out irregularly yet smoothly from this body.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>参考学習 — 一緒に読むと良い記事</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/vector_calculus_lab/05_rendering.html">∇ 特別編・レンダリング — 光、煙、絵をつくる矢印</a> — 表面までの距離の地図に勾配を使うと、表面の向き（法線）が出ます。アメーバの膜の光も同じ計算です。</li><li><a href="https://adminmrobo.github.io/Recursive-Self-Improvement/part2/index.html">Recursive Self-Improvement Part 2 — undoing by halves</a> — When hunting a cause, halving back gives at most log₂(count) steps. Bisection from Chapter 2 is used in other fields.</li><li><a href="index.html#refs">この編全体の参考学習リスト</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 全体の解説</a></li></ul></section>
+
+<div class="pager"><a href="ch01.html"><small>← Previous</small>Ch1 Distance field</a><a class="next" href="ch03.html"><small>Next →</small>Ch3 Noise</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>二分法</dt><dd>A method that finds an answer by repeatedly checking the midpoint of a range and discarding half</dd><dt>Intermediate value theorem</dt><dd>Property that between a continuous value greater than 1 and one less than 1, there must be a point where it equals 1</dd><dt>Powers of 2</dt><dd>Accuracy doubles with each halving</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ja": "勾配"}, "page": "ch02", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch02", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#refs", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/centroid"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第2章 輪郭はどこにあるのか — 二分法 · アメーバ数学研究室", "number": "02", "series": "アメーバ数学研究室 · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/centroid", "lab:term/judgment", "lab:concept/token", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 2장 테두리는 정확히 어디일까 — 이분법 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["ja"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

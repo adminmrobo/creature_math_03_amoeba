@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5章 腰什么时候会断开 — 分裂阈值 · 变形虫数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="计算一分为二的变形虫的腰断开的那一刻。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第5章 腰部何时断开 — 分裂阈值">
+<meta property="og:description" content="计算一分为二的变形虫的腰断开的那一刻。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "허리는 언제 끊어질까 — 분열 문턱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["문턱", "네제곱근", "세포 분열"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第5章 腰什么时候会断开 — 分裂阈值 · 变形虫数学实验室">
+<meta name="dc.title" content="第5章 腰什么时候会断开 — 分裂阈值 · 变形虫数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="变形虫数学实验室 · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节列表"><a href="index.html">首页</a><a href="ch01.html">1 距离场</a><a href="ch02.html">2 二分法</a><a href="ch03.html">3 噪声</a><a href="ch04.html">4 斜率</a><a href="ch05.html" class=on>5 分裂阈值</a><a href="ch06.html">6 立方根</a><a href="ch07.html">7 翻倍</a><a href="practice/">最后一章练习</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">变形虫数学实验室 · 第5章</div>
+<h1>腰什么时候会断开 — 分裂阈值</h1>
+<figure class="hero"><img src="img/scene_03_haru_split.webp" alt="在小遥坐在地上观看的面前，变形虫机器人拉伸成花生状，即将一分为二。中间的腰非常细。" width="1200" height="675"><figcaption>在小遥坐在地上观看的面前，变形虫机器人拉伸成花生状，即将一分为二。中间的腰非常细。</figcaption></figure>
+
+<div class="three">
+  <h3>初次到访的朋友 — 用三句话了解本章</h3>
+  <ol><li><b>做什么：</b>计算一分为二的变形虫的腰断开的那一刻。</li><li><b>为什么重要：</b>两团只要稍微分开就断开，就像啪地掰断一样；而断得太晚，则像橡皮筋一样。</li><li><b>在现场：</b>水龙头滴下水滴的瞬间，判断电路板上两根导线是否粘连，都用到了同样的“阈值”想法。</li></ol>
+  <p class="note">不懂代码和公式也没关系，Python 代码在最下方的折叠框里。</p>
+  <div class="map" aria-label="全景地图"><span class="">1 距离场</span><i>→</i><span class="">2 二分法</span><i>→</i><span class="">3 噪声</span><i>→</i><span class="">4 斜率</span><i>→</i><span class="on">5 分裂阈值</span><i>→</i><span class="">6 立方根</span><i>→</i><span class="">7 翻倍</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 测验</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境 — 今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>小遥，变形虫的两团正在互相远离。什么时候会变成“两个”呢？</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">小遥</span>腰会越来越细……变成细线的时候？可是“细线”是多细呢？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>好问题。用第1章的值，就能算出准确的距离。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么采用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么采用这种方法</h3>
+      <p><b>问题情境</b> —— 分开时两团的距离会逐渐增大，而画面上只能看到“连着”和“分开”两种状态。这个边界在哪里？</p>
+      <p><b>前一方法的局限</b> —— 如果随便设定“距离大于2就分开画”这样的数字，就会出现腰还很粗却突然分开，或者已经分开了线却还连着的情况。</p>
+      <p><b>解法</b> —— 两团中间是最薄弱的地方。那里的值降到1以下的那一刻，腰就断开了。把这个距离用公式求出来。</p>
+      <div class="easy"><b>简单来说</b>就像拔河绳最细的地方会先断。只要看那个地方就行。</div>
+    </div>
+    <div class="box math">
+      <h3>看不懂数学公式的助手替大家提问</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>小遥</b> ⁴√32 我第一次见。32要怎么处理呢？</div></div>
+      <p class="school">用学校数学来看：方根（四次方根），解方程</p>
+      <div class="formula">中间的值 = 2 × (r ÷ (d/2))⁴ = 32r⁴ ÷ d⁴<br>断开的那一刻：32r⁴ ÷ d⁴ = 1  →  d = ⁴√32 × r ≈ 2.378 × r</div>
+      <table class="parts"><tr><th>符号</th><th>读法与含义</th></tr><tr><td><b>d</b></td><td>两团中心之间的距离</td></tr><tr><td><b>d/2</b></td><td>从中间到每一团的距离</td></tr><tr><td><b>2 ×</b></td><td>两团的值相加</td></tr><tr><td><b>⁴√32</b></td><td>四次方后等于32的数 = 2.378（2.378⁴ ≈ 32）</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>r = 1，d = 2.2 → 2 × (2 ÷ 2.2)⁴ = 2 × 0.683 = <b>1.366</b> → 仍然连着</li><li>r = 1，d = 2.6 → 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = <b>0.700</b> → 断开</li><li>断开的距离 = ⁴√32 × r = <b>2.378 × r</b>（子体半径0.794时为1.888）</li><li>在游乐场中，开始分开后3秒内，腰在<b>1.96秒</b>时断开</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>小遥</b> 只看中间一个点，一个公式就能直接算出断开的距离呢。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算与下面的实验面板和 Python 代码中的数值完全一致。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图示看</h2>
+  <figure class="diagram"><svg viewBox="0 0 880 260" role="img" aria-label="两团之间的距离依次为2.0、2.3、2.45、2.8，腰逐渐变细直至断开的四个阶段示意图">
+<rect width="860" height="260" fill="#fff"/>
+<g stroke="#2f7fb8" stroke-width="3" fill="#d8ecf8">
+<path d="M40 110 C40 60 100 60 125 85 C140 98 150 98 165 85 C190 60 230 60 230 110 C230 160 190 160 165 135 C150 122 140 122 125 135 C100 160 40 160 40 110Z"/>
+<path d="M255 110 C255 60 315 60 345 90 C355 100 365 100 375 90 C405 60 455 60 455 110 C455 160 405 160 375 130 C365 120 355 120 345 130 C315 160 255 160 255 110Z"/>
+<path d="M480 110 C480 60 540 60 572 98 C578 106 588 106 594 98 C626 60 686 60 686 110 C686 160 626 160 594 122 C588 114 578 114 572 122 C540 160 480 160 480 110Z" stroke="#e0952f"/>
+</g>
+<g stroke="#e2577f" stroke-width="3" fill="#fbe1e8"><circle cx="738" cy="110" r="42"/><circle cx="832" cy="110" r="42"/></g>
+<text x="90" y="200" font-size="13" fill="#5b6878">d = 2.0  值 2.0</text>
+<text x="305" y="200" font-size="13" fill="#5b6878">d = 2.3  值 1.14</text>
+<text x="520" y="200" font-size="13" fill="#e0952f">d ≈ 2.378  值 1</text>
+<text x="715" y="200" font-size="13" fill="#e2577f">d = 2.8  断开</text>
+<text x="40" y="240" font-size="14" fill="#5b6878">中间的值降到1以下的那一刻就分成两个（r = 1）</text>
+</svg><figcaption>腰最细的地方总是在正中间。只看那一个点的值，就能知道断开的瞬间。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手拖动看看</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>用滑块把两团分开看看。能找到中间的值变成1的距离吗？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>半径是1，所以距离2时断开！1 + 1 = 2。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>两个圆相接的距离确实是2。但你忘了要把值“相加”。在距离2处看看中间的值。</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">小遥</span>距离2时值是2.0，还连得很粗。要到2.378左右才会断开。</div></div></div>
+  <div id="anim" data-hint="거리 슬라이더를 움직이거나 ▶로 자동으로 갈라 보세요. 주황 숫자가 한가운데 값입니다." data-alt="허리는 언제 끊어질까 — 분열 문턱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?splitTime=6">在3D游乐场中修改这个值 →</a>
+  <details class="fold"><summary>用15秒短视频再看一遍 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第5章15秒短视频：问题、实验画面、数字字幕三部分"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>水龙头里水滴被拉长后啪地掉下的瞬间，把芝士披萨拿起来时芝士断开的瞬间，也都是由“最细的地方”决定的。</p></div><div><h3>在现场</h3><p>半导体电路设计软件会把两根金属线的形状当作数值来看，用阈值判断它们是否靠得太近而粘连（短路）。水滴、墨滴的模拟也用同样的方式来判断“什么时候滴下”。</p></div></div>
+  <div class="limit"><h3>这种方法的局限 — 这里是简化处理的</h3><p>真正的变形虫在中间形成收缩环（肌动蛋白和肌球蛋白），收紧腰部从而分开。这里只是把两团拉开，形状则由第1章的值自动生成。另外，在3D中由于扁平程度的影响，上下方向的腰会先变薄，因此在画面上可能比阈值稍早断开。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算，附有实际运行的输出和图像。</p>
+  <details class="fold"><summary>从教案的 Python 代码来看（不懂也没关系） <span class="sub">python/ch05_split.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>2 * (2 * r / d) ** 4</code></td><td>中间的值 = 两团之和 × (r ÷ (d/2))⁴</td></tr><tr><td><code>32 ** 0.25</code></td><td>四次方根 ⁴√32 = 2.378</td></tr><tr><td><code>s * 3.3 &lt; 32 ** 0.25</code></td><td>引擎中找到拉开距离超过阈值的时刻</td></tr></table>
+    <pre class="code"><code># 第5章 分裂阈值 — 两团之间中点处的值 = 2 × (2r/d)⁴。降到1以下，腰部就断开。
+# 运行: python ch05_split.py  →  ch05_split.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def mid(r, d): return 2 * (2 * r / d) ** 4
+r = 1.0
+for d in (2.2, 2.6):
+    v = mid(r, d)
+    print(f&quot;r = 1, 距离 d = {d}: 中点值 = 2 × (2/{d})^4 = {v:.3f} → {&#x27;相连&#x27; if v &gt; 1 else &#x27;断开&#x27;}&quot;)
+gap = 32 ** 0.25 * r
+print(f&quot;断开的距离 d = (32)^(1/4) × r = {gap:.3f} × r&quot;)
+rd = 1 / 2 ** (1 / 3)
+print(f&quot;子代半径 0.794 时阈值 = {32 ** 0.25 * rd:.3f}&quot;)
+# 引擎: 距离 = smooth(u) × 3.3 × 子代半径。找出越过阈值的 u 和时刻（分开开始后3秒内）
+from math import isclose
+lo, hi = 0.0, 1.0
+for _ in range(40):
+    u = (lo + hi) / 2; s = u * u * (3 - 2 * u)
+    if s * 3.3 &lt; 32 ** 0.25: lo = u
+    else: hi = u
+print(f&quot;引擎中腰部断开的时刻: 开始分开后 {u*3:.2f} 秒（共3秒）&quot;)
+
+ds = np.linspace(1.4, 3.4, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(ds, mid(r, ds), color=&quot;#2f7fb8&quot;); a1.axhline(1, color=&quot;#e0952f&quot;, ls=&quot;--&quot;); a1.axvline(gap, color=&quot;#e2577f&quot;, ls=&quot;:&quot;)
+a1.set_ylim(0, 6); a1.set_xlabel(&quot;distance between the two halves d (r = 1)&quot;); a1.set_title(f&quot;Value at the midpoint; breaks at d = {gap:.3f}&quot;)
+xs = np.linspace(-3, 3, 400); ys = np.linspace(-1.6, 1.6, 220); X, Y = np.meshgrid(xs, ys)
+for d, col in ((2.0, &quot;#2e9d6a&quot;), (2.3, &quot;#2f7fb8&quot;), (2.45, &quot;#e0952f&quot;), (2.8, &quot;#e2577f&quot;)):
+    F = (r * r / ((X - d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2 + (r * r / ((X + d / 2) ** 2 + Y ** 2 + 1e-12)) ** 2
+    cs = a2.contour(X, Y, F, levels=[1], colors=col)
+    a2.plot([], [], color=col, label=f&quot;d = {d}&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8, loc=&quot;upper right&quot;); a2.set_title(&quot;Outline as the halves move apart&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_split.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">r = 1, 距离 d = 2.2: 中点值 = 2 × (2/2.2)^4 = 1.366 → 连在一起
+r = 1, 距离 d = 2.6: 中点值 = 2 × (2/2.6)^4 = 0.700 → 断开
+断开的距离 d = (32)^(1/4) × r = 2.378 × r
+子代半径 0.794 时阈值 = 1.888
+引擎中腰部断开的时刻: 开始分开后 1.96 秒 (共 3 秒)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch05_split.ipynb">在 Colab 中直接运行(无需安装) →</a></p>
+  <figure class="result"><img src="img/py/ch05_split.webp" alt="腰部何时断开 — 分裂阈值 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch05_split.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 让 AI 生成这段代码的提示词</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请编写用 Python(numpy、matplotlib)计算“两团分开时腰部断开的距离”的代码。
+- 团块的值为 (r ÷ 距离)^4,两团的值相加。值为 1 的地方就是边界。
+- 半径 r = 1 的两团,中点值 = 2 × (2r ÷ d)^4,在 d = 2.2 和 2.6 时输出到小数点后第三位,并注明是连在一起还是断开。
+- 输出断开距离 d = 32^(1/4) × r,并在子代半径 0.794 时也输出一次。
+- 分开距离为 smooth(u) × 3.3 × 子代半径(smooth = 3u² − 2u³),用二分法找出越过阈值的 u,并输出是“3 秒中的第几秒”。
+- 左图:中点值随 d 变化的曲线和值为 1 的线。右图:d = 2.0、2.3、2.45、2.8 的轮廓(值为 1 的线)叠加绘制。
+- 图中的文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角 — 检查 AI 生成的代码时先看这里</h3><ol><li>是否把 (r/d)⁴ 错写成 (r/d)²,从而算出断开距离为 2.828?这必须与第1章定下的四次方一致。</li><li>是否没有把两团的值相加而只用一团,导致阈值变成 2.0(圆刚好接触的距离)?请确认。</li><li>中点距离是否错用 d 而不是 d/2,导致数值小了 16 倍?请确认。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上清单是编写此类代码时常见的错误类型。要实际检查,请把 AI 生成的代码保存为 <code>ai.py</code>,再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值对照:<code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检查问题</h2>
+  <div class="quiz" data-right="맞아요. 2 × (2 ÷ 2.6)⁴ = 2 × 0.350 = 0.700으로 1보다 작아 끊어졌습니다." data-wrong="한가운데에서 각 덩어리까지는 1.3이에요. (1 ÷ 1.3)⁴을 구해서 2배 해 보세요."><b>问题 1. 半径为 1 的两团相距 2.6 时,中点的值和状态是?</b><div class="opts"><button class="opt" data-ok="0">1.366,连在一起</button><button class="opt" data-ok="1">0.700,断开</button><button class="opt" data-ok="0">2.0,连在一起</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 32 ÷ d⁴ = 1에서 d = ⁴√32 ≈ 2.378입니다." data-wrong="2.0은 원 두 개가 닿는 거리, 2.828은 제곱으로 계산한 거리예요. 네제곱으로 풀어 보세요."><b>问题 2. 半径为 1 的两团,腰部在多远的距离断开?</b><div class="opts"><button class="opt" data-ok="0">2.0</button><button class="opt" data-ok="1">2.378</button><button class="opt" data-ok="0">2.828</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2.378 × 0.794 = 1.888입니다. 문턱은 반지름에 비례합니다." data-wrong="끊어지는 거리 = 2.378 × r이에요."><b>问题 3. 若子代半径为 0.794,断开的距离是多少?</b><div class="opts"><button class="opt" data-ok="1">1.888</button><button class="opt" data-ok="0">2.378</button><button class="opt" data-ok="0">1.588</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">打印用活动单(3 道题 · 实验记录表 · AI 结果核对表 · 教师答案) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>我们已经知道腰部断开的瞬间了。但分开的两只变形虫该有多大呢?下一章我们来看“一半”的真正含义。</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>延伸学习 — 推荐一起阅读的文章</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/deep_learning_00_neural_net_learns/2_activation.html">神经网络在错误中学习 第2集 · 激活函数</a> — 数值越过阈值就激活的阶跃函数。这与第5章中“中点值低于 1 就断开”的阈值想法相同。</li><li><a href="index.html#refs">本篇完整的延伸学习列表</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io 完整讲解</a></li></ul></section>
+
+<div class="pager"><a href="ch04.html"><small>← 上一章</small>第4章 斜率</a><a class="next" href="ch06.html"><small>下一章 →</small>第6章 立方根</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>阈值</dt><dd>决定状态改变的临界值。这里是中点值 1</dd><dt>四次方根</dt><dd>乘四次后得到该数的数。⁴√32 ≈ 2.378</dd><dt>细胞分裂</dt><dd>一个细胞分成两个。变形虫就是这样繁殖的</dd></dl>
+  <p class="kicker">各章的全部概念和关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "zh": "梯度"}, "page": "ch05", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state"}, "page": "ch05", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#refs", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:term/judgment"},{"@id":"lab:concept/prompt"},{"@id":"lab:method/s10-01"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第5章 腰什么时候会断开 — 分裂阈值 · 变形虫数学实验室", "number": "05", "series": "变形虫数学实验室 · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/judgment", "lab:concept/prompt", "lab:method/s10-01", "lab:concept/model-as-engine", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 5장 허리는 언제 끊어질까 — 분열 문턱 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["zh"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文章 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">介绍</a>） · M-Robo 公司 CEO · 图：GPT 图像 · 引擎 <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

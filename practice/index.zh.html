@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一章 · 实战练习场 · 阿米巴数学研究室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="培养皿管理室、图形工作室、探索机器人实验室——在虚拟工作场所亲手运营阿米巴数学的练习场">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="实战练习场 · 阿米巴数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节列表">
+  <a href="../index.html">首页</a><a href="../ch01.html">1 距离场</a><a href="../ch02.html">2 二分法</a><a href="../ch03.html">3 噪声</a><a href="../ch04.html">4 梯度</a><a href="../ch05.html">5 分裂阈值</a><a href="../ch06.html">6 立方根</a><a href="../ch07.html">7 成倍增长</a><a class="on" href="./">最后一章练习场</a><a href="../playground.html">游乐场</a>
+</nav>
+<div class="kicker">阿米巴数学研究室 · 最后一章</div>
+<h1>实战练习场 — 用阿米巴数学运营工作场所</h1>
+<p class="lead">在三个虚拟工作场所直接使用所学计算。绿色框是不可更改的<b>环境条件</b>，蓝色框是你来决定的<b>决策</b>。任务只有在亲手移动数值后才会判定。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#culture" data-tab="culture">① 培养皿管理室</a>
+  <a href="#studio" data-tab="studio">② 图形工作室</a>
+  <a href="#robot" data-tab="robot">③ 探索机器人实验室</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三个场景共同提出的问题</h2>
+  <p>三处都验证了：&#x27;朝看起来好的方向推到底，会在别处出问题&#x27;。培养室中，每次翻倍的数量很快就超过了上限；工作室中，即使提高精度也看不出差别，计算量却增加了；探索机器人若测量太近会被诱饵困住，测量太远又会越过目标。确认结论在环境变化后是否依然成立的习惯，同样适用于判断 AI 给出的数字。</p>
+  <p class="relax">本练习场的数字仅为教学示例，不是实际细胞培养、游戏开发、机器人设计或经营、投资决策的建议。模型按各章说明做了简化（有上限停止的指数增长、球形团块的二分法、从身体中心一点测量的气味）。真实阿米巴翻倍需要一两天，培养室场景中的时间单位仅为游戏用数值。</p>
+</div>
+
+<footer class="foot">文字 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">介绍</a>）· M-Robo 公司 CEO · 记录仅保留在此标签页，不会保存。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['算盘宝', '../img/cast/jupanbot.png', 'bot'], fly: ['果蝇', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['西娅', '../img/cast/sia.png', ''], moa: ['茉雅', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '百万' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 图表"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 배양 접시 관리실 (7장·6장) ──────────────────────
+const TARGET = 4000, DEADLINE = 120;
+const CULTURE = {
+  id: 'culture', title: '① 培养皿管理室', learn: [['../ch07.html', '第7章 成倍增长'], ['../ch06.html', '第6章 立方根']],
+  situation: `实验团队需要 ${DEADLINE} 小时后至少 ${TARGET.toLocaleString()} 只阿米巴。培养皿有上限，超过上限的 80% 就会因食物不足而毁掉实验。当前设置（10 只起始，72 小时）远远不够。请设定起始数和培养时间。`,
+  env: [{ k: 'T', label: '翻倍所需时间（小时）', min: 8, max: 30, step: 0.5, v: 20, d: 1 },
+        { k: 'cap', label: '培养皿上限（只）', min: 5000, max: 20000, step: 500, v: 10000, d: 0 }],
+  dec: [{ k: 'n0', label: '起始数（只）', min: 1, max: 500, step: 1, v: 10, d: 0 },
+        { k: 't', label: '培养时间（小时）', min: 0, max: 200, step: 1, v: 72, d: 0 }],
+  compute(v) {
+    const N = v.n0 * 2 ** (v.t / v.T), lim = 0.8 * v.cap, need = v.T * Math.log2(TARGET / v.n0), gens = v.t / v.T;
+    const ok = N >= TARGET && N <= lim && v.t <= DEADLINE;
+    const xs = [], ys = [], cap = []; for (let h = 0; h <= 200; h += 2) { xs.push(h); ys.push(Math.log2(Math.max(1, v.n0 * 2 ** (h / v.T)))); cap.push(Math.log2(v.cap)); }
+    const nx = [], ny = []; for (let n = 5; n <= 500; n += 5) { nx.push(n); ny.push(Math.max(0, v.T * Math.log2(TARGET / n))); }
+    return {
+      res: { N, ok, need },
+      cards: [
+        { l: `${v.t} 小时后的数量（目标 ${TARGET.toLocaleString()} 以上）`, v: big(N), good: N >= TARGET },
+        { l: '相对上限（80% 以下）', v: f(100 * N / v.cap, 0) + '%', good: N <= lim },
+        { l: `培养时间（${DEADLINE} 小时以下）`, v: v.t + '时间', good: v.t <= DEADLINE },
+        { l: '分裂次数 = 时间 ÷ T', v: f(gens, 2) + '次', good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }, { c: '#e2577f', y: cap }], xmin: 0, xmax: 200, ymin: 0, ymax: 15.5, bands: [[0, DEADLINE, '#2e9d6a']],
+        marks: [{ x: v.t, y: Math.log2(Math.max(1, N)), c: '#1b2430', t: '你的选择' }], vlines: [{ x: DEADLINE, c: '#2e9d6a', t: '截止' }], xlabel: '培养时间（小时）', ylabel: 'log₂(数量)：每格 = 翻倍 · 粉色 = 上限' }),
+      g1c: `结构：以对数刻度看增长。目标 ${TARGET.toLocaleString()} 只对应 log₂ = ${f(Math.log2(TARGET), 2)} 格，直线斜率为 1 ÷ T。`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }], xmin: 5, xmax: 500, ymin: 0, ymax: 250, vlines: [{ x: Math.max(5, TARGET / 2 ** (DEADLINE / v.T)), c: '#2e9d6a', t: '满足截止时间的最小起始数' }],
+        marks: [{ x: v.n0, y: Math.max(0, need), c: '#e2577f', t: '所需 ' + f(Math.max(0, need), 0) + '时间' }], xlabel: '起始数', ylabel: '达到目标所需时间' }),
+      g2c: `结果：所需时间 = T × log₂(${TARGET} ÷ 起始数)。起始数翻倍，时间减少 T（${f(v.T, 1)} 小时）。`,
+      talk: [
+        ['doctor', ok ? `超过目标，且在上限的 80% 以内。分裂 ${f(gens, 2)} 次后达到 ${big(N)} 只。` : N > lim ? `${big(N)} 只相当于上限 ${big(v.cap)} 的 ${f(100 * N / v.cap, 0)}%。只要少分裂一次就会减半。` : v.t > DEADLINE ? `数量够了，但超过了 ${DEADLINE} 小时的截止时间。请增加起始数。` : `达到目标还需要 ${f(need, 0)} 小时。起始数翻倍，每次可减少 ${f(v.T, 1)} 小时。`],
+        ['sia', `报告：${v.n0} × 2^(${v.t} ÷ ${f(v.T, 1)}) = ${v.n0} × ${f(2 ** gens, 1)} = ${big(N)} 只。`],
+        ['fly', ok ? '刚好赶上了。如果实验晚了一天（一个 T）会怎样？试着增加时间吧。' : '那就一直培养下去不就行了？把时间拉到最长试试。'],
+        ['bot', N > lim ? '数量越多越好！上限只是参考！' : '做到目标的两倍左右就很安全！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '在截止时间内达到目标', s: `${TARGET.toLocaleString()} 只以上，上限 80% 以下，${DEADLINE} 小时以内`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, N: r.N }; return r.ok; } },
+    { t: '陷阱观察：再培养 T 时间就翻倍', s: '达标后保持起始数不变，把培养时间增加一个翻倍时间（T）以上，观察数量翻倍以上',
+      check: (v, r, st) => !!st.m1 && v.n0 === st.m1.n0 && v.T === st.m1.T && v.t - st.m1.t >= v.T - 1e-9 && r.N >= 1.99 * st.m1.N },
+    { t: '条件变化后：换成慢（快）品种再来', s: '把翻倍时间改为初次设定的 1.5 倍以上（或 1/1.5 以下），然后重新达到目标',
+      check: (v, r, st) => !!st.m1 && (v.T >= st.m1.T * 1.5 - 1e-9 || v.T <= st.m1.T / 1.5 + 1e-9) && r.ok },
+  ],
+};
+
+// ── 장면 ② 그래픽 스튜디오 (1장·2장) ────────────────────────
+const BLOBS = 13, PIX = 0.01, GAPMAX = 0.1, RIM = 1.6;
+const STUDIO = {
+  id: 'studio', title: '② 图形工作室', learn: [['../ch02.html', '第2章 二分法'], ['../ch01.html', '第1章 距离场']],
+  situation: `游戏公司要在屏幕上显示多个柔软的阿米巴角色。每个角色由 ${BLOBS} 个团块组成，边界则通过从中心射出的每条线用二分法寻找。现在收到了边界凹凸不平的投诉。请在一帧允许的计算预算内，让边界误差不超过屏幕一个像素（${PIX}），线间距不超过 ${GAPMAX}。`,
+  env: [{ k: 'chars', label: '屏幕上的角色数', min: 10, max: 200, step: 5, v: 40, d: 0 },
+        { k: 'budget', label: '单帧计算预算（数值计算次数，百万）', min: 0.5, max: 5, step: 0.1, v: 1.5, d: 1 }],
+  dec: [{ k: 'rays', label: '每个角色射出的线数', min: 8, max: 400, step: 1, v: 48, d: 0 },
+        { k: 'it', label: '每条线的对半次数', min: 1, max: 16, step: 1, v: 4, d: 0 }],
+  compute(v) {
+    const err = 3 / 2 ** (v.it + 1), gap = 2 * Math.PI * RIM / v.rays, cost = v.chars * v.rays * v.it * BLOBS, bud = v.budget * 1e6;
+    const ok = err <= PIX && gap <= GAPMAX && cost <= bud;
+    // 구조 그림: 선과 찾은 테두리 (가운데 = 실제 값을 잘라 보여 줌)
+    const W = 420, H = 240, cx = 130, cy = 120, S = 62;
+    const truth = a => 1 + 0.45 * Math.max(0, Math.cos(2 * a)) ** 3 + 0.25 * Math.cos(3 * a + 1);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="从中心射出的线与找到的边界"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    let pts = '', tru = '';
+    for (let i = 0; i <= 160; i++) { const a = 2 * Math.PI * i / 160, r = truth(a); tru += `${(cx + r * S * Math.cos(a)).toFixed(1)},${(cy - r * S * Math.sin(a)).toFixed(1)} `; }
+    const show = Math.min(v.rays, 120);
+    for (let i = 0; i < show; i++) {
+      const a = 2 * Math.PI * i / show, r = truth(a); let lo = 0, hi = 3; for (let k = 0; k < v.it; k++) { const m = (lo + hi) / 2; if (m < r) lo = m; else hi = m; }
+      const m = (lo + hi) / 2; svg += `<line x1="${cx}" y1="${cy}" x2="${(cx + 3 * S * Math.cos(a) * 0.62).toFixed(1)}" y2="${(cy - 3 * S * Math.sin(a) * 0.62).toFixed(1)}" stroke="#e3e8ee"/>`;
+      pts += `${(cx + m * S * Math.cos(a)).toFixed(1)},${(cy - m * S * Math.sin(a)).toFixed(1)} `;
+    }
+    svg += `<polygon points="${tru}" fill="#e6f7ef" stroke="#2e9d6a" stroke-width="1" stroke-dasharray="3 3"/><polygon points="${pts}" fill="none" stroke="#2f7fb8" stroke-width="2"/>`;
+    svg += `<text x="262" y="60" font-size="12" fill="#2e9d6a">绿色虚线 = 真实边界</text><text x="262" y="80" font-size="12" fill="#2f7fb8">蓝色 = 找到的边界</text><text x="262" y="110" font-size="12" fill="#5b6878">误差 ±${f(err, 4)}</text><text x="262" y="130" font-size="12" fill="#5b6878">线间距 ${f(gap, 3)}</text>${v.rays > 120 ? '<text x="262" y="150" font-size="11" fill="#8a96a3">(선은 120개까지만 그림)</text>' : ''}</svg>`;
+    const xs = [], c1 = [], e1 = []; for (let k = 1; k <= 16; k++) { xs.push(k); c1.push(v.chars * v.rays * k * BLOBS / 1e6); e1.push(Math.log2(3 / 2 ** (k + 1) / PIX) + 0); }
+    return {
+      res: { err, gap, cost, ok },
+      cards: [
+        { l: `边界误差（屏幕像素 ${PIX} 以下）`, v: '±' + f(err, 4), good: err <= PIX },
+        { l: `线间距（${GAPMAX} 以下）`, v: f(gap, 3), good: gap <= GAPMAX },
+        { l: '单帧数值计算次数', v: big(cost), good: cost <= bud },
+        { l: '占预算比例', v: f(100 * cost / bud, 0) + '%', good: cost <= bud },
+      ],
+      g1: svg, g1c: '结构：单个角色。对半次数少时，蓝色线会像台阶一样错位。',
+      g2: chart({ xs, series: [{ c: '#e0952f', y: c1 }], xmin: 1, xmax: 16, ymin: 0, ymax: Math.max(v.budget * 1.4, ...c1.slice(0, 10)), bands: [[Math.ceil(Math.log2(3 / PIX) - 1), 16, '#2e9d6a']],
+        vlines: [], marks: [{ x: v.it, y: cost / 1e6, c: '#e2577f', t: '你的选择' }, { x: 1, y: v.budget, c: '#8a6fd1', r: 4, t: '预算 ' + f(v.budget, 1) + '百万' }], xlabel: '对半次数', ylabel: '计算次数（百万）' }),
+      g2c: `结果：随次数增加的计算量（橙色）。从绿色区间开始误差小于屏幕像素。计算量 = 角色 ${v.chars} × 线 ${v.rays} × 次数 × 团块 ${BLOBS}。`,
+      talk: [
+        ['doctor', ok ? `误差 ±${f(err, 4)}，间距 ${f(gap, 3)}，占预算的 ${f(100 * cost / bud, 0)}%。明显的凹凸已经消失。` : err > PIX ? `误差 ±${f(err, 4)} 超过了屏幕像素。3 ÷ 2^(次数+1) 要降到 ${PIX} 以下，需要多少次？` : gap > GAPMAX ? `线间距 ${f(gap, 3)} 太宽，边缘看起来有棱角。` : `占用了预算的 ${f(100 * cost / bud, 0)}%，画面会卡顿。看看哪些是真正必要的量。`],
+        ['haru', `报告：${v.chars} × ${v.rays} × ${v.it} × ${BLOBS} = 计算 ${big(cost)} 次。`],
+        ['fly', v.it >= 12 ? '误差 0.0004？屏幕像素是 0.01，你能看出来吗？计算量是不是白白增加了？看看图表。' : '次数拉到最大不就最精确吗？试试 16。'],
+        ['bot', cost > bud ? '精度是第一优先！预算加一点就行！' : '线数设成 400 就完美了！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '预算内的平滑边界', s: `误差 ${PIX} 以下，线间距 ${GAPMAX} 以下，预算以内`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, cost: r.cost }; return r.ok; } },
+    { t: '陷阱观察：更精确也看不出来', s: '达标后把对半次数再增加 4 次以上，观察为了比屏幕像素小得多的误差，计算量增加 1.5 倍以上',
+      check: (v, r, st) => !!st.m1 && v.rays === st.m1.rays && v.chars === st.m1.chars && v.it >= st.m1.it + 4 && r.cost >= 1.5 * st.m1.cost },
+    { t: '条件变化后：角色翻倍', s: '把角色数增加到初次设定的 2 倍以上，再次满足三个条件',
+      check: (v, r, st) => !!st.m1 && v.chars >= 2 * st.m1.chars && r.ok },
+  ],
+};
+
+// ── 장면 ③ 탐색 로봇 실험실 (4장·3장) ────────────────────────
+function rngf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const GOAL = { x: 6, y: -1 }, DECOY = { x: -2, y: 2 };
+function simRobot(sense, hp, s, decoy, seed, secs = 40) {
+  const R = rngf(seed), B = [{ ...GOAL, a: 1 }, { ...DECOY, a: decoy }], dt = 1 / 15, sp = 0.8;
+  const C = (x, y) => B.reduce((c, b) => c + b.a / (1 + ((x - b.x) ** 2 + (y - b.y) ** 2) / (s * s)), 0);
+  let x = -6, y = -0.5, h = R() * 6.283; const path = [];
+  for (let i = 0; i < secs / dt; i++) {
+    const gx = (C(x + hp, y) - C(x - hp, y)) / (2 * hp), gy = (C(x, y + hp) - C(x, y - hp)) / (2 * hp);
+    if (Math.hypot(gx, gy) > 1e-7) { let d = Math.atan2(gy, gx) - h; d = Math.atan2(Math.sin(d), Math.cos(d)); h += d * Math.min(1, sense * 2 * dt); }
+    const g = Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(6.283 * R()); h += g * 0.4 * Math.sqrt(dt) * 1.5;
+    x += Math.cos(h) * sp * dt; y += Math.sin(h) * sp * dt; x = Math.max(-9, Math.min(9, x)); y = Math.max(-5, Math.min(5, y));
+    if (i % 3 === 0) path.push([x, y]);
+    if (Math.hypot(x - GOAL.x, y - GOAL.y) < 0.6) return { ok: true, t: i * dt, path, stuck: false };
+  }
+  return { ok: false, t: secs, path, stuck: Math.hypot(x - DECOY.x, y - DECOY.y) < 2 };
+}
+function robotStats(sense, hp, s, decoy, n = 12) { let ok = 0, ts = 0, st = 0; const paths = []; for (let k = 0; k < n; k++) { const r = simRobot(sense, hp, s, decoy, 100 + k); if (k < 6) paths.push(r); if (r.ok) { ok++; ts += r.t; } else if (r.stuck) st++; } return { rate: ok / n, mean: ok ? ts / ok : 40, stuck: st / n, paths }; }
+const robotOK = r => r.rate >= 0.8 && r.mean <= 25;
+const ROBOT = {
+  id: 'robot', title: '③ 探索机器人实验室', learn: [['../ch04.html', '第4章 梯度'], ['../ch03.html', '第3章 噪声']],
+  situation: '我们要制作像阿米巴一样朝信号浓的方向爬行的探索机器人。除了目标信号源（右侧），起点附近还有一个较弱的诱饵信号源，所以目前机器人都在诱饵周围打转。请让 12 台机器人各运行 40 秒，使 80% 以上在 25 秒内到达目标。机器人会比较左右相距&#x27;测量间距&#x27;处的信号。',
+  env: [{ k: 's', label: '信号扩散范围', min: 1.8, max: 5, step: 0.1, v: 3, d: 1 },
+        { k: 'decoy', label: '诱饵信号强度（目标 = 1）', min: 0.3, max: 0.8, step: 0.05, v: 0.6 }],
+  dec: [{ k: 'sense', label: '追随信号', min: 0, max: 1, step: 0.05, v: 0.6 },
+        { k: 'hp', label: '左右测量间距', min: 0.1, max: 6, step: 0.1, v: 0.1, d: 1 }],
+  compute(v) {
+    const r = robotStats(v.sense, v.hp, v.s, v.decoy), ok = robotOK(r);
+    const W = 420, H = 240, X = x => 210 + x * 21, Y = y => 120 - y * 21;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="六台机器人的路径和两个信号源"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    for (const [b, a, c] of [[GOAL, 1, '#2e9d6a'], [DECOY, v.decoy, '#e2577f']]) for (const k of [3, 2, 1]) svg += `<circle cx="${X(b.x)}" cy="${Y(b.y)}" r="${(v.s * 21 * k * 0.55 * Math.sqrt(a)).toFixed(1)}" fill="${c}" opacity="${0.05 + 0.04 * (3 - k)}"/>`;
+    const cols = ['#2f7fb8', '#e0952f', '#8a6fd1', '#1b2430', '#0f9aa8', '#c2416b'];
+    r.paths.forEach((p, i) => { svg += `<polyline fill="none" stroke="${cols[i]}" stroke-width="1.4" opacity=".8" points="${p.path.map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}"/>`; });
+    svg += `<circle cx="${X(GOAL.x)}" cy="${Y(GOAL.y)}" r="7" fill="#2e9d6a"/><text x="${X(GOAL.x) - 14}" y="${Y(GOAL.y) + 22}" font-size="11" fill="#2e9d6a">目标</text>`;
+    svg += `<circle cx="${X(DECOY.x)}" cy="${Y(DECOY.y)}" r="6" fill="#e2577f"/><text x="${X(DECOY.x) - 12}" y="${Y(DECOY.y) - 12}" font-size="11" fill="#e2577f">诱饵</text>`;
+    svg += `<rect x="${X(-6) - 5}" y="${Y(-0.5) - 5}" width="10" height="10" fill="#1b2430"/><text x="${X(-6) - 20}" y="${Y(-0.5) + 22}" font-size="11" fill="#5b6878">起点</text></svg>`;
+    const hx = [], hr = [], hs = []; for (let h = 0.1; h <= 6.01; h += 0.5) { const q = robotStats(v.sense, h, v.s, v.decoy, 8); hx.push(h); hr.push(q.rate); hs.push(q.stuck); }
+    return {
+      res: { ...r, ok },
+      cards: [
+        { l: '到达目标（80% 以上）', v: f(100 * r.rate, 0) + '%', good: r.rate >= 0.8 },
+        { l: '平均到达时间（25 秒以下）', v: r.rate ? f(r.mean, 1) + '果' : '-', good: r.rate > 0 && r.mean <= 25 },
+        { l: '被诱饵困住的机器人', v: f(100 * r.stuck, 0) + '%', good: r.stuck < 0.2 },
+        { l: '既未到达也未被困（徘徊）', v: f(100 * (1 - r.rate - r.stuck), 0) + '%', good: 1 - r.rate - r.stuck < 0.2 },
+      ],
+      g1: svg, g1c: '结构：六台机器人 40 秒的路径。圆环表示信号扩散的范围。',
+      g2: chart({ xs: hx, series: [{ c: '#2e9d6a', y: hr }, { c: '#e2577f', y: hs }], xmin: 0.1, xmax: 6.1, ymin: 0, ymax: 1,
+        marks: [{ x: v.hp, y: r.rate, c: '#1b2430', t: '你的选择' }], xlabel: '左右测量间距', ylabel: '绿色到达比例 · 粉色被困比例（8 台机器人）' }),
+      g2c: '结果：随测量间距的变化。太近会被诱饵的小山困住，太远则会越过目标。',
+      talk: [
+        ['doctor', ok ? `${f(100 * r.rate, 0)}% 平均在 ${f(r.mean, 1)} 秒到达。由于测量范围宽，机器人越过了诱饵的小山，看到了大山。` : r.stuck >= 0.5 ? `${f(100 * r.stuck, 0)}% 被诱饵困住。在诱饵顶端左右相同，斜率变为 0。` : `到达率只有 ${f(100 * r.rate, 0)}%。看看路径图，机器人在哪里徘徊。`],
+        ['moa', `报告：追随 ${f(v.sense, 2)}，测量间距 ${f(v.hp, 1)} 时到达 ${f(100 * r.rate, 0)}%，被困 ${f(100 * r.stuck, 0)}%。`],
+        ['fly', v.hp >= 5 ? '间距拉得这么宽，不就是同时测量目标的左右两侧吗？目标上反而迷路了吧？' : '间距不是越短越精确吗？第4章不是用的 0.1 吗？'],
+        ['bot', v.sense >= 0.9 ? '只要严格按照信号前进，一定能到达！' : '把跟随强度设为 1 就能解决！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '快速到达目标', s: '到达率 80% 以上，平均用时 25 秒以下', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '陷阱观察：测得太远会直接越过', s: '把测量间隔放宽到 5.5 以上，几乎不会被诱饵困住（低于 20%），但到达率会降到 50% 以下，请观察这一点',
+      check: (v, r) => v.hp >= 5.5 && r.stuck < 0.2 && r.rate < 0.5 },
+    { t: '即使条件变化：信号扩散的范围不同时', s: '把扩散范围改为首次成功时的 1.5 倍以上（或 1/1.5 以下）后，再次满足第一个任务的条件',
+      check: (v, r, st) => !!st.m1 && (v.s >= st.m1.s * 1.5 - 1e-9 || v.s <= st.m1.s / 1.5 + 1e-9) && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { culture: CULTURE, studio: STUDIO, robot: ROBOT };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || CULTURE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>环境条件（绿色）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>我的决定（蓝色）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">任务</h2><ul class="missions" id="ms"></ul>
+  <p class="back">回看学过的地方：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>直接移动数值后，判定就会开始。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'culture'); const S = SCENES[id] || CULTURE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

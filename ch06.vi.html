@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc M-Robo)">
+<meta name="description" content="Quyết định kích thước hai con amip sau khi tách. Thể tích (lượng chất) của chúng phải bằng nhau.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 6 Chia đôi thì bán kính có còn một nửa không — Căn bậc ba">
+<meta property="og:description" content="Quyết định kích thước hai con amip sau khi tách. Thể tích (lượng chất) của chúng phải bằng nhau.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "반으로 나누면 반지름은 반일까 — 세제곱근", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["세제곱근", "부피 보존", "겉넓이와 부피의 비"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip">
+<meta name="dc.title" content="Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán amoeba · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang chủ</a><a href="ch01.html">1 Trường khoảng cách</a><a href="ch02.html">2 Chia đôi</a><a href="ch03.html">3 Nhiễu</a><a href="ch04.html">4 Độ dốc</a><a href="ch05.html">5 Ngưỡng phân chia</a><a href="ch06.html" class=on>6 Căn bậc ba</a><a href="ch07.html">7 Gấp đôi</a><a href="practice/">Bài luyện cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán amip · Chương 6</div>
+<h1>Chia đôi thì bán kính có phải là một nửa không — căn bậc ba</h1>
+<figure class="hero"><img src="img/preview_split.webp" alt="Một con amip đang tách thành hai khối. Nhân cũng đã chia đôi và có eo mỏng ở giữa." width="1200" height="675"><figcaption>Một con amip đang tách thành hai khối. Nhân cũng đã chia đôi và có eo mỏng ở giữa.</figcaption></figure>
+
+<div class="three">
+  <h3>Nếu bạn mới đến — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Quyết định kích thước hai con amip sau khi tách. Thể tích (lượng chất) của mỗi con phải bằng một nửa.</li><li><b>Vì sao quan trọng:</b> Nếu bán kính giảm còn một nửa, lượng khối mỗi bên còn 1/8, cộng hai bên chỉ còn 1/4, nghĩa là mất 3/4 khối lượng.</li><li><b>Ngoài hiện trường:</b> Cắt bánh chia đều, định cỡ viên thuốc, tính kích thước giọt mưa khi vỡ đều dùng nguyên lý này.</li></ol>
+  <p class="note">Không cần biết công thức hay Python vẫn đọc được. Đoạn code Python nằm trong hộp mở rộng ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Trường khoảng cách</span><i>→</i><span class="">2 Chia đôi</span><i>→</i><span class="">3 Nhiễu</span><i>→</i><span class="">4 Độ dốc</span><i>→</i><span class="">5 Ngưỡng phân chia</span><i>→</i><span class="on">6 Căn bậc ba</span><i>→</i><span class="">7 Gấp đôi</span></div>
+</div>
+<nav class="jump" aria-label="Đi nhanh trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>AbaBot, một amip bán kính 1 tách thành hai thì bán kính của một con là bao nhiêu?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>0.5! Vì chia đôi mà.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Moa nghĩ sao?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Bán kính một nửa thì quả bóng nhỏ đi nhiều lắm nhỉ. Nhưng chia đôi quả bóng nước thì đâu có nhỏ đến thế.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Dù amip tách ra, chất tạo nên cơ thể không biến mất. Cộng lượng chất hai con con lại phải bằng con mẹ.</p>
+      <p><b>Giới hạn của cách trước</b> — Bán kính là độ dài, còn lượng chất là thể tích, tức độ dài nhân ba lần. Chia độ dài đôi thì thể tích còn 1/2 × 1/2 × 1/2 = 1/8.</p>
+      <p><b>Cách giải</b> — Chia đôi thể tích. Nhân bán kính với 1/∛2 = 0.794, tức là số mà khi nhân ba lần thì ra 1/2.</p>
+      <div class="easy"><b>Nói đơn giản</b> Giống như rót một chai nước ngọt vào hai ly: không phải chiều cao ly bằng nửa chai, mà là lượng nước trong mỗi ly bằng nhau.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý ngại công thức toán đang hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> ∛ Đây là căn bậc ba đúng không? Sao lại phải là lũy thừa ba?</div></div>
+      <p class="school">Học toán ở trường: thể tích hình cầu 4/3πr³, căn bậc ba, tỉ số đồng dạng và tỉ số thể tích</p>
+      <div class="formula">Thể tích V = (4/3) π r³<br>Thể tích con = V ÷ 2  →  r_con³ = r³ ÷ 2  →  r_con = r ÷ ∛2 ≈ 0.794 × r</div>
+      <table class="parts"><tr><th>Ký hiệu</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>r³</b></td><td>Bán kính nhân ba lần. Thể tích tỉ lệ với đại lượng này</td></tr><tr><td><b>∛2</b></td><td>Số mà nhân ba lần thì ra 2 = 1.26</td></tr><tr><td><b>0.794</b></td><td>1 ÷ 1.26. Bán kính con bằng 79.4% bán kính mẹ</td></tr><tr><td><b>Diện tích bề mặt ∝ r²</b></td><td>Diện tích màng tỉ lệ với bình phương bán kính</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Bán kính con = 1 ÷ ∛2 = <b>0.794</b> (bán kính chỉ giảm 21%)</li><li>Kiểm tra: 0.794³ = 0.5 → tổng hai con = <b>1.0</b> (lượng chất giữ nguyên)</li><li>Nếu bán kính là 0.5 thì 0.5³ × 2 = <b>0.25</b> → mất 3/4 lượng chất</li><li>Diện tích bề mặt: 2 × 0.794² = <b>1.26</b> lần → màng tăng 26%. Vì vậy trước khi tách phải tạo thêm nguyên liệu màng</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> Vậy chia đều một lượng thì bán kính giảm ít hơn mình nghĩ. Đổi lại diện tích bề mặt tăng nhỉ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Có thể dừng ở đây một chút. Các phép tính trên sẽ xuất hiện lại đúng với các giá trị ở bảng thí nghiệm và đoạn code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 260" role="img" aria-label="Hình so sánh đường tròn lớn bán kính 1, hai đường tròn bán kính 0.794 (lượng chất bằng nhau), và hai đường tròn bán kính 0.5 (lượng chất còn 1/4) đặt cạnh nhau">
+<rect width="860" height="260" fill="#fff"/>
+<circle cx="120" cy="120" r="80" fill="#d8ecf8" stroke="#2f7fb8" stroke-width="3"/><circle cx="120" cy="120" r="6" fill="#e0952f"/>
+<text x="70" y="230" font-size="14" fill="#5b6878">Mẹ r = 1</text>
+<text x="235" y="128" font-size="26" fill="#9aa8b6">→</text>
+<circle cx="345" cy="120" r="63.5" fill="#e6f7ef" stroke="#2e9d6a" stroke-width="3"/><circle cx="480" cy="120" r="63.5" fill="#e6f7ef" stroke="#2e9d6a" stroke-width="3"/>
+<text x="330" y="230" font-size="14" fill="#2e9d6a">Con r = 0.794 × 2 → lượng giữ nguyên</text>
+<circle cx="650" cy="120" r="40" fill="#fbe1e8" stroke="#e2577f" stroke-width="3" stroke-dasharray="6 4"/><circle cx="750" cy="120" r="40" fill="#fbe1e8" stroke="#e2577f" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="610" y="230" font-size="14" fill="#e2577f">r = 0.5 × 2 → lượng còn 1/4 (đáp án sai)</text>
+</svg><figcaption>Chia đôi thể tích thì bán kính còn 0.794 lần. Chia đôi bán kính thì mất 3/4 lượng chất.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Thử kéo tay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Hãy nhấn nút &#x27;chia đôi bán kính&#x27; để thử. Chia mấy lần thì con amip biến mất?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Chia đôi thì công bằng. Không vấn đề gì!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Nhìn biểu đồ cột &#x27;tổng lượng chất&#x27; đi. Mỗi lần chia là còn 1/4.</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Chia ba lần là tổng còn 1/64 rồi. Còn chia theo 0.794 thì chia bao nhiêu lần tổng lượng vẫn giữ nguyên.</div></div></div>
+  <div id="anim" data-hint="나누기 단추를 눌러 보세요. 오른쪽 막대가 전체 몸의 양과 막의 넓이입니다." data-alt="반으로 나누면 반지름은 반일까 — 세제곱근 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?cycle=8">Thử đổi giá trị này trong sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại video 15 giây <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 6: câu hỏi, màn hình thí nghiệm, ba chữ số trên phụ đề"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Một chiếc pizza (đường kính 30 cm) nếu làm thành hai chiếc có cùng lượng bánh thì đường kính không phải 15 cm mà khoảng 21 cm. Vì diện tích là (nhân hai lần) nên chia cho √2. Nếu là hình cầu thì nhân ba lần nên chia cho ∛2.</p></div><div><h3>Ngoài thực tế</h3><p>Các công ty dược khi chia hạt thuốc thì tính theo thể tích, còn khí tượng học đo kích thước giọt mưa khi vỡ theo nguyên lý tương tự. Sinh học tế bào giải thích rằng tỉ lệ &#x27;diện tích bề mặt ÷ thể tích&#x27; quyết định giới hạn kích thước tế bào.</p></div></div>
+  <div class="limit"><h3>Giới hạn của cách này — ở đây ta làm đơn giản</h3><p>Amip thật thì dẹt, hình dạng luôn thay đổi, không phải hình cầu. Ở đây ta coi như hình cầu và chỉ dùng thể tích ∝ r³. Ngoài ra động cơ làm thể tích tăng đều trong một chu kỳ để bán kính từ 0.794 lớn lại thành 1 (tuổi 6 giây thì ∛0.75 = 0.909).</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm chứng cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép lại đúng phép tính của chương này. Kèm theo là kết quả in ra và hình vẽ thực tế.</p>
+  <details class="fold"><summary>Nhìn mã Python trong giáo án (không cần hiểu) <span class="sub">python/ch06_cuberoot.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>2 ** (-1 / 3)</code></td><td>1 ÷ ∛2 = 0.794</td></tr><tr><td><code>2 * k * k</code></td><td>Tổng diện tích bề mặt hai con (tỉ lệ với bình phương bán kính)</td></tr><tr><td><code>(0.5 + 0.5 * t / 12) ** (1 / 3)</code></td><td>Bán kính khi thể tích lớn từ một nửa đến 1</td></tr></table>
+    <pre class="code"><code># Chương 6 Căn bậc ba — chia thể tích (∝ r³) làm đôi thì bán kính còn 1/∛2 = 0.794 lần
+# Chạy: python ch06_cuberoot.py  →  ch06_cuberoot.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+k = 2 ** (-1 / 3)
+print(f&quot;Bán kính con = 1 ÷ ∛2 = {k:.4f}&quot;)
+print(f&quot;Kiểm tra: thể tích con {k**3:.4f} × 2 = {2*k**3:.4f} (thể tích gốc 1)&quot;)
+print(f&quot;Diện tích bề mặt: tổng hai con = 2 × {k:.3f}² = {2*k*k:.3f} lần → bề mặt tăng {100*(2*k*k-1):.0f}%&quot;)
+print(f&quot;Nếu bán kính giảm một nửa (0.5) thì thể tích = 0.5³ × 2 = {2*0.5**3:.2f} → mất 3/4&quot;)
+for age in (0, 6, 12):
+    print(f&quot;Đang lớn: tuổi {age} giây (một chu kỳ 12 giây) → bán kính = ∛(0.5 + 0.5 × {age}/12) = {(0.5 + 0.5 * age / 12) ** (1/3):.3f}&quot;)
+
+gens = np.arange(0, 7)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+a1.plot(gens, k ** gens, &quot;o-&quot;, color=&quot;#2f7fb8&quot;, label=&quot;radius of one cell&quot;)
+a1.plot(gens, (k ** gens) ** 3, &quot;s-&quot;, color=&quot;#e0952f&quot;, label=&quot;volume of one cell&quot;)
+a1.plot(gens, 2 ** gens * (k ** gens) ** 2, &quot;^-&quot;, color=&quot;#e2577f&quot;, label=&quot;total surface of all cells&quot;)
+a1.set_xlabel(&quot;splits without growing&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Halving the volume, not the radius&quot;)
+t = np.linspace(0, 12, 200)
+a2.plot(t, (0.5 + 0.5 * t / 12) ** (1 / 3), color=&quot;#2f7fb8&quot;, label=&quot;radius&quot;)
+a2.plot(t, 0.5 + 0.5 * t / 12, color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;volume&quot;)
+a2.set_xlabel(&quot;age (s), one cycle = 12 s&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Growing back between splits&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_cuberoot.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">Bán kính con = 1 ÷ ∛2 = 0.7937
+Kiểm tra: thể tích con 0.5000 × 2 = 1.0000 (thể tích gốc 1)
+Diện tích bề mặt: tổng hai con = 2 × 0.794² = 1.260 lần → bề mặt tăng 26%
+Nếu bán kính giảm một nửa (0.5) thì thể tích = 0.5³ × 2 = 0.25 → mất 3/4
+Đang lớn: tuổi 0 giây (một chu kỳ 12 giây) → bán kính = ∛(0.5 + 0.5 × 0/12) = 0.794
+Đang lớn: tuổi 6 giây (một chu kỳ 12 giây) → bán kính = ∛(0.5 + 0.5 × 6/12) = 0.909
+Đang lớn: tuổi 12 giây (một chu kỳ 12 giây) → bán kính = ∛(0.5 + 0.5 × 12/12) = 1.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch06_cuberoot.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch06_cuberoot.webp" alt="Chia đôi thì bán kính có phải là một nửa không — căn bậc ba: đồ thị kết quả chạy Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch06_cuberoot.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Muốn AI viết đoạn code này thì hỏi thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI viết code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) tính &#x27;kích thước khi tế bào tách làm đôi&#x27;.
+- Thể tích tế bào hình cầu tỉ lệ với lũy thừa ba của bán kính. Bán kính con khi chia đôi thể tích = 1 ÷ 2^(1/3), in đến 4 chữ số thập phân.
+- In xem thể tích con × 2 có bằng 1 không, và diện tích bề mặt tổng hai con (2 × bán kính²) gấp bao nhiêu lần.
+- In lượng chất còn lại khi bán kính giảm còn 0.5.
+- Sau khi tách, trong 12 giây thể tích tăng đều từ 0.5 đến 1; in bán kính ở tuổi 0, 6, 12 giây.
+- Bên trái: bán kính và thể tích của một tế bào khi chia 0~6 lần không lớn lại, và tổng diện tích bề mặt. Bên phải: bán kính và thể tích trong 12 giây.
+- Chữ trong đồ thị viết bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — với code AI viết, hãy kiểm tra những điều này trước</h3><ol><li>Bạn kiểm tra xem bán kính con có đặt là 0.5 không — nếu vậy thì lượng khối chỉ còn 1/4. Hãy xem có đúng là 0.7937 không.</li><li>Nếu tính bằng bình phương bán kính (diện tích) thì ra 1/√2 = 0.707 — đó là trường hợp của đĩa phẳng, không phải hình cầu.</li><li>Kiểm tra xem khi đang lớn có tăng bán kính &#x27;đều&#x27; (đường thẳng từ 0.794 đến 1) làm thể tích không tăng đều không. Xem tuổi 6 giây có ra 0.909 không.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các kiểu lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 세 번 곱해서 1/2이 되는 수, 1 ÷ ∛2 = 0.794입니다." data-wrong="0.5를 세 번 곱하면 0.125라 너무 작아요. 세 번 곱해서 0.5가 되는 수를 찾아보세요."><b>Câu hỏi 1. Một amip hình cầu bán kính 1 chia đôi lượng chất, bán kính của mỗi con là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="0">0.707</button><button class="opt" data-ok="1">0.794</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2 × 0.794² = 1.26배라, 나뉘기 전에 막 재료가 26% 더 있어야 합니다." data-wrong="겉넓이는 반지름의 제곱에 비례해요. 0.794²을 두 배 해 보세요."><b>Câu hỏi 2. Tổng màng (diện tích bề mặt) của hai con so với mẹ gấp bao nhiêu lần?</b><div class="opts"><button class="opt" data-ok="0">1 lần</button><button class="opt" data-ok="1">1.26 lần</button><button class="opt" data-ok="0">2 lần</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 두 번 곱해서 1/2이 되는 수, 1 ÷ √2 = 0.707입니다. 몇 번 곱하느냐(차원)에 따라 답이 달라집니다." data-wrong="원판은 두 번 곱하니 √2로 나눕니다."><b>Câu hỏi 3. Chia một đĩa phẳng (diện tích ∝ r²) sao cho diện tích còn một nửa thì bán kính là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.5 lần</button><button class="opt" data-ok="1">0.707 lần</button><button class="opt" data-ok="0">0.794 lần</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã định kích thước một con. Giờ nếu lặp lại việc này thì số lượng amip sẽ tăng thế nào? Ta sang chương cuối.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Học thêm — đọc cùng sẽ tốt</h2><ul class="refs-ch"><li><a href="index.html#refs">Danh mục học thêm của cả phần này</a> · <a href="https://adminmrobo.github.io/">Toàn bộ giải thích tại adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch05.html"><small>← Chương trước</small>Chương 5 Ngưỡng phân chia</a><a class="next" href="ch07.html"><small>Chương tiếp →</small>Chương 7 Gấp đôi</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Căn bậc ba</dt><dd>Số mà nhân ba lần thì ra số đã cho. ∛2 ≈ 1.26</dd><dt>Bảo toàn thể tích</dt><dd>Dù tách ra, tổng lượng chất vẫn giữ nguyên</dd><dt>Tỉ lệ diện tích bề mặt và thể tích</dt><dd>Chia càng nhỏ thì màng càng lớn so với lượng chất</dd></dl>
+  <p class="kicker">Có thể lấy toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">gói tải trên trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "vi": "Độ dốc"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch06", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 반으로 나누면 반지름은 반일까 — 세제곱근 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/norm"},{"@id":"lab:metric/r2"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 6 Chia đôi thì bán kính có phải là một nửa không — căn bậc ba · Phòng thí nghiệm toán amip", "number": "06", "series": "Phòng thí nghiệm toán amoeba · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/norm", "lab:metric/r2", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 반으로 나누면 반지름은 반일까 — 세제곱근 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "6장 반으로 나누면 반지름은 반일까 — 세제곱근 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 6장 반으로 나누면 반지름은 반일까 — 세제곱근 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["vi"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT Image · Engine <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

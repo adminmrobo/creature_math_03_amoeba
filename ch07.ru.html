@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_03_amoeba_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 7. Пока одна амёба заполнит тарелку — экспоненциальный рост и логарифм · Лаборатория математики амёб</title>
+<meta name="author" content="Ан Сансон (генеральный директор M-Robo)">
+<meta name="description" content="Вычисляем, через сколько секунд и сколько амёб будет, если каждая делится на две каждые 12 секунд.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 7. Сколько времени одной амёбе нужно, чтобы заполнить блюдо — экспоненциальный рост и логарифм">
+<meta property="og:description" content="Вычисляем, через сколько секунд и сколько амёб будет, если каждая делится на две каждые 12 секунд.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_03_amoeba/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "한 마리가 접시를 채우기까지 — 지수 성장과 로그", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "아메바 수학 연구실"}, "teaches": ["지수 성장", "로그", "두 배 시간"], "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 7. Пока одна амёба заполнит тарелку — экспоненциальный рост и логарифм · Лаборатория математики амёб">
+<meta name="dc.title" content="Глава 7. Пока одна амёба заполнит тарелку — экспоненциальный рост и логарифм · Лаборатория математики амёб">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики амёб · creature_math_03_amoeba">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Главная</a><a href="ch01.html">1. Поле расстояний</a><a href="ch02.html">2. Бисекция</a><a href="ch03.html">3. Шум</a><a href="ch04.html">4. Градиент</a><a href="ch05.html">5. Порог деления</a><a href="ch06.html">6. Кубический корень</a><a href="ch07.html" class=on>7. Удвоение</a><a href="practice/">Финальная практика</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики амёб · глава 7</div>
+<h1>Пока одна амёба заполнит тарелку — экспоненциальный рост и логарифм</h1>
+<figure class="hero"><img src="img/scene_04_doubling_trays.webp" alt="На белом лабораторном столе в четырёх чашках амёба-бот размножается: один, два, четыре, восемь, и каждый становится немного меньше. АбаБот бежит, Дрозофила хватается за голову, Моа улыбается и подаёт пустую пятую чашку." width="1200" height="675"><figcaption>На белом лабораторном столе в четырёх чашках амёба-бот размножается: один, два, четыре, восемь, и каждый становится немного меньше. АбаБот бежит, Дрозофила хватается за голову, Моа улыбается и подаёт пустую пятую чашку.</figcaption></figure>
+
+<div class="three">
+  <h3>Если вы в первый раз — эта глава в 3 строках</h3>
+  <ol><li><b>Что считаем:</b> через сколько секунд сколько амёб появится, если каждые 12 секунд каждая делится надвое.</li><li><b>Почему важно:</b> удвоение сначала медленное, а в конце внезапно взрывается. На глаз оценивать всегда ошибаются.</li><li><b>На производстве:</b> банковские сложные проценты, выращивание бактерий, число копий файла и прогноз производительности чипов используют одну и ту же математику.</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Python-код — в свёрнутом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Поле расстояний</span><i>→</i><span class="">2 Деление пополам</span><i>→</i><span class="">3 Шум</span><i>→</i><span class="">4 Градиент</span><i>→</i><span class="">5 Порог деления</span><i>→</i><span class="">6 Кубический корень</span><i>→</i><span class="on">7 Удвоение</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>АбаБот, если амёба, удваивающаяся каждые 12 секунд, заполнила половину чашки за 72 секунды, сколько секунд понадобится, чтобы заполнить её всю?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Через 72 секунды — половина пути, значит, целиком займёт 144 секунды!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>Ты же говорил, что вдвое больше. Тогда достаточно один раз поделиться пополам.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Дрозофила права: ответ — 84 секунды. Сегодня разбираем математику этого «удвоения».</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Зачем нужен этот метод</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Ситуация</b> — амёба удваивает число каждый цикл. Чтобы подготовить чашку, нужно знать, сколько будет через время и сколько времени уйдёт на заданное число.</p>
+      <p><b>Ограничение прежнего способа</b> — если думать «каждые 12 секунд прибавляется по одной», то через 72 секунды получим 7, но на самом деле будет 64.</p>
+      <p><b>Решение</b> — число = начальное × 2^(время ÷ период). Обратную задачу «сколько раз надо делиться» решаем логарифмом (log₂).</p>
+      <div class="easy"><b>Проще говоря</b> — каждый раз, когда сгибаешь лист бумаги пополам, толщина удваивается; после десяти сгибов получается 1024 слоя.</div>
+    </div>
+    <div class="box math">
+      <h3>Ассистент, который не любит формулы, спрашивает за всех</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> Я впервые вижу log₂. Какая связь с 2^t?</div></div>
+      <p class="school">Из школьной математики: показательная функция 2^x и обратная ей логарифмическая log₂x</p>
+      <div class="formula">N(t) = N₀ × 2^(t ÷ T)<br>Сколько раз делится = log₂(N ÷ N₀),   время = T × log₂(N ÷ N₀)</div>
+      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>N₀</b></td><td>Начальное число (здесь 1 амёба)</td></tr><tr><td><b>T</b></td><td>Время удвоения (по умолчанию в песочнице 12 с)</td></tr><tr><td><b>2^(t÷T)</b></td><td>Умножаем на 2 столько раз, сколько было делений</td></tr><tr><td><b>log₂ N</b></td><td>Сколько раз умножить 2, чтобы получить N. log₂64 = 6</td></tr></table>
+      <h3 style="margin-top:12px">Попробуем на числах</h3>
+      <ul class="calc"><li>t = 36 с → 2^(36 ÷ 12) = 2³ = <b>8</b> амёб</li><li>64 амёбы → log₂64 = <b>6</b> делений → 6 × 12 = <b>72</b> с</li><li>1000 амёб → log₂1000 = <b>9.97</b> делений → около 120 с</li><li>Предел чашки 64 амёбы: симуляция — 8 амёб на 45 с, остановка на 64 амёбах на 90 с</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> 2^x — это «сколько делений прошло → сколько амёб», а log₂ — «сколько амёб → сколько делений». Они обратны друг другу.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно и остановиться. Числа выше те же, что на панели опыта и в Python-коде ниже.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 270" role="img" aria-label="Два графика: точки 1, 2, 4, 8, 16 амёб — на обычной шкале кривая уходит вверх, на логарифмической — прямая линия">
+<rect width="860" height="270" fill="#fff"/>
+<g fill="#2e9d6a"><circle cx="40" cy="60" r="9"/>
+<circle cx="100" cy="52" r="7"/><circle cx="100" cy="70" r="7"/>
+<circle cx="160" cy="48" r="6"/><circle cx="174" cy="48" r="6"/><circle cx="160" cy="64" r="6"/><circle cx="174" cy="64" r="6"/>
+<g transform="translate(225 40)"><circle cx="0" cy="0" r="5"/><circle cx="12" cy="0" r="5"/><circle cx="24" cy="0" r="5"/><circle cx="36" cy="0" r="5"/><circle cx="0" cy="13" r="5"/><circle cx="12" cy="13" r="5"/><circle cx="24" cy="13" r="5"/><circle cx="36" cy="13" r="5"/></g></g>
+<text x="30" y="105" font-size="13" fill="#5b6878">0 с — 1 · 12 с — 2 · 24 с — 4 · 36 с — 8</text>
+<line x1="330" y1="230" x2="560" y2="230" stroke="#c9d3dd"/><line x1="330" y1="40" x2="330" y2="230" stroke="#c9d3dd"/>
+<path d="M330 228 C430 226 490 215 520 170 C540 135 550 80 556 40" fill="none" stroke="#e0952f" stroke-width="3"/>
+<text x="340" y="255" font-size="13" fill="#5b6878">Обычная шкала: в конце взлёт</text>
+<line x1="610" y1="230" x2="840" y2="230" stroke="#c9d3dd"/><line x1="610" y1="40" x2="610" y2="230" stroke="#c9d3dd"/>
+<line x1="610" y1="228" x2="836" y2="46" stroke="#2f7fb8" stroke-width="3"/>
+<g font-size="11" fill="#5b6878"><text x="590" y="230">1</text><text x="590" y="168">4</text><text x="586" y="107">16</text><text x="586" y="50">64</text></g>
+<text x="620" y="255" font-size="13" fill="#5b6878">Логарифмическая шкала (1, 4, 16, 64): прямая линия</text>
+</svg><figcaption>Когда число удваивается, на обычной шкале график загибается вверх, а на логарифмической, где 1·2·4·8 расположены с равным шагом, получается прямая линия.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Поиграем сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Задайте период 12 с и включайте и выключайте «логарифмическую шкалу». Как меняется форма графика?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Настоящая — обычная шкала. Логарифмическая шкала обманывает форму!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>Это те же числа, измеренные другой линейкой. Если на логарифмической шкале прямая — значит, «удваивается с постоянным шагом».</div></div><div class="say "><img src="img/cast/sia.png" alt="Сия" width="52" height="52"><div class="b"><span class="who">Сия</span>Когда доходим до предела чашки, на логарифмической шкале линия тоже ложится. Ведь удвоение больше не происходит.</div></div></div>
+  <div id="anim" data-hint="주기와 접시 한도를 바꿔 보세요. 아래 점들이 실제로 나뉘고, 그래프가 함께 그려집니다." data-alt="한 마리가 접시를 채우기까지 — 지수 성장과 로그 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=8">Попробовать менять эти значения в 3D-песочнице →</a>
+  <details class="fold"><summary>Посмотреть с короткого 15-секундного ролика <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="15-секундный ролик главы 7: вопрос, экран эксперимента и три цифровых субтитра"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значат эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>«Правило 72»: вклад под 6% годовых удваивается за 72 ÷ 6 = 12 лет. Зная только время удвоения, можно прикинуть экспоненциальный рост.</p></div><div><h3>На практике</h3><p>Лаборатории микробиологии рисуют число клеток в чашке на логарифмической шкале и по наклону прямого участка измеряют время удвоения. В полупроводниковой отрасли «закон Мура», а также прогнозы просмотров вирусного контента строятся на таком же графике.</p></div></div>
+  <div class="limit"><h3>Ограничения этого метода — здесь всё упрощено</h3><p>На практике, когда не хватает пищи и места, деление замедляется, и кривая становится S-образной (логистический рост). В песочнице для простоты сделано «на 64 амёбах остановка». Кроме того, у каждой амёбы разное везение с пищей, поэтому моменты деления немного расходятся, и ступеньки постепенно сглаживаются. Настоящая амёба (Amoeba proteus) делится за день-два. 12 секунд — упрощённое значение для удобства.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверим то же значение на Python</h2>
+  <p>Код ниже повторяет расчёты этой главы. Вывод и картинка — те, что реально получены при запуске.</p>
+  <details class="fold"><summary>Смотрим на Python-код из учебника (знать его необязательно) <span class="sub">python/ch07_doubling.py</span></summary><div class="in">
+    <table class="parts"><tr><th>строка кода</th><th>смысл</th></tr><tr><td><code>2 ** (t / T)</code></td><td>Число через t секунд = 2, умноженная на себя (t ÷ 12) раз</td></tr><tr><td><code>np.log2(64)</code></td><td>Сколько раз надо умножить 2, чтобы получить 64 = 6</td></tr><tr><td><code>ax.set_yscale(&#x27;log&#x27;, base=2)</code></td><td>По вертикали 1, 2, 4, 8… с равным шагом</td></tr></table>
+    <pre class="code"><code># Глава 7: удвоение — N = N0 × 2^(t/T). Сколько раз надо делиться, обратно считаем через log₂.
+# Запуск: python ch07_doubling.py  →  ch07_doubling.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+T = 12.0
+for t in (12, 36, 60):
+    print(f&quot;t = {t} с: 2^({t}/12) = {2 ** (t / T):.0f} амёб&quot;)
+n = np.log2(64)
+print(f&quot;Чтобы стало 64 амёбы, log₂64 = {n:.0f} делений → {n*T:.0f} с&quot;)
+print(f&quot;1000 амёб: log₂1000 = {np.log2(1000):.2f} делений → {np.log2(1000)*T:.0f} с&quot;)
+
+# Как движок: одна исходная клетка, после деления у двух дочерних возраст 0. Поедая пищу, растёт чуть быстрее → постепенно расходятся
+def sim(cap=64, seconds=90, dt=1/30, split=3.0, seed=4):
+    rng = np.random.default_rng(seed)
+    ages, splitting, out = [T * 0.0], [None], []
+    for i in range(int(seconds / dt)):
+        new_a, new_s = [], []
+        for a, s in zip(ages, splitting):
+            if s is not None:
+                s += dt / split
+                if s &gt;= 1: new_a += [0.0, 0.0]; new_s += [None, None]; continue
+                new_a.append(a); new_s.append(s); continue
+            a += dt * (1 + 0.15 * rng.random())                       # Зависит от везения с пищей, поэтому немного разный рост
+            if a &gt;= T and len(ages) &lt; cap: s = 0.0
+            new_a.append(a); new_s.append(s)
+        ages, splitting = new_a, new_s
+        out.append(len(ages))
+    return np.arange(len(out)) * dt, np.array(out)
+t, N = sim()
+print(f&quot;Симуляция: на 45 с {N[int(45*30)]} амёб, на 90 с {N[-1]} амёб (предел чашки 64)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+tt = np.linspace(0, 90, 300)
+for ax, log in ((a1, False), (a2, True)):
+    ax.plot(tt, np.minimum(64, 2 ** (tt / T)), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;2^(t/T), stopped at 64&quot;)
+    ax.step(t, N, color=&quot;#2f7fb8&quot;, where=&quot;post&quot;, label=&quot;simulation&quot;)
+    if log: ax.set_yscale(&quot;log&quot;, base=2)
+    ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;Count: slow, then suddenly fast&quot;); a2.set_title(&quot;Same, log scale: a straight line&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_doubling.png&quot;)
+</code></pre>
+    <h3>Вывод, который появится при запуске</h3>
+    <div class="out">t = 12 с: 2^(12/12) = 2 амёбы
+t = 36 с: 2^(36/12) = 8 амёб
+t = 60 с: 2^(60/12) = 32 амёбы
+Чтобы стало 64 амёбы, log₂64 = 6 делений → 72 с
+1000 амёб: log₂1000 = 9.97 делений → 120 с
+Симуляция: на 45 с 8 амёб, на 90 с 64 амёбы (предел чашки 64)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_03_amoeba/blob/main/python/notebooks/ch07_doubling.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch07_doubling.webp" alt="От одной до заполнения чашки — показательный рост и логарифм. График, полученный при запуске Python" loading="lazy"><figcaption class="kicker">Результат запуска python/ch07_doubling.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Как попросить ИИ написать этот код</h2>
+  <div class="prompt"><h3>Промпт для создания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на numpy и matplotlib, который вычисляет и рисует число клеток, удваивающихся каждые 12 секунд.
+- N(t) = 2^(t ÷ 12). Вывести число при t = 12, 36, 60 с.
+- Вывести, сколько делений (log₂) и сколько секунд нужно, чтобы получить 64 и 1000 амёб.
+- Симуляция: у каждой клетки есть возраст; каждые 1/30 с возраст увеличивается на 1/30 × (1 + 0.15 × случайное от 0 до 1) (везение с пищей).
+  Когда возраст достигает 12, клетка за 3 с делится на две с возрастом 0. Предел чашки — 64 амёбы.
+  Запустить на 90 с и вывести число на 45 с и 90 с.
+- Слева: обычная шкала, справа: логарифмическая шкала (основание 2) — наложить теоретическую кривую (остановка на 64) и ступеньки симуляции.
+- Подписи на графиках — по-английски.</pre></div>
+  <div class="aicheck"><h3>Проверка ответа ИИ — сначала проверьте код, который написал ИИ, по этим пунктам</h3><ol><li>Вместо 2^(t ÷ 12) посчитайте по сложению, например 1 + t ÷ 12, и проверьте, получится ли 4 амёбы на 36 с — должно быть 8.</li><li>Не забыли ли вы период 12 и записали 2^t — если на 36 с получилось 68.7 миллиарда, это и есть ошибка.</li><li>Проверьте, что без предела чашки симуляция растёт бесконечно и не останавливается (или тормозит).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохраните код ИИ как <code>ai.py</code> и сверьте эталонные значения через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Вопросы для проверки</h2>
+  <div class="quiz" data-right="맞아요. 2를 6번 곱하면 64이니(log₂64 = 6), 12초 × 6 = 72초입니다." data-wrong="한 번에 두 배씩이에요. 1 → 2 → 4 → 8 → 16 → 32 → 64, 몇 번 나뉘었는지 세어 보세요."><b>Вопрос 1. Сколько времени нужно, чтобы одна амёба, удваивающаяся каждые 12 секунд, стала 64?</b><div class="opts"><button class="opt" data-ok="0">64 × 12 = 768 с</button><button class="opt" data-ok="1">6 × 12 = 72 с</button><button class="opt" data-ok="0">64 ÷ 12 ≈ 5 с</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 36 ÷ 12 = 3번 나뉘어 2³ = 8마리입니다." data-wrong="36초 동안 몇 번 나뉘었는지(36 ÷ 12) 세고, 그만큼 2를 곱해 보세요."><b>Вопрос 2. Если в песочнице начать с 1 амёбы, сколько их будет через 36 секунд теоретически? (время удвоения 12 с)</b><div class="opts"><button class="opt" data-ok="0">3 амёбы</button><button class="opt" data-ok="0">4 амёбы</button><button class="opt" data-ok="1">8 амёб</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1, 2, 4, 8을 같은 간격으로 놓았으니, 같은 시간마다 한 칸씩 오르면 두 배씩입니다." data-wrong="로그 눈금은 1→2, 2→4가 같은 간격이에요."><b>Вопрос 3. Что означает прямая линия на графике с логарифмической шкалой?</b><div class="opts"><button class="opt" data-ok="0">Число прибавляется на одно и то же значение</button><button class="opt" data-ok="1">Число увеличивается в одно и то же количество раз за равные промежутки времени</button><button class="opt" data-ok="0">Число уменьшается</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Рабочий лист для печати (3 вопроса · таблица эксперимента · таблица проверки результата ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Мы прошли все семь глав. Тело — расстоянием до поверхности, контур — бисекцией, ложноножки — шумом, поиск пищи — градиентом, деление — порогом и кубическим корнем, рост — экспонентой. Теперь попробуйте решить задачи сами в тренировочной тетради.</div></div></div>
+</section>
+
+<section class="step" id="refs"><h2>Дополнительное чтение — полезные статьи</h2><ul class="refs-ch"><li><a href="https://adminmrobo.github.io/graph_theory_lab/appendix_curvature.html">Приложение по теории графов · почему дерево любит седловину</a> — каждое разветвление на два даёт 2ⁿ на n-м шаге. Это то же дерево, что и чашка с удвоением из главы 7.</li><li><a href="https://adminmrobo.github.io/fintech_data_analysis/hands_on_01.html">Лаборатория финтех-данных · Практический анализ #01</a> — если рисовать курс акций на логарифмической шкале, «во сколько раз» выглядит как одинаковые промежутки. То же, что логарифмическая шкала в графике числа из главы 7.</li><li><a href="index.html#refs">Полный список дополнительного чтения по этому выпуску</a> · <a href="https://adminmrobo.github.io/">полные разборы на adminmrobo.github.io</a></li></ul></section>
+
+<div class="pager"><a href="ch06.html"><small>← Предыдущая глава</small>Глава 6. Кубический корень</a><a class="next" href="practice/"><small>Последняя глава →</small>Тренировочная тетрадь</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Показательный рост</dt><dd>Рост, при котором число увеличивается в одно и то же количество раз за равные промежутки времени. N = N₀ × 2^(t/T)</dd><dt>Логарифм</dt><dd>Обратная операция к показателю. log₂N — сколько раз надо умножить 2, чтобы получить N</dd><dt>Время удвоения</dt><dd>Время, за которое число удваивается, T</dd></dl>
+  <p class="kicker">Все понятия и связи глав можно получить в <a href="index.html#export">наборе с главной страницы</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "ru": "Градиент"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"아메바 수학 연구실 · creature_math_03_amoeba","schema:about":[{"@id":"lab:concept/log-scale"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/gradient"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 7. Пока одна амёба заполнит тарелку — экспоненциальный рост и логарифм · Лаборатория математики амёб", "number": "07", "series": "Лаборатория математики амёб · creature_math_03_amoeba", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/log-scale", "lab:concept/prompt", "lab:concept/gradient", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_03_amoeba/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "title_ko": "7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실", "series_ko": "아메바 수학 연구실 · creature_math_03_amoeba", "suggestedCitation_ko": "안상선 (2026). 7장 한 마리가 접시를 채우기까지 — 지수 성장과 로그 · 아메바 수학 연구실. 아메바 수학 연구실 · creature_math_03_amoeba, v1.1.", "language": ["ru"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/amoeba-core.js">amoeba-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
